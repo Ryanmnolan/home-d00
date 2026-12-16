@@ -15,7 +15,7 @@ import fake_brother as FB  # noqa: E402
 
 DOMAIN = "brother_cnc"
 PORT = 48410
-FLOWS = pathlib.Path("/mnt/user-data/uploads/6daa1df5-flows_1.json")
+FLOWS = pathlib.Path(__file__).resolve().parent / "fixtures" / "synthetic_flows.json"
 CONN = {"name": "M300", "host": "127.0.0.1", "port": PORT, "timeout": 3, "max_batch": 100}
 
 
@@ -148,7 +148,7 @@ async def test_full(hass, fake_server):
     await settle(hass, 2)
     assert st(hass, "binary_sensor.m300_outer_door") == "on"
 
-    # Options: find nodes from Ryan's real flows.json, then add one as custom
+    # Options: find nodes from synthetic flows.json, then add one as custom
     if FLOWS.exists():
         flow = await hass.config_entries.options.async_init(entry.entry_id)
         flow = await hass.config_entries.options.async_configure(flow["flow_id"], {"next_step_id": "find_nodes"})

@@ -8,7 +8,7 @@ import types
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 PKG = ROOT / "custom_components" / "brother_cnc"
-FLOWS = pathlib.Path("/mnt/user-data/uploads/6daa1df5-flows_1.json")
+FLOWS = pathlib.Path(__file__).resolve().parent / "fixtures" / "synthetic_flows.json"
 
 pkg = types.ModuleType("brother_cnc")
 pkg.__path__ = [str(PKG)]
@@ -77,7 +77,7 @@ def test_flows():
         return
     cands = parse_flows(FLOWS.read_text())
     ids = {c["nodeid"] for c in cands}
-    check(ids == {t.nodeid for t in TAGS if t.enabled}, f"Ryan's flows.json -> exactly the 7 read tags ({len(ids)})")
+    check(ids == {t.nodeid for t in TAGS if t.enabled}, f"synthetic flows.json -> exactly the 7 read tags ({len(ids)})")
     check(not any(is_write_path(i) for i in ids), "no write/method nodes imported")
     check(is_write_path("ns=3;s=Panel/Keys/B.SKIP") and is_write_path("ns=3;s=Resources/DataBank/TOLN/T012/L90_Z")
           and not is_write_path("ns=3;s=Resources/DataBank/TOLN"), "write-path guard")
