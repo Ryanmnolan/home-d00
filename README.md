@@ -1,10 +1,21 @@
-# Brother CNC-D00 for Home Assistant
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/logo-dark-mode.png">
+    <img src="assets/logo.png" alt="Home-D00" width="740">
+  </picture>
+</p>
 
-A Home Assistant custom integration that reads live data from Brother SPEEDIO machines with the **CNC-D00** controller over OPC UA and turns it into Home Assistant sensors, plus a bundled dashboard card.
+# Home-D00 for Home Assistant
+
+Home-D00 is an independent Home Assistant custom integration that reads live data from Brother SPEEDIO machines with the **CNC-D00** controller over OPC UA and turns it into Home Assistant sensors, plus a bundled dashboard card.
 
 > **Read-only.** The integration only connects, browses and sends OPC UA *Read* requests. It never writes values or calls methods on the machine. It also refuses write and method nodes (mode, panel keys, program select, program start/stop, tool data writes), even if one is entered as a custom node.
 
-![version](https://img.shields.io/badge/version-0.4.4-blue) ![Home Assistant](https://img.shields.io/badge/Home%20Assistant-2026.11%2B-41BDF5) ![HACS](https://img.shields.io/badge/HACS-custom-orange)
+![version](https://img.shields.io/badge/version-0.4.4-blue) ![Home Assistant](https://img.shields.io/badge/Home%20Assistant-2026.11%2B-41BDF5) ![HACS](https://img.shields.io/badge/HACS-custom-orange) ![Development status](https://img.shields.io/badge/status-pre--release-yellow)
+
+> **Development status:** v0.4.4 is a private development pre-release. Simulator testing and initial GitHub regression, Hassfest and release-build workflows have passed; physical CNC-D00 validation and HACS validation are pending. The current Home Assistant UI still uses the name **Brother CNC**. The Home-D00 branding does not change the `brother_cnc` integration domain, card type, entity IDs or configuration.
+
+[Installation](#installation) · [Configuration](#configuration) · [Dashboard card](#dashboard-card) · [Troubleshooting](#troubleshooting)
 
 ---
 
@@ -35,8 +46,10 @@ A Home Assistant custom integration that reads live data from Brother SPEEDIO ma
 
 ### HACS (custom repository)
 
+The repository is currently private; these are the intended public custom-repository installation steps. Home-D00 is not yet listed in the HACS or Home Assistant Marketplace catalog.
+
 1. In HACS, open **⋮ → Custom repositories**.
-2. Paste this repository's URL, choose type **Integration**, then click **Add**.
+2. Paste `https://github.com/Ryanmnolan/ha-brother-cnc-d00`, choose type **Integration**, then click **Add**.
 3. Search for **Brother CNC**, install it, and restart Home Assistant.
 
 ### Manual
@@ -231,13 +244,21 @@ After updating the integration, change `?v=` in the resource URL to the new vers
 
 ## Limitations
 
-- Security mode *None* with optional username/password only. Certificate-based security isn't supported yet.
-- Tested with the CNC-D00 controller. Other Brother controllers are untested.
+- Security mode *None* with optional username/password only. Certificate-based security isn't supported yet. Use a trusted, isolated machine network; do not expose OPC UA to the internet.
+- Designed for CNC-D00 controllers and tested against a simulator. Physical CNC-D00 validation is pending; other Brother controllers are untested.
 - Some optional tags (energy log, monitor times) are shown as raw values, because their units and formats aren't confirmed yet.
 
 ## Safety
 
 This is a monitoring integration, **not a safety-rated system**. Never use its readings to decide whether it is safe to approach, open or operate a machine. The machine's own safety systems and procedures always take priority.
+
+## Project identity
+
+<img src="assets/icon.png" alt="Home-D00 CNC integration icon" width="144">
+
+**Home-D00** is the independent project name. A standalone Node-RED integration is planned; it is not included in this release. See the [development roadmap](ROADMAP.md), [contribution guide](CONTRIBUTING.md), and [security policy](SECURITY.md).
+
+Brand assets: [horizontal logo](assets/logo.png) · [square icon](assets/icon.png).
 
 ## Disclaimer
 
