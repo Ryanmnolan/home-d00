@@ -1,0 +1,28 @@
+name: Build release archive
+on:
+  workflow_dispatch:
+  push:
+    tags: ['v*']
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Build tracked-source archive
+        shell: bash
+        run: |
+          VERSION=$(python -c 'import json; print(json.load(open("custom_components/brother_cnc/manifest.json"))["version"])')
+          if [[ "$GITHUB_REF_TYPE" == tag && "$GITHUB_REF_NAME" != "v$VERSION" ]]; then
+            echo 'Tag and manifest version differ'; exit 1
+          fi
+          git archive --format=zip --prefix=ha-brother-cnc/ -o "ha-brother-cnc-$VERSION.zip" HEAD
+          unzip -t "ha-brother-cnc-$VERSION.zip"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: brother-cnc-release
+          path: ha-brother-cnc-*.zip
+          if-no-files-found: error
