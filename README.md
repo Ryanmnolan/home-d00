@@ -1,4 +1,4 @@
-# Brother CNC for Home Assistant
+# Brother CNC-D00 for Home Assistant
 
 A Home Assistant custom integration that reads live data from Brother SPEEDIO machines with the **CNC-D00** controller over OPC UA and turns it into Home Assistant sensors, plus a bundled dashboard card.
 
