@@ -1,0 +1,116 @@
+type: vertical-stack
+cards:
+- type: markdown
+  title: Brother SPEEDIO
+  content: |-
+    {% set c = states('binary_sensor.brother_cnc_opc_ua_connection') %}
+    {% set r = states('binary_sensor.brother_cnc_program_running') %}
+    {% set a = states('sensor.brother_cnc_active_alarms') %}
+    **OPC UA:** {{ 'Connected' if c == 'on' else 'Disconnected' if c == 'off' else 'Unknown' }} · **Cycle:** {{ 'Running' if r == 'on' else 'Stopped' if r == 'off' else 'Unknown' }}
+
+    **Program:** {{ states('sensor.brother_cnc_program') | e }} · **Mode:** {{ states('sensor.brother_cnc_operation_mode') | e }}
+
+    {% if c != 'on' %}
+    <ha-alert alert-type="warning">Connection not confirmed. Check machine data availability.</ha-alert>
+    {% endif %}
+    {% if a | int(-1) > 0 %}
+    <ha-alert alert-type="error">{{ a }} active alarm(s): {{ state_attr('sensor.brother_cnc_active_alarms', 'first_code') | default('Code unavailable', true) | e }}</ha-alert>
+    {% elif a | int(-1) == 0 %}
+    No active alarms reported.
+    {% else %}
+    Alarm status unknown.
+    {% endif %}
+- type: grid
+  columns: 2
+  square: false
+  cards:
+  - type: gauge
+    entity: sensor.brother_cnc_spindle_speed
+    name: Spindle RPM
+    min: 0
+    max: 16000
+    needle: true
+  - type: gauge
+    entity: sensor.brother_cnc_feed_rate
+    name: Feed mm/min
+    min: 0
+    max: 10000
+    needle: true
+- type: grid
+  columns: 3
+  square: false
+  cards:
+  - type: gauge
+    entity: sensor.brother_cnc_rapid_override
+    name: Rapid %
+    min: 0
+    max: 100
+    needle: true
+  - type: gauge
+    entity: sensor.brother_cnc_feed_override
+    name: Feed %
+    min: 0
+    max: 200
+    needle: true
+  - type: gauge
+    entity: sensor.brother_cnc_spindle_override
+    name: Spindle %
+    min: 0
+    max: 200
+    needle: true
+- type: entities
+  title: Active tooling
+  show_header_toggle: false
+  entities:
+  - entity: sensor.brother_cnc_spindle_tool
+    name: Spindle tool
+  - entity: sensor.brother_cnc_spindle_tool_name
+    name: Tool name
+  - entity: sensor.brother_cnc_next_tool
+    name: Next tool
+- type: entities
+  title: Machine status
+  show_header_toggle: false
+  entities:
+  - entity: binary_sensor.brother_cnc_door
+    name: Door
+  - entity: binary_sensor.brother_cnc_emergency_stop
+    name: E-stop indication
+  - entity: binary_sensor.brother_cnc_coolant_flood_pump
+    name: Coolant
+  - entity: binary_sensor.brother_cnc_washdown_pump
+    name: Washdown
+- type: entities
+  title: Panel indications
+  show_header_toggle: false
+  entities:
+  - entity: binary_sensor.brother_cnc_optional_stop
+    name: Optional stop
+  - entity: binary_sensor.brother_cnc_block_skip
+    name: Block skip
+  - entity: binary_sensor.brother_cnc_single_block
+    name: Single block
+  - entity: binary_sensor.brother_cnc_dry_run
+    name: Dry run
+  - entity: binary_sensor.brother_cnc_machine_lock
+    name: Machine lock
+- type: markdown
+  title: Production counters
+  content: |-
+    | Counter | Actual | Target | Progress |
+    |:--|--:|--:|--:|
+    {% for n in range(1,5) -%}
+    {% set c = states('sensor.brother_cnc_part_counter_' ~ n) -%}
+    {% set t = states('sensor.brother_cnc_part_target_' ~ n) -%}
+    | {{ n }} | {{ c if is_number(c) else '—' }} | {{ t if is_number(t) else '—' }} | {{ ((c|float(0) / t|float(1))*100)|round(0)|int ~ '%' if is_number(c) and is_number(t) and t|float(0) > 0 else '—' }} |
+    {% endfor %}
+- type: entities
+  title: Communication
+  show_header_toggle: false
+  entities:
+  - entity: binary_sensor.brother_cnc_opc_ua_connection
+    name: OPC UA
+  - entity: sensor.brother_cnc_opc_ua_read_time
+    name: Read time
+  - entity: sensor.brother_cnc_paused_nodes
+    name: Paused nodes

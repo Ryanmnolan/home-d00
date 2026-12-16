@@ -1,0 +1,166 @@
+type: markdown
+title: Brother full tool database
+content: '{% set e = ''sensor.brother_cnc_tool_list'' %}
+
+  {% set tools = state_attr(e, ''tools'') %}
+
+  {% if states(e) in [''unknown'',''unavailable''] or tools is none %}
+
+  Tool database unavailable.
+
+  {% elif not tools %}
+
+  No records received.
+
+  {% else %}
+
+  **{{ tools | length }} tool records — values in controller units**
+
+
+  **Tool list**
+
+
+  | T | Name | Length | Life | Life unit |
+
+  |---:|---:|---:|---:|---:|
+
+  {% for t in tools -%}
+
+  | {{ t.tool }} | {{ (t.get(''name'') | string | e | replace(''|'',''&#124;'')) if
+  t.get(''name'') is not none else ''—'' }} | {{ (t.get(''length'') | string | e |
+  replace(''|'',''&#124;'')) if t.get(''length'') is not none else ''—'' }} | {{ (t.get(''tool_life'')
+  | string | e | replace(''|'',''&#124;'')) if t.get(''tool_life'') is not none else
+  ''—'' }} | {{ (t.get(''life_unit'') | string | e | replace(''|'',''&#124;'')) if
+  t.get(''life_unit'') is not none else ''—'' }} |
+
+  {% endfor %}
+
+
+  **Wear and compensation**
+
+
+  | T | Length wear | Cutter comp | Cutter wear |
+
+  |---:|---:|---:|---:|
+
+  {% for t in tools -%}
+
+  | {{ t.tool }} | {{ (t.get(''length_wear'') | string | e | replace(''|'',''&#124;''))
+  if t.get(''length_wear'') is not none else ''—'' }} | {{ (t.get(''cutter_comp'')
+  | string | e | replace(''|'',''&#124;'')) if t.get(''cutter_comp'') is not none
+  else ''—'' }} | {{ (t.get(''cutter_wear'') | string | e | replace(''|'',''&#124;''))
+  if t.get(''cutter_wear'') is not none else ''—'' }} |
+
+  {% endfor %}
+
+
+  **Life settings**
+
+
+  | T | Initial/end | Warning | Life type |
+
+  |---:|---:|---:|---:|
+
+  {% for t in tools -%}
+
+  | {{ t.tool }} | {{ (t.get(''initial_life'') | string | e | replace(''|'',''&#124;''))
+  if t.get(''initial_life'') is not none else ''—'' }} | {{ (t.get(''life_warning'')
+  | string | e | replace(''|'',''&#124;'')) if t.get(''life_warning'') is not none
+  else ''—'' }} | {{ (t.get(''life_type'') | string | e | replace(''|'',''&#124;''))
+  if t.get(''life_type'') is not none else ''—'' }} |
+
+  {% endfor %}
+
+
+  **Machining**
+
+
+  | T | Peripheral speed | Rotation feed | S command | F command |
+
+  |---:|---:|---:|---:|---:|
+
+  {% for t in tools -%}
+
+  | {{ t.tool }} | {{ (t.get(''peripheral_speed'') | string | e | replace(''|'',''&#124;''))
+  if t.get(''peripheral_speed'') is not none else ''—'' }} | {{ (t.get(''rotation_feed'')
+  | string | e | replace(''|'',''&#124;'')) if t.get(''rotation_feed'') is not none
+  else ''—'' }} | {{ (t.get(''s_command'') | string | e | replace(''|'',''&#124;''))
+  if t.get(''s_command'') is not none else ''—'' }} | {{ (t.get(''f_command'') | string
+  | e | replace(''|'',''&#124;'')) if t.get(''f_command'') is not none else ''—''
+  }} |
+
+  {% endfor %}
+
+
+  **Limits and type**
+
+
+  | T | Max speed | Max angular accel | Type |
+
+  |---:|---:|---:|---:|
+
+  {% for t in tools -%}
+
+  | {{ t.tool }} | {{ (t.get(''maximum_speed'') | string | e | replace(''|'',''&#124;''))
+  if t.get(''maximum_speed'') is not none else ''—'' }} | {{ (t.get(''maximum_angular_acceleration'')
+  | string | e | replace(''|'',''&#124;'')) if t.get(''maximum_angular_acceleration'')
+  is not none else ''—'' }} | {{ (t.get(''tool_type_number'') | string | e | replace(''|'',''&#124;''))
+  if t.get(''tool_type_number'') is not none else ''—'' }} |
+
+  {% endfor %}
+
+
+  **Position offsets**
+
+
+  | T | X | X wear | Y | Y wear |
+
+  |---:|---:|---:|---:|---:|
+
+  {% for t in tools -%}
+
+  | {{ t.tool }} | {{ (t.get(''x_offset'') | string | e | replace(''|'',''&#124;''))
+  if t.get(''x_offset'') is not none else ''—'' }} | {{ (t.get(''x_wear'') | string
+  | e | replace(''|'',''&#124;'')) if t.get(''x_wear'') is not none else ''—'' }}
+  | {{ (t.get(''y_offset'') | string | e | replace(''|'',''&#124;'')) if t.get(''y_offset'')
+  is not none else ''—'' }} | {{ (t.get(''y_wear'') | string | e | replace(''|'',''&#124;''))
+  if t.get(''y_wear'') is not none else ''—'' }} |
+
+  {% endfor %}
+
+
+  **Other settings**
+
+
+  | T | Wash code | CTS code | Virtual teeth |
+
+  |---:|---:|---:|---:|
+
+  {% for t in tools -%}
+
+  | {{ t.tool }} | {{ (t.get(''tool_wash_code'') | string | e | replace(''|'',''&#124;''))
+  if t.get(''tool_wash_code'') is not none else ''—'' }} | {{ (t.get(''cts_code'')
+  | string | e | replace(''|'',''&#124;'')) if t.get(''cts_code'') is not none else
+  ''—'' }} | {{ (t.get(''virtual_teeth_direction'') | string | e | replace(''|'',''&#124;''))
+  if t.get(''virtual_teeth_direction'') is not none else ''—'' }} |
+
+  {% endfor %}
+
+
+  Wash/CTS codes: 0 = possible, 1 = not possible. Tool life unit 1 = not counted.
+
+
+  **Tool groups**
+
+
+  {% for group, members in (state_attr(e,''groups'') or {}).items() -%}
+
+  - {{ group }}: {{ members | join('', '') }}
+
+  {% else %}No group records received.
+
+  {% endfor %}
+
+  {% endif %}
+
+  '

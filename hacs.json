@@ -1,0 +1,5 @@
+{
+  "name": "Brother CNC (OPC UA, read-only)",
+  "homeassistant": "2026.11.0",
+  "render_readme": true
+}

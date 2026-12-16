@@ -1,0 +1,55 @@
+type: markdown
+title: Brother production detail
+content: '**Enable PRDD2 and RunningProgram in Tags on / off first.**
+
+
+  Executing: {{ states(''sensor.brother_cnc_executing_program'') | e }} · Main: {{
+  states(''sensor.brother_cnc_main_program'') | e }} · Block: {{ states(''sensor.brother_cnc_executing_block'')
+  | e }}
+
+
+  | Channel | Cycle (s) | Cutting (s) | Other (s) |
+
+  |---|---:|---:|---:|
+
+  {% for n in [1,2] -%}
+
+  | {{ n }} | {{ states(''sensor.brother_cnc_cycle_time_'' ~ n) }} | {{ states(''sensor.brother_cnc_cutting_time_''
+  ~ n) }} | {{ states(''sensor.brother_cnc_other_time_'' ~ n) }} |
+
+  {% endfor %}
+
+
+  | Counter | Current | Target |
+
+  |---|---:|---:|
+
+  {% for n in [1,2,3,4] -%}
+
+  | {{ n }} | {{ states(''sensor.brother_cnc_part_counter_'' ~ n) }} | {{ states(''sensor.brother_cnc_part_target_''
+  ~ n) }} |
+
+  {% endfor %}
+
+
+  **Cycle records**
+
+
+  {% set h = state_attr(''sensor.brother_cnc_cycle_history'',''history'') or [] %}
+
+  {% if h %}
+
+  | Record | Program | Cycle (s) | Cutting (s) |
+
+  |---|---|---:|---:|
+
+  {% for t in h -%}
+
+  | {{ t.record }} | {{ t.program | e | replace(''|'',''&#124;'') }} | {{ t.cycle_seconds
+  }} | {{ t.cutting_seconds }} |
+
+  {% endfor %}
+
+  {% else %}No cycle history available.{% endif %}
+
+  '

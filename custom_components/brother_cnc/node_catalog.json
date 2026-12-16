@@ -1,0 +1,1910 @@
+{
+  "source": "CNC-D00 Operation Manual II 69A779001(13), 4.2.3, PDF pages 336\u2013356",
+  "namespace_note": "ns=3 follows existing tested flow; verify on controller. Tree examples only; null = not classified. Do not poll arbitrary catalog entries.",
+  "nodes": [
+    {
+      "node_id": "ns=3;s=ATC",
+      "path": "ATC",
+      "preset": null,
+      "data_type": null,
+      "manual_access": null,
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=ATC/Data",
+      "path": "ATC/Data",
+      "preset": null,
+      "data_type": null,
+      "manual_access": null,
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=ATC/Data/ATCTLD",
+      "path": "ATC/Data/ATCTLD",
+      "preset": "atctld",
+      "data_type": "String",
+      "manual_access": "read/write",
+      "enabled_by_default": true
+    },
+    {
+      "node_id": "ns=3;s=ATC/Data/ATCTLD/M01",
+      "path": "ATC/Data/ATCTLD/M01",
+      "preset": null,
+      "data_type": null,
+      "manual_access": null,
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=ATC/Data/ATCTLD/M01/C",
+      "path": "ATC/Data/ATCTLD/M01/C",
+      "preset": null,
+      "data_type": null,
+      "manual_access": null,
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=ATC/Data/ATCTLD/M01/K",
+      "path": "ATC/Data/ATCTLD/M01/K",
+      "preset": null,
+      "data_type": null,
+      "manual_access": null,
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=ATC/Data/ATCTLD/M01/M",
+      "path": "ATC/Data/ATCTLD/M01/M",
+      "preset": null,
+      "data_type": null,
+      "manual_access": null,
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=ATC/Data/ATCTLD/M01/S",
+      "path": "ATC/Data/ATCTLD/M01/S",
+      "preset": null,
+      "data_type": null,
+      "manual_access": null,
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=ATC/Data/ATCTLD/M02",
+      "path": "ATC/Data/ATCTLD/M02",
+      "preset": null,
+      "data_type": null,
+      "manual_access": null,
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=ATC/Data/ATCTLD/M51",
+      "path": "ATC/Data/ATCTLD/M51",
+      "preset": null,
+      "data_type": null,
+      "manual_access": null,
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=ATC/Data/ATDLOG",
+      "path": "ATC/Data/ATDLOG",
+      "preset": null,
+      "data_type": null,
+      "manual_access": null,
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=ATC/Data/TLARRC",
+      "path": "ATC/Data/TLARRC",
+      "preset": null,
+      "data_type": null,
+      "manual_access": null,
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=IO",
+      "path": "IO",
+      "preset": null,
+      "data_type": null,
+      "manual_access": null,
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=IO/Data",
+      "path": "IO/Data",
+      "preset": null,
+      "data_type": null,
+      "manual_access": null,
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=IO/Data/ExternalIOSignal",
+      "path": "IO/Data/ExternalIOSignal",
+      "preset": null,
+      "data_type": null,
+      "manual_access": null,
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=IO/Data/ExternalIOSignal/Name",
+      "path": "IO/Data/ExternalIOSignal/Name",
+      "preset": null,
+      "data_type": null,
+      "manual_access": null,
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=IO/Data/IO",
+      "path": "IO/Data/IO",
+      "preset": null,
+      "data_type": null,
+      "manual_access": null,
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=IO/Data/MOUT",
+      "path": "IO/Data/MOUT",
+      "preset": null,
+      "data_type": null,
+      "manual_access": null,
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=Machine",
+      "path": "Machine",
+      "preset": null,
+      "data_type": null,
+      "manual_access": null,
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=Machine/Data",
+      "path": "Machine/Data",
+      "preset": null,
+      "data_type": null,
+      "manual_access": null,
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=Machine/Data/HEAC",
+      "path": "Machine/Data/HEAC",
+      "preset": null,
+      "data_type": null,
+      "manual_access": null,
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=Machine/Data/HEAC/Name",
+      "path": "Machine/Data/HEAC/Name",
+      "preset": null,
+      "data_type": null,
+      "manual_access": null,
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=Machine/Data/HEAC/NameFormat",
+      "path": "Machine/Data/HEAC/NameFormat",
+      "preset": null,
+      "data_type": null,
+      "manual_access": null,
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=Machine/Data/MCHLOG",
+      "path": "Machine/Data/MCHLOG",
+      "preset": null,
+      "data_type": null,
+      "manual_access": null,
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=Machine/Data/SYSD89",
+      "path": "Machine/Data/SYSD89",
+      "preset": null,
+      "data_type": null,
+      "manual_access": null,
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=Machine/Data/SYSD94",
+      "path": "Machine/Data/SYSD94",
+      "preset": null,
+      "data_type": null,
+      "manual_access": null,
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=Machine/Data/SYSD95",
+      "path": "Machine/Data/SYSD95",
+      "preset": null,
+      "data_type": null,
+      "manual_access": null,
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=Machine/Data/SYSD96",
+      "path": "Machine/Data/SYSD96",
+      "preset": null,
+      "data_type": null,
+      "manual_access": null,
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=Machine/Data/SYSD97",
+      "path": "Machine/Data/SYSD97",
+      "preset": null,
+      "data_type": null,
+      "manual_access": null,
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=Machine/Data/SYSD98",
+      "path": "Machine/Data/SYSD98",
+      "preset": null,
+      "data_type": null,
+      "manual_access": null,
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=Machine/Data/SYSD99",
+      "path": "Machine/Data/SYSD99",
+      "preset": null,
+      "data_type": null,
+      "manual_access": null,
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=MachiningCenter",
+      "path": "MachiningCenter",
+      "preset": null,
+      "data_type": null,
+      "manual_access": null,
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=NC",
+      "path": "NC",
+      "preset": null,
+      "data_type": null,
+      "manual_access": null,
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=NC/Accessory",
+      "path": "NC/Accessory",
+      "preset": null,
+      "data_type": null,
+      "manual_access": null,
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=NC/Accessory/SHTCUT",
+      "path": "NC/Accessory/SHTCUT",
+      "preset": null,
+      "data_type": null,
+      "manual_access": null,
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=NC/Alarm",
+      "path": "NC/Alarm",
+      "preset": null,
+      "data_type": null,
+      "manual_access": null,
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=NC/Alarm/ALARM",
+      "path": "NC/Alarm/ALARM",
+      "preset": "alarm",
+      "data_type": "String",
+      "manual_access": "read-only",
+      "enabled_by_default": true
+    },
+    {
+      "node_id": "ns=3;s=NC/Alarm/CRLOG",
+      "path": "NC/Alarm/CRLOG",
+      "preset": null,
+      "data_type": null,
+      "manual_access": null,
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=NC/Alarm/LOG",
+      "path": "NC/Alarm/LOG",
+      "preset": "log",
+      "data_type": "String",
+      "manual_access": "read-only",
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=NC/Alarm/LOGBK",
+      "path": "NC/Alarm/LOGBK",
+      "preset": "logbk",
+      "data_type": "String",
+      "manual_access": "read-only",
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=NC/MemoryOperation",
+      "path": "NC/MemoryOperation",
+      "preset": null,
+      "data_type": null,
+      "manual_access": null,
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=NC/MemoryOperation/MEM",
+      "path": "NC/MemoryOperation/MEM",
+      "preset": "mem",
+      "data_type": "String",
+      "manual_access": "read-only",
+      "enabled_by_default": true
+    },
+    {
+      "node_id": "ns=3;s=NC/MemoryOperation/RunningProgram",
+      "path": "NC/MemoryOperation/RunningProgram",
+      "preset": "running_program",
+      "data_type": "String[]",
+      "manual_access": "read-only",
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=NC/MemoryOperation/SelectedProgram",
+      "path": "NC/MemoryOperation/SelectedProgram",
+      "preset": null,
+      "data_type": null,
+      "manual_access": null,
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=NC/MemoryOperation/StartPalletProgram",
+      "path": "NC/MemoryOperation/StartPalletProgram",
+      "preset": null,
+      "data_type": null,
+      "manual_access": null,
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=NC/MemoryOperation/StartProgram",
+      "path": "NC/MemoryOperation/StartProgram",
+      "preset": null,
+      "data_type": null,
+      "manual_access": null,
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=NC/MemoryOperation/StopProgram",
+      "path": "NC/MemoryOperation/StopProgram",
+      "preset": null,
+      "data_type": null,
+      "manual_access": null,
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=NC/ProductionMonitor",
+      "path": "NC/ProductionMonitor",
+      "preset": null,
+      "data_type": null,
+      "manual_access": null,
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=NC/ProductionMonitor/MAINTC",
+      "path": "NC/ProductionMonitor/MAINTC",
+      "preset": "maintc",
+      "data_type": "String",
+      "manual_access": "read/write",
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=NC/ProductionMonitor/MONTR",
+      "path": "NC/ProductionMonitor/MONTR",
+      "preset": "montr",
+      "data_type": "String",
+      "manual_access": "read-only",
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=NC/ProductionMonitor/MSRRSD",
+      "path": "NC/ProductionMonitor/MSRRSD",
+      "preset": "msrrsd",
+      "data_type": "String",
+      "manual_access": "read/write",
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=NC/ProductionMonitor/PRDD1",
+      "path": "NC/ProductionMonitor/PRDD1",
+      "preset": null,
+      "data_type": null,
+      "manual_access": null,
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=NC/ProductionMonitor/PRDD2",
+      "path": "NC/ProductionMonitor/PRDD2",
+      "preset": "prdd2",
+      "data_type": "String",
+      "manual_access": "read/write",
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=NC/ProductionMonitor/PRDD3",
+      "path": "NC/ProductionMonitor/PRDD3",
+      "preset": "prdd3",
+      "data_type": "String",
+      "manual_access": "read/write",
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=NC/ProductionMonitor/WKCNTR",
+      "path": "NC/ProductionMonitor/WKCNTR",
+      "preset": "wkcntr",
+      "data_type": "String",
+      "manual_access": "read/write",
+      "enabled_by_default": true
+    },
+    {
+      "node_id": "ns=3;s=NC/SupportApplication",
+      "path": "NC/SupportApplication",
+      "preset": null,
+      "data_type": null,
+      "manual_access": null,
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=NC/SupportApplication/EPLOG",
+      "path": "NC/SupportApplication/EPLOG",
+      "preset": "eplog",
+      "data_type": "String",
+      "manual_access": "read-only",
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=NC/SupportApplication/HOME",
+      "path": "NC/SupportApplication/HOME",
+      "preset": null,
+      "data_type": null,
+      "manual_access": null,
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=NC/SupportApplication/PAINTD",
+      "path": "NC/SupportApplication/PAINTD",
+      "preset": null,
+      "data_type": null,
+      "manual_access": null,
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=NC/SupportApplication/WULS",
+      "path": "NC/SupportApplication/WULS",
+      "preset": null,
+      "data_type": null,
+      "manual_access": null,
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=NC/SupportApplication/WVPRM",
+      "path": "NC/SupportApplication/WVPRM",
+      "preset": null,
+      "data_type": null,
+      "manual_access": null,
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=NC/System",
+      "path": "NC/System",
+      "preset": null,
+      "data_type": null,
+      "manual_access": null,
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=NC/System/Date",
+      "path": "NC/System/Date",
+      "preset": null,
+      "data_type": null,
+      "manual_access": null,
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=NC/System/HD_Modal",
+      "path": "NC/System/HD_Modal",
+      "preset": null,
+      "data_type": null,
+      "manual_access": null,
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=NC/System/Mode",
+      "path": "NC/System/Mode",
+      "preset": null,
+      "data_type": null,
+      "manual_access": null,
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=NC/System/OperationTime",
+      "path": "NC/System/OperationTime",
+      "preset": "operation_time",
+      "data_type": "String",
+      "manual_access": "read/write",
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=NC/System/PDSP",
+      "path": "NC/System/PDSP",
+      "preset": "pdsp",
+      "data_type": "String",
+      "manual_access": "read-only",
+      "enabled_by_default": true
+    },
+    {
+      "node_id": "ns=3;s=NC/System/PRTCTD",
+      "path": "NC/System/PRTCTD",
+      "preset": null,
+      "data_type": null,
+      "manual_access": null,
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=NC/System/RQC",
+      "path": "NC/System/RQC",
+      "preset": null,
+      "data_type": null,
+      "manual_access": null,
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=NC/System/RelativeCoordOffset",
+      "path": "NC/System/RelativeCoordOffset",
+      "preset": null,
+      "data_type": null,
+      "manual_access": null,
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=NC/System/RelativeCoordOffset/Axis_P4",
+      "path": "NC/System/RelativeCoordOffset/Axis_P4",
+      "preset": null,
+      "data_type": null,
+      "manual_access": null,
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=NC/System/RelativeCoordOffset/Axis_X",
+      "path": "NC/System/RelativeCoordOffset/Axis_X",
+      "preset": null,
+      "data_type": null,
+      "manual_access": null,
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=NC/System/SCLOG",
+      "path": "NC/System/SCLOG",
+      "preset": null,
+      "data_type": null,
+      "manual_access": null,
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=NC/System/VER",
+      "path": "NC/System/VER",
+      "preset": "ver",
+      "data_type": "String",
+      "manual_access": "read-only",
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=PLC",
+      "path": "PLC",
+      "preset": null,
+      "data_type": null,
+      "manual_access": null,
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=PLC/Data",
+      "path": "PLC/Data",
+      "preset": null,
+      "data_type": null,
+      "manual_access": null,
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=PLC/Data/D",
+      "path": "PLC/Data/D",
+      "preset": null,
+      "data_type": null,
+      "manual_access": null,
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=PLC/Data/D/D0000",
+      "path": "PLC/Data/D/D0000",
+      "preset": null,
+      "data_type": null,
+      "manual_access": null,
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=PLC/Data/M",
+      "path": "PLC/Data/M",
+      "preset": null,
+      "data_type": null,
+      "manual_access": null,
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=PLC/Data/M/M00000",
+      "path": "PLC/Data/M/M00000",
+      "preset": null,
+      "data_type": null,
+      "manual_access": null,
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=PLC/Data/PLCDAT",
+      "path": "PLC/Data/PLCDAT",
+      "preset": null,
+      "data_type": null,
+      "manual_access": null,
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=PLC/Data/PLCMON",
+      "path": "PLC/Data/PLCMON",
+      "preset": null,
+      "data_type": null,
+      "manual_access": null,
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=PLC/Data/PLCPRJ",
+      "path": "PLC/Data/PLCPRJ",
+      "preset": null,
+      "data_type": null,
+      "manual_access": null,
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=PLC/Data/SignalData",
+      "path": "PLC/Data/SignalData",
+      "preset": null,
+      "data_type": null,
+      "manual_access": null,
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=PLC/Data/SignalData/Name",
+      "path": "PLC/Data/SignalData/Name",
+      "preset": null,
+      "data_type": null,
+      "manual_access": null,
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=Panel",
+      "path": "Panel",
+      "preset": null,
+      "data_type": null,
+      "manual_access": null,
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=Panel/Data",
+      "path": "Panel/Data",
+      "preset": null,
+      "data_type": null,
+      "manual_access": null,
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=Panel/Data/OPLOG",
+      "path": "Panel/Data/OPLOG",
+      "preset": null,
+      "data_type": null,
+      "manual_access": null,
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=Panel/Data/PANEL",
+      "path": "Panel/Data/PANEL",
+      "preset": "panel",
+      "data_type": "String",
+      "manual_access": "read-only",
+      "enabled_by_default": true
+    },
+    {
+      "node_id": "ns=3;s=Panel/Keys",
+      "path": "Panel/Keys",
+      "preset": null,
+      "data_type": null,
+      "manual_access": null,
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=Panel/Keys/B.SKIP",
+      "path": "Panel/Keys/B.SKIP",
+      "preset": null,
+      "data_type": null,
+      "manual_access": null,
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=Panel/Keys/DRY",
+      "path": "Panel/Keys/DRY",
+      "preset": null,
+      "data_type": null,
+      "manual_access": null,
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=Panel/Keys/M.LCK",
+      "path": "Panel/Keys/M.LCK",
+      "preset": null,
+      "data_type": null,
+      "manual_access": null,
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=Panel/Keys/OP.STP",
+      "path": "Panel/Keys/OP.STP",
+      "preset": null,
+      "data_type": null,
+      "manual_access": null,
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=Panel/Keys/SINGL",
+      "path": "Panel/Keys/SINGL",
+      "preset": null,
+      "data_type": null,
+      "manual_access": null,
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=Resources",
+      "path": "Resources",
+      "preset": null,
+      "data_type": null,
+      "manual_access": null,
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=Resources/DataBank",
+      "path": "Resources/DataBank",
+      "preset": null,
+      "data_type": null,
+      "manual_access": null,
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=Resources/DataBank/CMPRD",
+      "path": "Resources/DataBank/CMPRD",
+      "preset": null,
+      "data_type": null,
+      "manual_access": null,
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=Resources/DataBank/CMPRD/CurrentDataBank",
+      "path": "Resources/DataBank/CMPRD/CurrentDataBank",
+      "preset": null,
+      "data_type": null,
+      "manual_access": null,
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=Resources/DataBank/CMPRD/Name",
+      "path": "Resources/DataBank/CMPRD/Name",
+      "preset": null,
+      "data_type": null,
+      "manual_access": null,
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=Resources/DataBank/CMPRD/NameFormat",
+      "path": "Resources/DataBank/CMPRD/NameFormat",
+      "preset": null,
+      "data_type": null,
+      "manual_access": null,
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=Resources/DataBank/CNDC",
+      "path": "Resources/DataBank/CNDC",
+      "preset": null,
+      "data_type": null,
+      "manual_access": null,
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=Resources/DataBank/CNDC/CurrentDataBank",
+      "path": "Resources/DataBank/CNDC/CurrentDataBank",
+      "preset": null,
+      "data_type": null,
+      "manual_access": null,
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=Resources/DataBank/CNDC/Name",
+      "path": "Resources/DataBank/CNDC/Name",
+      "preset": null,
+      "data_type": null,
+      "manual_access": null,
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=Resources/DataBank/CNDC/NameFormat",
+      "path": "Resources/DataBank/CNDC/NameFormat",
+      "preset": null,
+      "data_type": null,
+      "manual_access": null,
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=Resources/DataBank/CurrentDataBanks",
+      "path": "Resources/DataBank/CurrentDataBanks",
+      "preset": null,
+      "data_type": null,
+      "manual_access": null,
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=Resources/DataBank/EXIOD",
+      "path": "Resources/DataBank/EXIOD",
+      "preset": null,
+      "data_type": null,
+      "manual_access": null,
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=Resources/DataBank/EXIOD/CurrentDataBank",
+      "path": "Resources/DataBank/EXIOD/CurrentDataBank",
+      "preset": null,
+      "data_type": null,
+      "manual_access": null,
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=Resources/DataBank/EXIOD/Name",
+      "path": "Resources/DataBank/EXIOD/Name",
+      "preset": null,
+      "data_type": null,
+      "manual_access": null,
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=Resources/DataBank/EXIOD/NameFormat",
+      "path": "Resources/DataBank/EXIOD/NameFormat",
+      "preset": null,
+      "data_type": null,
+      "manual_access": null,
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=Resources/DataBank/FNPRD",
+      "path": "Resources/DataBank/FNPRD",
+      "preset": null,
+      "data_type": null,
+      "manual_access": null,
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=Resources/DataBank/FNPRD/CurrentDataBank",
+      "path": "Resources/DataBank/FNPRD/CurrentDataBank",
+      "preset": null,
+      "data_type": null,
+      "manual_access": null,
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=Resources/DataBank/FNPRD/Name",
+      "path": "Resources/DataBank/FNPRD/Name",
+      "preset": null,
+      "data_type": null,
+      "manual_access": null,
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=Resources/DataBank/FNPRD/NameFormat",
+      "path": "Resources/DataBank/FNPRD/NameFormat",
+      "preset": null,
+      "data_type": null,
+      "manual_access": null,
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=Resources/DataBank/GMMC",
+      "path": "Resources/DataBank/GMMC",
+      "preset": null,
+      "data_type": null,
+      "manual_access": null,
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=Resources/DataBank/GMMC/CurrentDataBank",
+      "path": "Resources/DataBank/GMMC/CurrentDataBank",
+      "preset": null,
+      "data_type": null,
+      "manual_access": null,
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=Resources/DataBank/GMMC/Name",
+      "path": "Resources/DataBank/GMMC/Name",
+      "preset": null,
+      "data_type": null,
+      "manual_access": null,
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=Resources/DataBank/GMMC/NameFormat",
+      "path": "Resources/DataBank/GMMC/NameFormat",
+      "preset": null,
+      "data_type": null,
+      "manual_access": null,
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=Resources/DataBank/MCRN",
+      "path": "Resources/DataBank/MCRN",
+      "preset": null,
+      "data_type": null,
+      "manual_access": null,
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=Resources/DataBank/MCRN/C500",
+      "path": "Resources/DataBank/MCRN/C500",
+      "preset": null,
+      "data_type": null,
+      "manual_access": null,
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=Resources/DataBank/MCRN/C500/Value",
+      "path": "Resources/DataBank/MCRN/C500/Value",
+      "preset": null,
+      "data_type": null,
+      "manual_access": null,
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=Resources/DataBank/MCRN/C501",
+      "path": "Resources/DataBank/MCRN/C501",
+      "preset": null,
+      "data_type": null,
+      "manual_access": null,
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=Resources/DataBank/MCRN/CurrentDataBank",
+      "path": "Resources/DataBank/MCRN/CurrentDataBank",
+      "preset": null,
+      "data_type": null,
+      "manual_access": null,
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=Resources/DataBank/MCRN/Name",
+      "path": "Resources/DataBank/MCRN/Name",
+      "preset": null,
+      "data_type": null,
+      "manual_access": null,
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=Resources/DataBank/MCRN/NameFormat",
+      "path": "Resources/DataBank/MCRN/NameFormat",
+      "preset": null,
+      "data_type": null,
+      "manual_access": null,
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=Resources/DataBank/MCRS",
+      "path": "Resources/DataBank/MCRS",
+      "preset": "mcrs",
+      "data_type": "String",
+      "manual_access": "read/write",
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=Resources/DataBank/MCRS/C500",
+      "path": "Resources/DataBank/MCRS/C500",
+      "preset": null,
+      "data_type": null,
+      "manual_access": null,
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=Resources/DataBank/MCRS/C500/Value",
+      "path": "Resources/DataBank/MCRS/C500/Value",
+      "preset": null,
+      "data_type": null,
+      "manual_access": null,
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=Resources/DataBank/MCRS/C501",
+      "path": "Resources/DataBank/MCRS/C501",
+      "preset": null,
+      "data_type": null,
+      "manual_access": null,
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=Resources/DataBank/MCRS/CurrentDataBank",
+      "path": "Resources/DataBank/MCRS/CurrentDataBank",
+      "preset": null,
+      "data_type": null,
+      "manual_access": null,
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=Resources/DataBank/MCRS/Name",
+      "path": "Resources/DataBank/MCRS/Name",
+      "preset": null,
+      "data_type": null,
+      "manual_access": null,
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=Resources/DataBank/MCRS/NameFormat",
+      "path": "Resources/DataBank/MCRS/NameFormat",
+      "preset": null,
+      "data_type": null,
+      "manual_access": null,
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=Resources/DataBank/MPRD",
+      "path": "Resources/DataBank/MPRD",
+      "preset": null,
+      "data_type": null,
+      "manual_access": null,
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=Resources/DataBank/MPRD/CurrentDataBank",
+      "path": "Resources/DataBank/MPRD/CurrentDataBank",
+      "preset": null,
+      "data_type": null,
+      "manual_access": null,
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=Resources/DataBank/MPRD/M11000000",
+      "path": "Resources/DataBank/MPRD/M11000000",
+      "preset": null,
+      "data_type": null,
+      "manual_access": null,
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=Resources/DataBank/MPRD/M11010000",
+      "path": "Resources/DataBank/MPRD/M11010000",
+      "preset": null,
+      "data_type": null,
+      "manual_access": null,
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=Resources/DataBank/MPRD/Name",
+      "path": "Resources/DataBank/MPRD/Name",
+      "preset": null,
+      "data_type": null,
+      "manual_access": null,
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=Resources/DataBank/MPRD/NameFormat",
+      "path": "Resources/DataBank/MPRD/NameFormat",
+      "preset": null,
+      "data_type": null,
+      "manual_access": null,
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=Resources/DataBank/MSPSD",
+      "path": "Resources/DataBank/MSPSD",
+      "preset": null,
+      "data_type": null,
+      "manual_access": null,
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=Resources/DataBank/MSPSD/CurrentDataBank",
+      "path": "Resources/DataBank/MSPSD/CurrentDataBank",
+      "preset": null,
+      "data_type": null,
+      "manual_access": null,
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=Resources/DataBank/MSPSD/Name",
+      "path": "Resources/DataBank/MSPSD/Name",
+      "preset": null,
+      "data_type": null,
+      "manual_access": null,
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=Resources/DataBank/MSPSD/NameFormat",
+      "path": "Resources/DataBank/MSPSD/NameFormat",
+      "preset": null,
+      "data_type": null,
+      "manual_access": null,
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=Resources/DataBank/POSN",
+      "path": "Resources/DataBank/POSN",
+      "preset": "posn",
+      "data_type": "String",
+      "manual_access": "read/write",
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=Resources/DataBank/POSN/B001",
+      "path": "Resources/DataBank/POSN/B001",
+      "preset": null,
+      "data_type": null,
+      "manual_access": null,
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=Resources/DataBank/POSN/CurrentDataBank",
+      "path": "Resources/DataBank/POSN/CurrentDataBank",
+      "preset": null,
+      "data_type": null,
+      "manual_access": null,
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=Resources/DataBank/POSN/G054",
+      "path": "Resources/DataBank/POSN/G054",
+      "preset": null,
+      "data_type": null,
+      "manual_access": null,
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=Resources/DataBank/POSN/H001",
+      "path": "Resources/DataBank/POSN/H001",
+      "preset": null,
+      "data_type": null,
+      "manual_access": null,
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=Resources/DataBank/POSN/Name",
+      "path": "Resources/DataBank/POSN/Name",
+      "preset": null,
+      "data_type": null,
+      "manual_access": null,
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=Resources/DataBank/POSN/NameFormat",
+      "path": "Resources/DataBank/POSN/NameFormat",
+      "preset": null,
+      "data_type": null,
+      "manual_access": null,
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=Resources/DataBank/POSN/X001",
+      "path": "Resources/DataBank/POSN/X001",
+      "preset": null,
+      "data_type": null,
+      "manual_access": null,
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=Resources/DataBank/POSS",
+      "path": "Resources/DataBank/POSS",
+      "preset": null,
+      "data_type": null,
+      "manual_access": null,
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=Resources/DataBank/POSS/B001",
+      "path": "Resources/DataBank/POSS/B001",
+      "preset": null,
+      "data_type": null,
+      "manual_access": null,
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=Resources/DataBank/POSS/G054",
+      "path": "Resources/DataBank/POSS/G054",
+      "preset": null,
+      "data_type": null,
+      "manual_access": null,
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=Resources/DataBank/POSS/H001",
+      "path": "Resources/DataBank/POSS/H001",
+      "preset": null,
+      "data_type": null,
+      "manual_access": null,
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=Resources/DataBank/POSS/Name",
+      "path": "Resources/DataBank/POSS/Name",
+      "preset": null,
+      "data_type": null,
+      "manual_access": null,
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=Resources/DataBank/POSS/NameFormat",
+      "path": "Resources/DataBank/POSS/NameFormat",
+      "preset": null,
+      "data_type": null,
+      "manual_access": null,
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=Resources/DataBank/POSS/X001",
+      "path": "Resources/DataBank/POSS/X001",
+      "preset": null,
+      "data_type": null,
+      "manual_access": null,
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=Resources/DataBank/TLOAD",
+      "path": "Resources/DataBank/TLOAD",
+      "preset": null,
+      "data_type": null,
+      "manual_access": null,
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=Resources/DataBank/TLOAD/CurrentDataBank",
+      "path": "Resources/DataBank/TLOAD/CurrentDataBank",
+      "preset": null,
+      "data_type": null,
+      "manual_access": null,
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=Resources/DataBank/TLOAD/Name",
+      "path": "Resources/DataBank/TLOAD/Name",
+      "preset": null,
+      "data_type": null,
+      "manual_access": null,
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=Resources/DataBank/TLOAD/NameFormat",
+      "path": "Resources/DataBank/TLOAD/NameFormat",
+      "preset": null,
+      "data_type": null,
+      "manual_access": null,
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=Resources/DataBank/TOLC",
+      "path": "Resources/DataBank/TOLC",
+      "preset": null,
+      "data_type": null,
+      "manual_access": null,
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=Resources/DataBank/TOLC/CurrentDataBank",
+      "path": "Resources/DataBank/TOLC/CurrentDataBank",
+      "preset": null,
+      "data_type": null,
+      "manual_access": null,
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=Resources/DataBank/TOLC/Name",
+      "path": "Resources/DataBank/TOLC/Name",
+      "preset": null,
+      "data_type": null,
+      "manual_access": null,
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=Resources/DataBank/TOLC/NameFormat",
+      "path": "Resources/DataBank/TOLC/NameFormat",
+      "preset": null,
+      "data_type": null,
+      "manual_access": null,
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=Resources/DataBank/TOLN",
+      "path": "Resources/DataBank/TOLN",
+      "preset": "toln",
+      "data_type": "String",
+      "manual_access": "read/write",
+      "enabled_by_default": true
+    },
+    {
+      "node_id": "ns=3;s=Resources/DataBank/TOLN/CurrentDataBank",
+      "path": "Resources/DataBank/TOLN/CurrentDataBank",
+      "preset": null,
+      "data_type": null,
+      "manual_access": null,
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=Resources/DataBank/TOLN/M001",
+      "path": "Resources/DataBank/TOLN/M001",
+      "preset": null,
+      "data_type": null,
+      "manual_access": null,
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=Resources/DataBank/TOLN/Name",
+      "path": "Resources/DataBank/TOLN/Name",
+      "preset": null,
+      "data_type": null,
+      "manual_access": null,
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=Resources/DataBank/TOLN/NameFormat",
+      "path": "Resources/DataBank/TOLN/NameFormat",
+      "preset": null,
+      "data_type": null,
+      "manual_access": null,
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=Resources/DataBank/TOLN/T001",
+      "path": "Resources/DataBank/TOLN/T001",
+      "preset": null,
+      "data_type": null,
+      "manual_access": null,
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=Resources/DataBank/TOLN/T001/L90_R",
+      "path": "Resources/DataBank/TOLN/T001/L90_R",
+      "preset": null,
+      "data_type": null,
+      "manual_access": null,
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=Resources/DataBank/TOLN/T001/L90_X",
+      "path": "Resources/DataBank/TOLN/T001/L90_X",
+      "preset": null,
+      "data_type": null,
+      "manual_access": null,
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=Resources/DataBank/TOLN/T001/L90_Y",
+      "path": "Resources/DataBank/TOLN/T001/L90_Y",
+      "preset": null,
+      "data_type": null,
+      "manual_access": null,
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=Resources/DataBank/TOLN/T001/L90_Z",
+      "path": "Resources/DataBank/TOLN/T001/L90_Z",
+      "preset": null,
+      "data_type": null,
+      "manual_access": null,
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=Resources/DataBank/TOLN/T001/L91_R",
+      "path": "Resources/DataBank/TOLN/T001/L91_R",
+      "preset": null,
+      "data_type": null,
+      "manual_access": null,
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=Resources/DataBank/TOLN/T001/L91_X",
+      "path": "Resources/DataBank/TOLN/T001/L91_X",
+      "preset": null,
+      "data_type": null,
+      "manual_access": null,
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=Resources/DataBank/TOLN/T001/L91_Y",
+      "path": "Resources/DataBank/TOLN/T001/L91_Y",
+      "preset": null,
+      "data_type": null,
+      "manual_access": null,
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=Resources/DataBank/TOLN/T001/L91_Z",
+      "path": "Resources/DataBank/TOLN/T001/L91_Z",
+      "preset": null,
+      "data_type": null,
+      "manual_access": null,
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=Resources/DataBank/TOLN/T001/L97_Q",
+      "path": "Resources/DataBank/TOLN/T001/L97_Q",
+      "preset": null,
+      "data_type": null,
+      "manual_access": null,
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=Resources/DataBank/TOLN/T001/L97_R",
+      "path": "Resources/DataBank/TOLN/T001/L97_R",
+      "preset": null,
+      "data_type": null,
+      "manual_access": null,
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=Resources/DataBank/TOLN/T001/L97_V",
+      "path": "Resources/DataBank/TOLN/T001/L97_V",
+      "preset": null,
+      "data_type": null,
+      "manual_access": null,
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=Resources/DataBank/TOLN/T001/L97_W",
+      "path": "Resources/DataBank/TOLN/T001/L97_W",
+      "preset": null,
+      "data_type": null,
+      "manual_access": null,
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=Resources/DataBank/TOLN/V001",
+      "path": "Resources/DataBank/TOLN/V001",
+      "preset": null,
+      "data_type": null,
+      "manual_access": null,
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=Resources/DataBank/TOLN/V001/ToolNo1",
+      "path": "Resources/DataBank/TOLN/V001/ToolNo1",
+      "preset": null,
+      "data_type": null,
+      "manual_access": null,
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=Resources/DataBank/TOLS",
+      "path": "Resources/DataBank/TOLS",
+      "preset": null,
+      "data_type": null,
+      "manual_access": null,
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=Resources/DataBank/TOLS/CurrentDataBank",
+      "path": "Resources/DataBank/TOLS/CurrentDataBank",
+      "preset": null,
+      "data_type": null,
+      "manual_access": null,
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=Resources/DataBank/TOLS/M001",
+      "path": "Resources/DataBank/TOLS/M001",
+      "preset": null,
+      "data_type": null,
+      "manual_access": null,
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=Resources/DataBank/TOLS/Name",
+      "path": "Resources/DataBank/TOLS/Name",
+      "preset": null,
+      "data_type": null,
+      "manual_access": null,
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=Resources/DataBank/TOLS/NameFormat",
+      "path": "Resources/DataBank/TOLS/NameFormat",
+      "preset": null,
+      "data_type": null,
+      "manual_access": null,
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=Resources/DataBank/TOLS/T001",
+      "path": "Resources/DataBank/TOLS/T001",
+      "preset": null,
+      "data_type": null,
+      "manual_access": null,
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=Resources/DataBank/TOLS/T001/L90_R",
+      "path": "Resources/DataBank/TOLS/T001/L90_R",
+      "preset": null,
+      "data_type": null,
+      "manual_access": null,
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=Resources/DataBank/TOLS/T001/L90_X",
+      "path": "Resources/DataBank/TOLS/T001/L90_X",
+      "preset": null,
+      "data_type": null,
+      "manual_access": null,
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=Resources/DataBank/TOLS/T001/L90_Y",
+      "path": "Resources/DataBank/TOLS/T001/L90_Y",
+      "preset": null,
+      "data_type": null,
+      "manual_access": null,
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=Resources/DataBank/TOLS/T001/L90_Z",
+      "path": "Resources/DataBank/TOLS/T001/L90_Z",
+      "preset": null,
+      "data_type": null,
+      "manual_access": null,
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=Resources/DataBank/TOLS/T001/L91_R",
+      "path": "Resources/DataBank/TOLS/T001/L91_R",
+      "preset": null,
+      "data_type": null,
+      "manual_access": null,
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=Resources/DataBank/TOLS/T001/L91_X",
+      "path": "Resources/DataBank/TOLS/T001/L91_X",
+      "preset": null,
+      "data_type": null,
+      "manual_access": null,
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=Resources/DataBank/TOLS/T001/L91_Y",
+      "path": "Resources/DataBank/TOLS/T001/L91_Y",
+      "preset": null,
+      "data_type": null,
+      "manual_access": null,
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=Resources/DataBank/TOLS/T001/L91_Z",
+      "path": "Resources/DataBank/TOLS/T001/L91_Z",
+      "preset": null,
+      "data_type": null,
+      "manual_access": null,
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=Resources/DataBank/TOLS/T001/L97_Q",
+      "path": "Resources/DataBank/TOLS/T001/L97_Q",
+      "preset": null,
+      "data_type": null,
+      "manual_access": null,
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=Resources/DataBank/TOLS/T001/L97_R",
+      "path": "Resources/DataBank/TOLS/T001/L97_R",
+      "preset": null,
+      "data_type": null,
+      "manual_access": null,
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=Resources/DataBank/TOLS/T001/L97_V",
+      "path": "Resources/DataBank/TOLS/T001/L97_V",
+      "preset": null,
+      "data_type": null,
+      "manual_access": null,
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=Resources/DataBank/TOLS/T001/L97_W",
+      "path": "Resources/DataBank/TOLS/T001/L97_W",
+      "preset": null,
+      "data_type": null,
+      "manual_access": null,
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=Resources/DataBank/TOLS/V001",
+      "path": "Resources/DataBank/TOLS/V001",
+      "preset": null,
+      "data_type": null,
+      "manual_access": null,
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=Resources/DataBank/TOLS/V001/ToolNo1",
+      "path": "Resources/DataBank/TOLS/V001/ToolNo1",
+      "preset": null,
+      "data_type": null,
+      "manual_access": null,
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=Resources/DataBank/TPTNC",
+      "path": "Resources/DataBank/TPTNC",
+      "preset": null,
+      "data_type": null,
+      "manual_access": null,
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=Resources/DataBank/TPTNC/CurrentDataBank",
+      "path": "Resources/DataBank/TPTNC/CurrentDataBank",
+      "preset": null,
+      "data_type": null,
+      "manual_access": null,
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=Resources/DataBank/TPTNC/Name",
+      "path": "Resources/DataBank/TPTNC/Name",
+      "preset": null,
+      "data_type": null,
+      "manual_access": null,
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=Resources/DataBank/TPTNC/NameFormat",
+      "path": "Resources/DataBank/TPTNC/NameFormat",
+      "preset": null,
+      "data_type": null,
+      "manual_access": null,
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=Resources/DataBank/TPUC",
+      "path": "Resources/DataBank/TPUC",
+      "preset": null,
+      "data_type": null,
+      "manual_access": null,
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=Resources/DataBank/TPUC/CurrentDataBank",
+      "path": "Resources/DataBank/TPUC/CurrentDataBank",
+      "preset": null,
+      "data_type": null,
+      "manual_access": null,
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=Resources/DataBank/TPUC/Name",
+      "path": "Resources/DataBank/TPUC/Name",
+      "preset": null,
+      "data_type": null,
+      "manual_access": null,
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=Resources/DataBank/TPUC/NameFormat",
+      "path": "Resources/DataBank/TPUC/NameFormat",
+      "preset": null,
+      "data_type": null,
+      "manual_access": null,
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=Resources/DataBank/UPRD",
+      "path": "Resources/DataBank/UPRD",
+      "preset": null,
+      "data_type": null,
+      "manual_access": null,
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=Resources/DataBank/UPRD/CurrentDataBank",
+      "path": "Resources/DataBank/UPRD/CurrentDataBank",
+      "preset": null,
+      "data_type": null,
+      "manual_access": null,
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=Resources/DataBank/UPRD/Name",
+      "path": "Resources/DataBank/UPRD/Name",
+      "preset": null,
+      "data_type": null,
+      "manual_access": null,
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=Resources/DataBank/UPRD/NameFormat",
+      "path": "Resources/DataBank/UPRD/NameFormat",
+      "preset": null,
+      "data_type": null,
+      "manual_access": null,
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=Resources/DataBank/UPRD/U010000",
+      "path": "Resources/DataBank/UPRD/U010000",
+      "preset": null,
+      "data_type": null,
+      "manual_access": null,
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=Resources/DataBank/UPRD/U010000/U010001",
+      "path": "Resources/DataBank/UPRD/U010000/U010001",
+      "preset": null,
+      "data_type": null,
+      "manual_access": null,
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=Resources/DataBank/UPRD/U010500",
+      "path": "Resources/DataBank/UPRD/U010500",
+      "preset": null,
+      "data_type": null,
+      "manual_access": null,
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=Resources/Directory",
+      "path": "Resources/Directory",
+      "preset": null,
+      "data_type": null,
+      "manual_access": null,
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=Resources/Directory/CreateFolder",
+      "path": "Resources/Directory/CreateFolder",
+      "preset": null,
+      "data_type": null,
+      "manual_access": null,
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=Resources/Directory/DeleteAllProgram",
+      "path": "Resources/Directory/DeleteAllProgram",
+      "preset": null,
+      "data_type": null,
+      "manual_access": null,
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=Resources/Directory/DeleteFile",
+      "path": "Resources/Directory/DeleteFile",
+      "preset": null,
+      "data_type": null,
+      "manual_access": null,
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=Resources/Directory/DeleteFolder",
+      "path": "Resources/Directory/DeleteFolder",
+      "preset": null,
+      "data_type": null,
+      "manual_access": null,
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=Resources/Directory/File",
+      "path": "Resources/Directory/File",
+      "preset": null,
+      "data_type": null,
+      "manual_access": null,
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=Resources/Directory/File/BinaryValue",
+      "path": "Resources/Directory/File/BinaryValue",
+      "preset": null,
+      "data_type": null,
+      "manual_access": null,
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=Resources/Directory/File/Name",
+      "path": "Resources/Directory/File/Name",
+      "preset": null,
+      "data_type": null,
+      "manual_access": null,
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=Resources/Directory/File/Value",
+      "path": "Resources/Directory/File/Value",
+      "preset": null,
+      "data_type": null,
+      "manual_access": null,
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=Resources/Directory/Files",
+      "path": "Resources/Directory/Files",
+      "preset": null,
+      "data_type": null,
+      "manual_access": null,
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=Resources/Directory/Files/Name",
+      "path": "Resources/Directory/Files/Name",
+      "preset": null,
+      "data_type": null,
+      "manual_access": null,
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=Resources/Directory/Folders",
+      "path": "Resources/Directory/Folders",
+      "preset": null,
+      "data_type": null,
+      "manual_access": null,
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=Resources/Directory/Folders/Name",
+      "path": "Resources/Directory/Folders/Name",
+      "preset": null,
+      "data_type": null,
+      "manual_access": null,
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=Resources/Directory/Path",
+      "path": "Resources/Directory/Path",
+      "preset": null,
+      "data_type": null,
+      "manual_access": null,
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=Resources/Directory/Programs",
+      "path": "Resources/Directory/Programs",
+      "preset": null,
+      "data_type": null,
+      "manual_access": null,
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=Resources/Directory/Programs/Name",
+      "path": "Resources/Directory/Programs/Name",
+      "preset": null,
+      "data_type": null,
+      "manual_access": null,
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=Resources/MemoryCard",
+      "path": "Resources/MemoryCard",
+      "preset": null,
+      "data_type": null,
+      "manual_access": null,
+      "enabled_by_default": false
+    },
+    {
+      "node_id": "ns=3;s=Resources/MemoryCard/ManagedData",
+      "path": "Resources/MemoryCard/ManagedData",
+      "preset": null,
+      "data_type": null,
+      "manual_access": null,
+      "enabled_by_default": false
+    }
+  ]
+}

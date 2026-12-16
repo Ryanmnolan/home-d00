@@ -1,0 +1,154 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Brother CNC (read-only)",
+        "description": "Connects to the machine's OPC UA server and only reads. Nothing is ever written to the machine. Most Brother machines need the OPC UA username and password.",
+        "data": {
+          "name": "Name in Home Assistant",
+          "host": "Machine IP address",
+          "port": "OPC UA port",
+          "username": "Username",
+          "password": "Password",
+          "timeout": "Timeout",
+          "max_batch": "Most nodes in one read request"
+        }
+      },
+      "check": {
+        "title": "Tag check",
+        "description": "{summary}\n\nPress Submit to add the machine."
+      }
+    },
+    "error": {
+      "cannot_connect": "Can't reach the machine. Check the IP, port 4840 and that OPC UA is on.",
+      "invalid_auth": "Username or password rejected.",
+      "bad_flows": "That isn't a Node-RED flows.json (or the file wasn't found).",
+      "bad_nodeid": "Not a valid node ID (example: ns=3;s=Panel/Data/PANEL).",
+      "write_node": "That is a write/method node (mode, panel keys, program select, start/stop, tool editor). This integration is read-only.",
+      "name_taken": "That name is already used.",
+      "unknown": "Unexpected error, see the log."
+    },
+    "abort": {
+      "already_configured": "This machine is already added."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Brother CNC settings",
+        "menu_options": {
+          "tags": "Tags on / off",
+          "rates": "Poll rates (running / idle)",
+          "sensors": "Sensors on / off",
+          "machine": "Machine settings (turret, doors, alarm file)",
+          "node_ids": "Node IDs",
+          "check": "Test the tags now",
+          "custom_add": "Add a custom node",
+          "custom_remove": "Remove custom nodes",
+          "find_nodes": "Find more nodes (Node-RED import / browse)",
+          "connection": "Connection settings"
+        }
+      },
+      "tags": {
+        "title": "Tags on / off",
+        "description": "Only ticked tags are read. Turning a tag off also removes the sensors built from it.",
+        "data": {
+          "tags": "Tags"
+        }
+      },
+      "rates": {
+        "title": "Poll rates",
+        "description": "Running = while a program runs (or run state unknown). Idle = machine not running. Rates use shared steps so tags line up and go out in one request. ATCTLD is always read together with PDSP."
+      },
+      "sensors": {
+        "title": "Sensors on / off",
+        "data": {
+          "sensors": "Sensors"
+        }
+      },
+      "machine": {
+        "title": "Machine settings",
+        "description": "Turret size is used for the tools left/right of the spindle. Alarm file: copy alarm_codes.json from the Node-RED Pi into your HA config folder to get alarm messages, causes and solutions.",
+        "data": {
+          "turret_size": "Turret size (pockets)",
+          "ignore_outer_door": "Ignore outer door (stuck at OPEN on some machines)",
+          "alarm_codes_file": "Alarm codes file"
+        }
+      },
+      "node_ids": {
+        "title": "Node IDs",
+        "description": "Blank = the Brother default. Write/method nodes are refused."
+      },
+      "check": {
+        "title": "Tag check",
+        "description": "{summary}"
+      },
+      "find_nodes": {
+        "title": "Find more nodes",
+        "menu_options": {
+          "import_flows": "Import from a Node-RED flows.json",
+          "browse": "Browse the machine"
+        }
+      },
+      "import_flows": {
+        "title": "Import from Node-RED",
+        "description": "Read nodes only: items feeding write or method clients are skipped.",
+        "data": {
+          "flows_json": "Paste flows.json here",
+          "file_path": "…or a file in your config folder (e.g. flows.json)"
+        }
+      },
+      "browse": {
+        "title": "Browse the machine",
+        "description": "Walks the machine's node tree (read-only). Takes a few seconds."
+      },
+      "review": {
+        "title": "Nodes found",
+        "description": "{summary}"
+      },
+      "custom_add": {
+        "title": "Add a custom node",
+        "description": "Pick a node found by import/browse, or type a node ID. Custom nodes show the raw value.",
+        "data": {
+          "name": "Name",
+          "node_id": "Node ID",
+          "kind": "Type",
+          "unit": "Unit (optional)",
+          "interval": "Poll every"
+        }
+      },
+      "custom_remove": {
+        "title": "Remove custom nodes",
+        "data": {
+          "remove": "Remove"
+        }
+      },
+      "connection": {
+        "title": "Connection",
+        "data": {
+          "name": "Name in Home Assistant",
+          "host": "Machine IP address",
+          "port": "OPC UA port",
+          "username": "Username",
+          "password": "Password",
+          "timeout": "Timeout",
+          "max_batch": "Most nodes in one read request"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Can't reach the machine. Check the IP, port 4840 and that OPC UA is on.",
+      "invalid_auth": "Username or password rejected.",
+      "bad_flows": "That isn't a Node-RED flows.json (or the file wasn't found).",
+      "bad_nodeid": "Not a valid node ID (example: ns=3;s=Panel/Data/PANEL).",
+      "write_node": "That is a write/method node (mode, panel keys, program select, start/stop, tool editor). This integration is read-only.",
+      "name_taken": "That name is already used.",
+      "unknown": "Unexpected error, see the log."
+    },
+    "abort": {
+      "nothing_enabled": "Turn some tags on first.",
+      "no_custom": "There are no custom nodes.",
+      "checked": "Done."
+    }
+  }
+}

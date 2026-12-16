@@ -1,0 +1,46 @@
+type: markdown
+title: Brother position monitor
+content: '{% set e = ''sensor.brother_cnc_axis_positions'' %}
+
+  {% set m = state_attr(e, ''machine'') %}
+
+  {% if states(e) in [''unknown'', ''unavailable''] or not m %}
+
+  Axis data unavailable.
+
+  {% else %}
+
+  **Language:** {{ state_attr(e, ''language'') | default(''Unknown'', true) }} · Coordinates
+  in controller units.
+
+
+  | Axis | Machine | Relative | Absolute | Remaining |
+
+  |---|---:|---:|---:|---:|
+
+  {% set r = state_attr(e, ''relative'') or {} -%}
+
+  {% set a = state_attr(e, ''absolute'') or {} -%}
+
+  {% set d = state_attr(e, ''remaining'') or {} -%}
+
+  {% for axis in [''X'',''Y'',''Z'',''4'',''5'',''6'',''7'',''8'',''P1'',''P2'',''P3'',''P4'']
+  if axis in m -%}
+
+  | {{ axis }} | {{ m.get(axis) if m.get(axis) is not none else ''—'' }} | {{ r.get(axis)
+  if r.get(axis) is not none else ''—'' }} | {{ a.get(axis) if a.get(axis) is not
+  none else ''—'' }} | {{ d.get(axis) if d.get(axis) is not none else ''—'' }} |
+
+  {% endfor %}
+
+  {% endif %}
+
+
+  **Modal G group values:** {{ (state_attr(''sensor.brother_cnc_modal_codes'',''g_codes'')
+  or []) | join('', '') | e }}
+
+
+  **Modal M group values:** {{ (state_attr(''sensor.brother_cnc_modal_codes'',''m_codes'')
+  or []) | join('', '') | e }}
+
+  '

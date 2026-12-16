@@ -1,0 +1,15 @@
+type: custom:brother-cnc-card
+entity: binary_sensor.brother_cnc_opc_ua_connection
+layout: control
+name: M300 — Cell 1
+subtitle: Production monitoring
+theme_preset: industrial_dark
+background_color: [17, 24, 39]
+accent_color: [0, 200, 255]
+value_size: 30
+label_spindle_speed: Spindle RPM
+label_counter_1: Job A
+heading_machining: Live machining
+labels:
+  Door: Front door
+  Length: Tool length

@@ -1,0 +1,20 @@
+{
+  "domain": "brother_cnc",
+  "name": "Brother CNC (OPC UA, read-only)",
+  "codeowners": [],
+  "config_flow": true,
+  "dependencies": [
+    "http"
+  ],
+  "documentation": "https://github.com/Ryanmnolan/ha-brother-cnc",
+  "integration_type": "device",
+  "iot_class": "local_polling",
+  "issue_tracker": "https://github.com/Ryanmnolan/ha-brother-cnc/issues",
+  "loggers": [
+    "asyncua"
+  ],
+  "requirements": [
+    "asyncua==2.0.1"
+  ],
+  "version": "0.4.4"
+}

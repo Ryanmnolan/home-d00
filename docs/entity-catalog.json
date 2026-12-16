@@ -1,0 +1,1342 @@
+[
+  {
+    "key": "op_mode",
+    "name": "Operation mode",
+    "domain": "sensor",
+    "sources": [
+      "panel"
+    ],
+    "unit": null,
+    "enabled_by_default": true,
+    "has_data_attributes": true
+  },
+  {
+    "key": "block_skip",
+    "name": "Block skip",
+    "domain": "binary_sensor",
+    "sources": [
+      "panel"
+    ],
+    "unit": null,
+    "enabled_by_default": true,
+    "has_data_attributes": false
+  },
+  {
+    "key": "opt_stop",
+    "name": "Optional stop",
+    "domain": "binary_sensor",
+    "sources": [
+      "panel"
+    ],
+    "unit": null,
+    "enabled_by_default": true,
+    "has_data_attributes": false
+  },
+  {
+    "key": "single_block",
+    "name": "Single block",
+    "domain": "binary_sensor",
+    "sources": [
+      "panel"
+    ],
+    "unit": null,
+    "enabled_by_default": true,
+    "has_data_attributes": false
+  },
+  {
+    "key": "dry_run",
+    "name": "Dry run",
+    "domain": "binary_sensor",
+    "sources": [
+      "panel"
+    ],
+    "unit": null,
+    "enabled_by_default": true,
+    "has_data_attributes": false
+  },
+  {
+    "key": "machine_lock",
+    "name": "Machine lock",
+    "domain": "binary_sensor",
+    "sources": [
+      "panel"
+    ],
+    "unit": null,
+    "enabled_by_default": true,
+    "has_data_attributes": false
+  },
+  {
+    "key": "coolant",
+    "name": "Coolant flood pump",
+    "domain": "binary_sensor",
+    "sources": [
+      "panel"
+    ],
+    "unit": null,
+    "enabled_by_default": true,
+    "has_data_attributes": false
+  },
+  {
+    "key": "chip_shower",
+    "name": "Washdown pump",
+    "domain": "binary_sensor",
+    "sources": [
+      "panel"
+    ],
+    "unit": null,
+    "enabled_by_default": true,
+    "has_data_attributes": false
+  },
+  {
+    "key": "door_open",
+    "name": "Door",
+    "domain": "binary_sensor",
+    "sources": [
+      "panel"
+    ],
+    "unit": null,
+    "enabled_by_default": true,
+    "has_data_attributes": true
+  },
+  {
+    "key": "door_outer",
+    "name": "Outer door",
+    "domain": "binary_sensor",
+    "sources": [
+      "panel"
+    ],
+    "unit": null,
+    "enabled_by_default": false,
+    "has_data_attributes": false
+  },
+  {
+    "key": "door_inner",
+    "name": "Inner door",
+    "domain": "binary_sensor",
+    "sources": [
+      "panel"
+    ],
+    "unit": null,
+    "enabled_by_default": false,
+    "has_data_attributes": false
+  },
+  {
+    "key": "door_side",
+    "name": "Side door",
+    "domain": "binary_sensor",
+    "sources": [
+      "panel"
+    ],
+    "unit": null,
+    "enabled_by_default": false,
+    "has_data_attributes": false
+  },
+  {
+    "key": "rapid_override",
+    "name": "Rapid override",
+    "domain": "sensor",
+    "sources": [
+      "panel"
+    ],
+    "unit": "%",
+    "enabled_by_default": true,
+    "has_data_attributes": false
+  },
+  {
+    "key": "feed_override",
+    "name": "Feed override",
+    "domain": "sensor",
+    "sources": [
+      "panel"
+    ],
+    "unit": "%",
+    "enabled_by_default": true,
+    "has_data_attributes": false
+  },
+  {
+    "key": "spindle_override",
+    "name": "Spindle override",
+    "domain": "sensor",
+    "sources": [
+      "panel"
+    ],
+    "unit": "%",
+    "enabled_by_default": true,
+    "has_data_attributes": false
+  },
+  {
+    "key": "estop",
+    "name": "Emergency stop",
+    "domain": "binary_sensor",
+    "sources": [
+      "panel"
+    ],
+    "unit": null,
+    "enabled_by_default": true,
+    "has_data_attributes": false
+  },
+  {
+    "key": "data_protection",
+    "name": "Data protection",
+    "domain": "sensor",
+    "sources": [
+      "panel"
+    ],
+    "unit": null,
+    "enabled_by_default": false,
+    "has_data_attributes": false
+  },
+  {
+    "key": "interlock_right",
+    "name": "Door interlock right",
+    "domain": "binary_sensor",
+    "sources": [
+      "panel"
+    ],
+    "unit": null,
+    "enabled_by_default": false,
+    "has_data_attributes": false
+  },
+  {
+    "key": "interlock_left",
+    "name": "Door interlock left",
+    "domain": "binary_sensor",
+    "sources": [
+      "panel"
+    ],
+    "unit": null,
+    "enabled_by_default": false,
+    "has_data_attributes": false
+  },
+  {
+    "key": "program",
+    "name": "Program",
+    "domain": "sensor",
+    "sources": [
+      "mem"
+    ],
+    "unit": null,
+    "enabled_by_default": true,
+    "has_data_attributes": true
+  },
+  {
+    "key": "running",
+    "name": "Program running",
+    "domain": "binary_sensor",
+    "sources": [
+      "mem"
+    ],
+    "unit": null,
+    "enabled_by_default": true,
+    "has_data_attributes": false
+  },
+  {
+    "key": "feed_rate",
+    "name": "Feed rate",
+    "domain": "sensor",
+    "sources": [
+      "pdsp"
+    ],
+    "unit": "mm/min",
+    "enabled_by_default": true,
+    "has_data_attributes": false
+  },
+  {
+    "key": "spindle_speed",
+    "name": "Spindle speed",
+    "domain": "sensor",
+    "sources": [
+      "pdsp"
+    ],
+    "unit": "rpm",
+    "enabled_by_default": true,
+    "has_data_attributes": false
+  },
+  {
+    "key": "spindle_tool",
+    "name": "Spindle tool",
+    "domain": "sensor",
+    "sources": [
+      "pdsp"
+    ],
+    "unit": null,
+    "enabled_by_default": true,
+    "has_data_attributes": false
+  },
+  {
+    "key": "next_tool",
+    "name": "Next tool",
+    "domain": "sensor",
+    "sources": [
+      "pdsp"
+    ],
+    "unit": null,
+    "enabled_by_default": true,
+    "has_data_attributes": false
+  },
+  {
+    "key": "spindle_pot",
+    "name": "Spindle pot",
+    "domain": "sensor",
+    "sources": [
+      "pdsp"
+    ],
+    "unit": null,
+    "enabled_by_default": false,
+    "has_data_attributes": false
+  },
+  {
+    "key": "inner_pallet",
+    "name": "Inner pallet",
+    "domain": "sensor",
+    "sources": [
+      "pdsp"
+    ],
+    "unit": null,
+    "enabled_by_default": false,
+    "has_data_attributes": false
+  },
+  {
+    "key": "part_count_1",
+    "name": "Part counter 1",
+    "domain": "sensor",
+    "sources": [
+      "wkcntr"
+    ],
+    "unit": null,
+    "enabled_by_default": true,
+    "has_data_attributes": true
+  },
+  {
+    "key": "part_target_1",
+    "name": "Part target 1",
+    "domain": "sensor",
+    "sources": [
+      "wkcntr"
+    ],
+    "unit": null,
+    "enabled_by_default": true,
+    "has_data_attributes": false
+  },
+  {
+    "key": "part_count_2",
+    "name": "Part counter 2",
+    "domain": "sensor",
+    "sources": [
+      "wkcntr"
+    ],
+    "unit": null,
+    "enabled_by_default": true,
+    "has_data_attributes": true
+  },
+  {
+    "key": "part_target_2",
+    "name": "Part target 2",
+    "domain": "sensor",
+    "sources": [
+      "wkcntr"
+    ],
+    "unit": null,
+    "enabled_by_default": true,
+    "has_data_attributes": false
+  },
+  {
+    "key": "part_count_3",
+    "name": "Part counter 3",
+    "domain": "sensor",
+    "sources": [
+      "wkcntr"
+    ],
+    "unit": null,
+    "enabled_by_default": true,
+    "has_data_attributes": true
+  },
+  {
+    "key": "part_target_3",
+    "name": "Part target 3",
+    "domain": "sensor",
+    "sources": [
+      "wkcntr"
+    ],
+    "unit": null,
+    "enabled_by_default": true,
+    "has_data_attributes": false
+  },
+  {
+    "key": "part_count_4",
+    "name": "Part counter 4",
+    "domain": "sensor",
+    "sources": [
+      "wkcntr"
+    ],
+    "unit": null,
+    "enabled_by_default": true,
+    "has_data_attributes": true
+  },
+  {
+    "key": "part_target_4",
+    "name": "Part target 4",
+    "domain": "sensor",
+    "sources": [
+      "wkcntr"
+    ],
+    "unit": null,
+    "enabled_by_default": true,
+    "has_data_attributes": false
+  },
+  {
+    "key": "alarm_active",
+    "name": "Alarm",
+    "domain": "binary_sensor",
+    "sources": [
+      "alarm"
+    ],
+    "unit": null,
+    "enabled_by_default": true,
+    "has_data_attributes": false
+  },
+  {
+    "key": "alarms",
+    "name": "Active alarms",
+    "domain": "sensor",
+    "sources": [
+      "alarm"
+    ],
+    "unit": null,
+    "enabled_by_default": true,
+    "has_data_attributes": true
+  },
+  {
+    "key": "tool_spindle_name",
+    "name": "Spindle tool name",
+    "domain": "sensor",
+    "sources": [
+      "pdsp",
+      "atctld",
+      "toln"
+    ],
+    "unit": null,
+    "enabled_by_default": true,
+    "has_data_attributes": true
+  },
+  {
+    "key": "tool_list",
+    "name": "Tool list",
+    "domain": "sensor",
+    "sources": [
+      "toln"
+    ],
+    "unit": null,
+    "enabled_by_default": true,
+    "has_data_attributes": true
+  },
+  {
+    "key": "spindle_tool_life",
+    "name": "Spindle tool life",
+    "domain": "sensor",
+    "sources": [
+      "pdsp",
+      "atctld",
+      "toln"
+    ],
+    "unit": null,
+    "enabled_by_default": false,
+    "has_data_attributes": false
+  },
+  {
+    "key": "position_list",
+    "name": "Axis positions",
+    "domain": "sensor",
+    "sources": [
+      "pdsp"
+    ],
+    "unit": null,
+    "enabled_by_default": true,
+    "has_data_attributes": true
+  },
+  {
+    "key": "modal_codes",
+    "name": "Modal codes",
+    "domain": "sensor",
+    "sources": [
+      "pdsp"
+    ],
+    "unit": null,
+    "enabled_by_default": true,
+    "has_data_attributes": true
+  },
+  {
+    "key": "axis_machine_x",
+    "name": "Machine X",
+    "domain": "sensor",
+    "sources": [
+      "pdsp"
+    ],
+    "unit": null,
+    "enabled_by_default": false,
+    "has_data_attributes": false
+  },
+  {
+    "key": "axis_machine_y",
+    "name": "Machine Y",
+    "domain": "sensor",
+    "sources": [
+      "pdsp"
+    ],
+    "unit": null,
+    "enabled_by_default": false,
+    "has_data_attributes": false
+  },
+  {
+    "key": "axis_machine_z",
+    "name": "Machine Z",
+    "domain": "sensor",
+    "sources": [
+      "pdsp"
+    ],
+    "unit": null,
+    "enabled_by_default": false,
+    "has_data_attributes": false
+  },
+  {
+    "key": "axis_machine_4",
+    "name": "Machine 4",
+    "domain": "sensor",
+    "sources": [
+      "pdsp"
+    ],
+    "unit": null,
+    "enabled_by_default": false,
+    "has_data_attributes": false
+  },
+  {
+    "key": "axis_machine_5",
+    "name": "Machine 5",
+    "domain": "sensor",
+    "sources": [
+      "pdsp"
+    ],
+    "unit": null,
+    "enabled_by_default": false,
+    "has_data_attributes": false
+  },
+  {
+    "key": "axis_machine_6",
+    "name": "Machine 6",
+    "domain": "sensor",
+    "sources": [
+      "pdsp"
+    ],
+    "unit": null,
+    "enabled_by_default": false,
+    "has_data_attributes": false
+  },
+  {
+    "key": "axis_machine_7",
+    "name": "Machine 7",
+    "domain": "sensor",
+    "sources": [
+      "pdsp"
+    ],
+    "unit": null,
+    "enabled_by_default": false,
+    "has_data_attributes": false
+  },
+  {
+    "key": "axis_machine_8",
+    "name": "Machine 8",
+    "domain": "sensor",
+    "sources": [
+      "pdsp"
+    ],
+    "unit": null,
+    "enabled_by_default": false,
+    "has_data_attributes": false
+  },
+  {
+    "key": "axis_machine_p1",
+    "name": "Machine P1",
+    "domain": "sensor",
+    "sources": [
+      "pdsp"
+    ],
+    "unit": null,
+    "enabled_by_default": false,
+    "has_data_attributes": false
+  },
+  {
+    "key": "axis_machine_p2",
+    "name": "Machine P2",
+    "domain": "sensor",
+    "sources": [
+      "pdsp"
+    ],
+    "unit": null,
+    "enabled_by_default": false,
+    "has_data_attributes": false
+  },
+  {
+    "key": "axis_machine_p3",
+    "name": "Machine P3",
+    "domain": "sensor",
+    "sources": [
+      "pdsp"
+    ],
+    "unit": null,
+    "enabled_by_default": false,
+    "has_data_attributes": false
+  },
+  {
+    "key": "axis_machine_p4",
+    "name": "Machine P4",
+    "domain": "sensor",
+    "sources": [
+      "pdsp"
+    ],
+    "unit": null,
+    "enabled_by_default": false,
+    "has_data_attributes": false
+  },
+  {
+    "key": "axis_absolute_x",
+    "name": "Absolute X",
+    "domain": "sensor",
+    "sources": [
+      "pdsp"
+    ],
+    "unit": null,
+    "enabled_by_default": false,
+    "has_data_attributes": false
+  },
+  {
+    "key": "axis_absolute_y",
+    "name": "Absolute Y",
+    "domain": "sensor",
+    "sources": [
+      "pdsp"
+    ],
+    "unit": null,
+    "enabled_by_default": false,
+    "has_data_attributes": false
+  },
+  {
+    "key": "axis_absolute_z",
+    "name": "Absolute Z",
+    "domain": "sensor",
+    "sources": [
+      "pdsp"
+    ],
+    "unit": null,
+    "enabled_by_default": false,
+    "has_data_attributes": false
+  },
+  {
+    "key": "axis_absolute_4",
+    "name": "Absolute 4",
+    "domain": "sensor",
+    "sources": [
+      "pdsp"
+    ],
+    "unit": null,
+    "enabled_by_default": false,
+    "has_data_attributes": false
+  },
+  {
+    "key": "axis_absolute_5",
+    "name": "Absolute 5",
+    "domain": "sensor",
+    "sources": [
+      "pdsp"
+    ],
+    "unit": null,
+    "enabled_by_default": false,
+    "has_data_attributes": false
+  },
+  {
+    "key": "axis_absolute_6",
+    "name": "Absolute 6",
+    "domain": "sensor",
+    "sources": [
+      "pdsp"
+    ],
+    "unit": null,
+    "enabled_by_default": false,
+    "has_data_attributes": false
+  },
+  {
+    "key": "axis_absolute_7",
+    "name": "Absolute 7",
+    "domain": "sensor",
+    "sources": [
+      "pdsp"
+    ],
+    "unit": null,
+    "enabled_by_default": false,
+    "has_data_attributes": false
+  },
+  {
+    "key": "axis_absolute_8",
+    "name": "Absolute 8",
+    "domain": "sensor",
+    "sources": [
+      "pdsp"
+    ],
+    "unit": null,
+    "enabled_by_default": false,
+    "has_data_attributes": false
+  },
+  {
+    "key": "axis_absolute_p1",
+    "name": "Absolute P1",
+    "domain": "sensor",
+    "sources": [
+      "pdsp"
+    ],
+    "unit": null,
+    "enabled_by_default": false,
+    "has_data_attributes": false
+  },
+  {
+    "key": "axis_absolute_p2",
+    "name": "Absolute P2",
+    "domain": "sensor",
+    "sources": [
+      "pdsp"
+    ],
+    "unit": null,
+    "enabled_by_default": false,
+    "has_data_attributes": false
+  },
+  {
+    "key": "axis_absolute_p3",
+    "name": "Absolute P3",
+    "domain": "sensor",
+    "sources": [
+      "pdsp"
+    ],
+    "unit": null,
+    "enabled_by_default": false,
+    "has_data_attributes": false
+  },
+  {
+    "key": "axis_absolute_p4",
+    "name": "Absolute P4",
+    "domain": "sensor",
+    "sources": [
+      "pdsp"
+    ],
+    "unit": null,
+    "enabled_by_default": false,
+    "has_data_attributes": false
+  },
+  {
+    "key": "axis_relative_x",
+    "name": "Relative X",
+    "domain": "sensor",
+    "sources": [
+      "pdsp"
+    ],
+    "unit": null,
+    "enabled_by_default": false,
+    "has_data_attributes": false
+  },
+  {
+    "key": "axis_relative_y",
+    "name": "Relative Y",
+    "domain": "sensor",
+    "sources": [
+      "pdsp"
+    ],
+    "unit": null,
+    "enabled_by_default": false,
+    "has_data_attributes": false
+  },
+  {
+    "key": "axis_relative_z",
+    "name": "Relative Z",
+    "domain": "sensor",
+    "sources": [
+      "pdsp"
+    ],
+    "unit": null,
+    "enabled_by_default": false,
+    "has_data_attributes": false
+  },
+  {
+    "key": "axis_relative_4",
+    "name": "Relative 4",
+    "domain": "sensor",
+    "sources": [
+      "pdsp"
+    ],
+    "unit": null,
+    "enabled_by_default": false,
+    "has_data_attributes": false
+  },
+  {
+    "key": "axis_relative_5",
+    "name": "Relative 5",
+    "domain": "sensor",
+    "sources": [
+      "pdsp"
+    ],
+    "unit": null,
+    "enabled_by_default": false,
+    "has_data_attributes": false
+  },
+  {
+    "key": "axis_relative_6",
+    "name": "Relative 6",
+    "domain": "sensor",
+    "sources": [
+      "pdsp"
+    ],
+    "unit": null,
+    "enabled_by_default": false,
+    "has_data_attributes": false
+  },
+  {
+    "key": "axis_relative_7",
+    "name": "Relative 7",
+    "domain": "sensor",
+    "sources": [
+      "pdsp"
+    ],
+    "unit": null,
+    "enabled_by_default": false,
+    "has_data_attributes": false
+  },
+  {
+    "key": "axis_relative_8",
+    "name": "Relative 8",
+    "domain": "sensor",
+    "sources": [
+      "pdsp"
+    ],
+    "unit": null,
+    "enabled_by_default": false,
+    "has_data_attributes": false
+  },
+  {
+    "key": "axis_relative_p1",
+    "name": "Relative P1",
+    "domain": "sensor",
+    "sources": [
+      "pdsp"
+    ],
+    "unit": null,
+    "enabled_by_default": false,
+    "has_data_attributes": false
+  },
+  {
+    "key": "axis_relative_p2",
+    "name": "Relative P2",
+    "domain": "sensor",
+    "sources": [
+      "pdsp"
+    ],
+    "unit": null,
+    "enabled_by_default": false,
+    "has_data_attributes": false
+  },
+  {
+    "key": "axis_relative_p3",
+    "name": "Relative P3",
+    "domain": "sensor",
+    "sources": [
+      "pdsp"
+    ],
+    "unit": null,
+    "enabled_by_default": false,
+    "has_data_attributes": false
+  },
+  {
+    "key": "axis_relative_p4",
+    "name": "Relative P4",
+    "domain": "sensor",
+    "sources": [
+      "pdsp"
+    ],
+    "unit": null,
+    "enabled_by_default": false,
+    "has_data_attributes": false
+  },
+  {
+    "key": "axis_remaining_x",
+    "name": "Remaining X",
+    "domain": "sensor",
+    "sources": [
+      "pdsp"
+    ],
+    "unit": null,
+    "enabled_by_default": false,
+    "has_data_attributes": false
+  },
+  {
+    "key": "axis_remaining_y",
+    "name": "Remaining Y",
+    "domain": "sensor",
+    "sources": [
+      "pdsp"
+    ],
+    "unit": null,
+    "enabled_by_default": false,
+    "has_data_attributes": false
+  },
+  {
+    "key": "axis_remaining_z",
+    "name": "Remaining Z",
+    "domain": "sensor",
+    "sources": [
+      "pdsp"
+    ],
+    "unit": null,
+    "enabled_by_default": false,
+    "has_data_attributes": false
+  },
+  {
+    "key": "axis_remaining_4",
+    "name": "Remaining 4",
+    "domain": "sensor",
+    "sources": [
+      "pdsp"
+    ],
+    "unit": null,
+    "enabled_by_default": false,
+    "has_data_attributes": false
+  },
+  {
+    "key": "axis_remaining_5",
+    "name": "Remaining 5",
+    "domain": "sensor",
+    "sources": [
+      "pdsp"
+    ],
+    "unit": null,
+    "enabled_by_default": false,
+    "has_data_attributes": false
+  },
+  {
+    "key": "axis_remaining_6",
+    "name": "Remaining 6",
+    "domain": "sensor",
+    "sources": [
+      "pdsp"
+    ],
+    "unit": null,
+    "enabled_by_default": false,
+    "has_data_attributes": false
+  },
+  {
+    "key": "axis_remaining_7",
+    "name": "Remaining 7",
+    "domain": "sensor",
+    "sources": [
+      "pdsp"
+    ],
+    "unit": null,
+    "enabled_by_default": false,
+    "has_data_attributes": false
+  },
+  {
+    "key": "axis_remaining_8",
+    "name": "Remaining 8",
+    "domain": "sensor",
+    "sources": [
+      "pdsp"
+    ],
+    "unit": null,
+    "enabled_by_default": false,
+    "has_data_attributes": false
+  },
+  {
+    "key": "axis_remaining_p1",
+    "name": "Remaining P1",
+    "domain": "sensor",
+    "sources": [
+      "pdsp"
+    ],
+    "unit": null,
+    "enabled_by_default": false,
+    "has_data_attributes": false
+  },
+  {
+    "key": "axis_remaining_p2",
+    "name": "Remaining P2",
+    "domain": "sensor",
+    "sources": [
+      "pdsp"
+    ],
+    "unit": null,
+    "enabled_by_default": false,
+    "has_data_attributes": false
+  },
+  {
+    "key": "axis_remaining_p3",
+    "name": "Remaining P3",
+    "domain": "sensor",
+    "sources": [
+      "pdsp"
+    ],
+    "unit": null,
+    "enabled_by_default": false,
+    "has_data_attributes": false
+  },
+  {
+    "key": "axis_remaining_p4",
+    "name": "Remaining P4",
+    "domain": "sensor",
+    "sources": [
+      "pdsp"
+    ],
+    "unit": null,
+    "enabled_by_default": false,
+    "has_data_attributes": false
+  },
+  {
+    "key": "conversation_count_1",
+    "name": "Conversation counter 1",
+    "domain": "sensor",
+    "sources": [
+      "wkcntr"
+    ],
+    "unit": null,
+    "enabled_by_default": false,
+    "has_data_attributes": true
+  },
+  {
+    "key": "conversation_target_1",
+    "name": "Conversation target 1",
+    "domain": "sensor",
+    "sources": [
+      "wkcntr"
+    ],
+    "unit": null,
+    "enabled_by_default": false,
+    "has_data_attributes": false
+  },
+  {
+    "key": "conversation_count_2",
+    "name": "Conversation counter 2",
+    "domain": "sensor",
+    "sources": [
+      "wkcntr"
+    ],
+    "unit": null,
+    "enabled_by_default": false,
+    "has_data_attributes": true
+  },
+  {
+    "key": "conversation_target_2",
+    "name": "Conversation target 2",
+    "domain": "sensor",
+    "sources": [
+      "wkcntr"
+    ],
+    "unit": null,
+    "enabled_by_default": false,
+    "has_data_attributes": false
+  },
+  {
+    "key": "conversation_count_3",
+    "name": "Conversation counter 3",
+    "domain": "sensor",
+    "sources": [
+      "wkcntr"
+    ],
+    "unit": null,
+    "enabled_by_default": false,
+    "has_data_attributes": true
+  },
+  {
+    "key": "conversation_target_3",
+    "name": "Conversation target 3",
+    "domain": "sensor",
+    "sources": [
+      "wkcntr"
+    ],
+    "unit": null,
+    "enabled_by_default": false,
+    "has_data_attributes": false
+  },
+  {
+    "key": "conversation_count_4",
+    "name": "Conversation counter 4",
+    "domain": "sensor",
+    "sources": [
+      "wkcntr"
+    ],
+    "unit": null,
+    "enabled_by_default": false,
+    "has_data_attributes": true
+  },
+  {
+    "key": "conversation_target_4",
+    "name": "Conversation target 4",
+    "domain": "sensor",
+    "sources": [
+      "wkcntr"
+    ],
+    "unit": null,
+    "enabled_by_default": false,
+    "has_data_attributes": false
+  },
+  {
+    "key": "cycle_1",
+    "name": "Cycle time 1",
+    "domain": "sensor",
+    "sources": [
+      "prdd2"
+    ],
+    "unit": "s",
+    "enabled_by_default": true,
+    "has_data_attributes": false
+  },
+  {
+    "key": "cutting_1",
+    "name": "Cutting time 1",
+    "domain": "sensor",
+    "sources": [
+      "prdd2"
+    ],
+    "unit": "s",
+    "enabled_by_default": true,
+    "has_data_attributes": false
+  },
+  {
+    "key": "other_1",
+    "name": "Other time 1",
+    "domain": "sensor",
+    "sources": [
+      "prdd2"
+    ],
+    "unit": "s",
+    "enabled_by_default": true,
+    "has_data_attributes": false
+  },
+  {
+    "key": "cycle_2",
+    "name": "Cycle time 2",
+    "domain": "sensor",
+    "sources": [
+      "prdd2"
+    ],
+    "unit": "s",
+    "enabled_by_default": true,
+    "has_data_attributes": false
+  },
+  {
+    "key": "cutting_2",
+    "name": "Cutting time 2",
+    "domain": "sensor",
+    "sources": [
+      "prdd2"
+    ],
+    "unit": "s",
+    "enabled_by_default": true,
+    "has_data_attributes": false
+  },
+  {
+    "key": "other_2",
+    "name": "Other time 2",
+    "domain": "sensor",
+    "sources": [
+      "prdd2"
+    ],
+    "unit": "s",
+    "enabled_by_default": true,
+    "has_data_attributes": false
+  },
+  {
+    "key": "cycle_history",
+    "name": "Cycle history",
+    "domain": "sensor",
+    "sources": [
+      "prdd2"
+    ],
+    "unit": null,
+    "enabled_by_default": true,
+    "has_data_attributes": true
+  },
+  {
+    "key": "executing_program",
+    "name": "Executing program",
+    "domain": "sensor",
+    "sources": [
+      "running_program"
+    ],
+    "unit": null,
+    "enabled_by_default": true,
+    "has_data_attributes": false
+  },
+  {
+    "key": "main_program",
+    "name": "Main program",
+    "domain": "sensor",
+    "sources": [
+      "running_program"
+    ],
+    "unit": null,
+    "enabled_by_default": true,
+    "has_data_attributes": false
+  },
+  {
+    "key": "block",
+    "name": "Executing block",
+    "domain": "sensor",
+    "sources": [
+      "running_program"
+    ],
+    "unit": null,
+    "enabled_by_default": true,
+    "has_data_attributes": false
+  },
+  {
+    "key": "status_history",
+    "name": "Machine status history",
+    "domain": "sensor",
+    "sources": [
+      "prdd3"
+    ],
+    "unit": null,
+    "enabled_by_default": true,
+    "has_data_attributes": true
+  },
+  {
+    "key": "machine_monitor",
+    "name": "Machine monitor",
+    "domain": "sensor",
+    "sources": [
+      "montr"
+    ],
+    "unit": null,
+    "enabled_by_default": true,
+    "has_data_attributes": true
+  },
+  {
+    "key": "operation_time",
+    "name": "Operation time",
+    "domain": "sensor",
+    "sources": [
+      "operation_time"
+    ],
+    "unit": "s",
+    "enabled_by_default": true,
+    "has_data_attributes": false
+  },
+  {
+    "key": "controller_version",
+    "name": "Controller version",
+    "domain": "sensor",
+    "sources": [
+      "ver"
+    ],
+    "unit": null,
+    "enabled_by_default": true,
+    "has_data_attributes": true
+  },
+  {
+    "key": "measurement_results",
+    "name": "Measurement results",
+    "domain": "sensor",
+    "sources": [
+      "msrrsd"
+    ],
+    "unit": null,
+    "enabled_by_default": true,
+    "has_data_attributes": true
+  },
+  {
+    "key": "maintenance_notices",
+    "name": "Maintenance notices",
+    "domain": "sensor",
+    "sources": [
+      "maintc"
+    ],
+    "unit": null,
+    "enabled_by_default": true,
+    "has_data_attributes": true
+  },
+  {
+    "key": "energy_log",
+    "name": "Power consumption records",
+    "domain": "sensor",
+    "sources": [
+      "eplog"
+    ],
+    "unit": null,
+    "enabled_by_default": true,
+    "has_data_attributes": true
+  },
+  {
+    "key": "alarm_history",
+    "name": "Alarm history",
+    "domain": "sensor",
+    "sources": [
+      "log"
+    ],
+    "unit": null,
+    "enabled_by_default": true,
+    "has_data_attributes": true
+  },
+  {
+    "key": "older_alarm_history",
+    "name": "Older alarm history",
+    "domain": "sensor",
+    "sources": [
+      "logbk"
+    ],
+    "unit": null,
+    "enabled_by_default": true,
+    "has_data_attributes": true
+  },
+  {
+    "key": "work_offsets",
+    "name": "Work offsets",
+    "domain": "sensor",
+    "sources": [
+      "posn"
+    ],
+    "unit": null,
+    "enabled_by_default": true,
+    "has_data_attributes": true
+  },
+  {
+    "key": "macro_variables",
+    "name": "Macro variables",
+    "domain": "sensor",
+    "sources": [
+      "mcrs"
+    ],
+    "unit": null,
+    "enabled_by_default": true,
+    "has_data_attributes": true
+  },
+  {
+    "key": "diag_connection",
+    "name": "OPC UA connection",
+    "domain": "binary_sensor",
+    "sources": [],
+    "unit": null,
+    "enabled_by_default": true,
+    "has_data_attributes": true
+  },
+  {
+    "key": "diag_read_time",
+    "name": "OPC UA read time",
+    "domain": "sensor",
+    "sources": [],
+    "unit": "ms",
+    "enabled_by_default": true,
+    "has_data_attributes": true
+  },
+  {
+    "key": "diag_paused",
+    "name": "Paused nodes",
+    "domain": "sensor",
+    "sources": [],
+    "unit": null,
+    "enabled_by_default": true,
+    "has_data_attributes": true
+  }
+]

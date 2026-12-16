@@ -1,0 +1,30 @@
+type: markdown
+content: |
+  {% set machine = 'binary_sensor.brother_cnc_opc_ua_connection' %}
+  {% set dev = device_id(machine) %}
+  {% set members = device_entities(dev) if dev else [] %}
+  {% set mid = state_attr(machine, 'brother_machine_id') %}
+  {% macro read(key) -%}
+    {%- set ns = namespace(ids=[]) -%}
+    {%- for e in members if mid and state_attr(e, 'brother_machine_id') == mid and state_attr(e, 'brother_key') == key -%}
+      {%- set ns.ids = ns.ids + [e] -%}
+    {%- endfor -%}
+    {%- if ns.ids | length == 1 and states(ns.ids[0]) not in ['unknown','unavailable'] -%}
+      {{- states(ns.ids[0]) | e | replace('|', '&#124;') | replace('\n',' ') -}}
+    {%- else -%}—{%- endif -%}
+  {%- endmacro %}
+  {% if not mid or state_attr(machine,'brother_key') != 'diag_connection' %}
+  Select a valid Brother connection entity.
+  {% elif not is_state(machine,'on') %}
+  Connection not confirmed. Live values hidden.
+  {% else %}
+  ## {{ state_attr(machine, 'machine_name') | e }}
+
+  | Metric | Value |
+  |---|---:|
+  | Spindle (rpm) | {{ read('spindle_speed') }} |
+  | Feed (mm/min) | {{ read('feed_rate') }} |
+  | Program | {{ read('program') }} |
+  | Counter 1 | {{ read('part_count_1') }} / {{ read('part_target_1') }} |
+
+  {% endif %}
