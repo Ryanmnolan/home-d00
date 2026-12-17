@@ -1,4 +1,4 @@
-# Dashboard user guide · Brother CNC v0.4.4
+# Dashboard user guide
 
 ## Start here
 
@@ -35,7 +35,7 @@ For deployments where the static route cannot be used, copy the supplied `custom
 | `position` | Machine, absolute, relative and remaining coordinates, modal groups | PDSP / Axis positions and Modal codes |
 | `diagnostics` | Read time, reconnects, batch and tag status while connected | Diagnostic entities |
 
-The control panel is a visual monitor, not a remote CNC control. Gauge maxima are display scales, not safe operating limits. Defaults are 16000 rpm and 10000 mm/min; configure them for the relevant model. Override gauges use 100% rapid and 200% feed/spindle display scales. Values are displayed even if above the scale; arcs are clamped. The live sensor units are shown, but physical unit validation remains outstanding.
+The control panel is a visual monitor, not a remote CNC control. Gauge maxima are display scales, not safe operating limits. Defaults are 16000 rpm and 10000 mm/min; configure them for the relevant model. Override gauges use 100% rapid and 200% feed/spindle display scales. Values are displayed even if above the scale; arcs are clamped. The gauges display the units reported by the sensors.
 
 ## YAML, one entity only
 
@@ -93,7 +93,7 @@ To report problems, include integration and HA versions, selected layout, saniti
 
 For custom layouts, templates and JavaScript examples, see [Build your own cards](build-your-own-cards.md) and [Entity reference](entity-reference.md).
 
-## Appearance editor (v0.4.3)
+## Appearance editor
 
 Open the dashboard, choose Edit dashboard, then edit a Brother CNC card. Select a theme preset, optionally choose individual colors, set font sizes, and enter title, subtitle, labels and section headings. Save the card. Each instance stores its own appearance; duplicating a card copies its settings. The one machine connection remains the only required entity. Clear individual settings (or delete the keys in YAML) to restore the theme defaults. Themes and label changes do not affect sensor state, units, OPC UA traffic, machine control or other cards.
 
@@ -136,7 +136,7 @@ labels:
 
 If a hex value entered in YAML is not displayed by the RGB picker, use an RGB array instead. The renderer accepts both. Changes to custom labels are confined to the supported display elements; live status wording, units, tool names, and the underlying entity names are not replaced.
 
-## Display limitations and release information (v0.4.4)
+## Display limitations
 
 The six layouts no longer display a fixed read-only header or a monitoring/version footer. The title defaults to the configured machine name; an optional `subtitle` is displayed only when supplied. This is a cosmetic change, not a change of permissions. The integration and cards are read-only: they cannot start, stop, reset, or otherwise control the CNC, and do not issue OPC UA writes or method calls.
 

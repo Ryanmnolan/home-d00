@@ -1,6 +1,6 @@
-# Entity reference — v0.4.2
+# Entity reference
 
-Generated from the integration sensor definitions. A default-enabled sensor still requires its source tags to be enabled. Values and units reflect the current implementation, not yet independently verified on physical machines. Keys are stable within a release; see the card development guide for discovery.
+Generated from the integration sensor definitions. A default-enabled sensor still requires its source tags to be enabled. Units follow the integration sensor definitions. Keys are stable within a release; see the card development guide for discovery.
 
 | Stable key | Display name | Domain | Sources | Unit | Enabled by default | Extra data attributes |
 |---|---|---|---|---|---|---|
