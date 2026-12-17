@@ -1,7 +1,7 @@
-# Security policy
+# Security
 
-Development pre-release: there is no stable supported production release yet. Report vulnerabilities privately to the repository owner (use GitHub private vulnerability reporting if enabled). Do not post credentials, exploits or sensitive machine data in public issues.
+Report security problems privately to the repository owner. Use GitHub private vulnerability reporting if enabled. Do not include passwords or customer machine data in public issues.
 
-The current integration is read-only. OPC UA security policy None does not provide transport encryption; credentials and machine data must not be exposed to untrusted networks. Use a restricted industrial network, minimum necessary access, and do not expose OPC UA to the internet.
+OPC UA security mode None does not encrypt traffic. Keep the CNC on a restricted network and never expose its OPC UA port directly to the internet.
 
-This integration is not a safety-rated system. Machine interlocks, manufacturer procedures and local controls remain authoritative. A dashboard cannot establish that a machine is safe to approach or operate.
+Home-D00 is a monitoring tool, not a safety system. Use the CNC's own controls and interlocks.

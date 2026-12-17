@@ -1,8 +1,8 @@
 # Contributing
 
-This independent integration is in private development. Obtain authorization before sharing any third-party material. Do not submit proprietary employer code, manuals, credentials, real machine dumps or unredacted diagnostics.
+Only share code and data you have permission to publish. Do not submit proprietary employer code, manuals, credentials, real machine dumps or unredacted diagnostics.
 
-Create a branch for each change and use a pull request. Describe the behavior, affected controller models and tests. Keep changes focused and update documentation. Do not introduce machine writes or calls in this read-only project stage.
+Create a branch for each change and use a pull request. Describe the behavior, affected controller models and tests. Keep changes focused and update documentation. Do not introduce machine writes or calls in the read-only integration.
 
 From the repository root, use Python 3.14 and Node.js 22:
 

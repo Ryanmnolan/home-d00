@@ -1,6 +1,9 @@
 # Changelog
 
 ## Unreleased
+- Reorganize the README and technical guides.
+- Add issue templates and compatibility records.
+- No changes to the integration code.
 - Correct repository metadata and owner.
 - Add repository validation, CI workflows and synthetic Node-RED test data.
 - Add contributor, security and physical testing documentation.

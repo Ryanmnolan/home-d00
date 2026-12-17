@@ -1,10 +1,15 @@
 # Roadmap
 
-- v0.4.4: private development pre-release.
-- Next: repository checks, original brand assets, security review and physical CNC read-only validation.
-- Public beta: documented compatibility, installation and recovery testing, publication permission and license.
-- Stable read-only release: Marketplace catalog submission after required checks pass.
-- Separate Node-RED package: direct OPC UA access, shared protocol definitions and equivalent tests; no required middle server.
-- Future write functionality: simulator-only transaction testing first; independently reviewed authorization, verification and safety requirements before any production support.
+## Home Assistant
 
-Version numbers and dates beyond v0.4.4 are provisional.
+- Complete machine and firmware compatibility records.
+- Improve dashboard examples and alarm descriptions.
+- Publish through HACS after repository and licensing checks.
+
+## Node-RED
+
+Build a separate package that connects directly to the CNC using the same protocol rules. Neither integration should require the other.
+
+## Read/write
+
+Develop writes separately from the read-only release. Pause polling during write transactions, verify results and test with a simulator before authorized machine trials.
