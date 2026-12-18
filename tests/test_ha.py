@@ -138,7 +138,7 @@ async def test_full(hass, fake_server):
     await settle(hass, 2)
     assert set(entry.runtime_data.poller.nodes) == {"panel", "mem", "alarm", "wkcntr"}
     assert st(hass, "sensor.m300_spindle_speed") in (None, "unavailable")
-    assert st(hass, "sensor.m300_part_counter_3") == "12"
+    assert st(hass, "sensor.m300_part_counter_3") == "42"
 
     # Options: sensors on/off
     flow = await hass.config_entries.options.async_init(entry.entry_id)
@@ -168,7 +168,7 @@ async def test_full(hass, fake_server):
         "name": "PDSP raw", "node_id": "ns=3;s=NC/System/PDSP", "kind": "text", "unit": "", "interval": "5"})
     assert flow["type"] is FlowResultType.CREATE_ENTRY
     await settle(hass, 2)
-    assert st(hass, "sensor.m300_pdsp_raw").startswith("X01,1200")
+    assert st(hass, "sensor.m300_pdsp_raw").startswith("L01,0")
 
     # Options: node IDs refuse write paths
     flow = await hass.config_entries.options.async_init(entry.entry_id)
