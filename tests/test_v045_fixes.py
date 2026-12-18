@@ -1,6 +1,6 @@
-"""0.4.6 regression tests: manual-checked PANEL/MEM codes and poller resilience.
+"""v0.4.5 regression tests: manual-checked PANEL/MEM codes and poller resilience.
 
-Run: python tests/test_v046.py   (needs asyncua, no Home Assistant)
+Run: python tests/test_v045_fixes.py   (needs asyncua, no Home Assistant)
 """
 
 import asyncio
