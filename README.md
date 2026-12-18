@@ -31,7 +31,7 @@ In Home Assistant, go to **Settings → Devices & services → Add integration �
 
 ## Dashboards
 
-Six card layouts are included: operator, control panel, production, tools, position and diagnostics. Each card needs just the machine's OPC UA connection entity. Change the layout, colors, labels and gauge scales to suit your shop.
+Seven card layouts are included: operator, control panel, production, tools, position, diagnostics and alarms. Each card needs just the machine's OPC UA connection entity. Change the layout, colors, labels and gauge scales to suit your shop.
 
 ```yaml
 type: custom:brother-cnc-card
@@ -41,6 +41,34 @@ name: Mill 1
 ```
 
 See the [dashboard guide](docs/dashboard-guide.md) to register the card and find your entity ID.
+
+## Dashboard examples
+
+These examples use the Home-D00 v0.4.5 cards with simulated machine data.
+
+### Operator dashboard
+
+![Operator dashboard](images/screenshots/operator.png)
+
+### Multiple machines
+
+![Dual-machine dashboard](images/screenshots/dual-machine.png)
+
+### Production monitoring
+
+![Production monitoring](images/screenshots/production.png)
+
+### Tool database
+
+![Tool database](images/screenshots/tools.png)
+
+### Alarms
+
+![Alarm monitoring](images/screenshots/alarms.png)
+
+### Card appearance
+
+![Card customization examples](images/screenshots/customization.png)
 
 ## Documentation
 
