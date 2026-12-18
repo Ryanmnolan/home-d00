@@ -1,6 +1,6 @@
-# Entity reference
+# Entity reference — v0.4.2
 
-Generated from the integration sensor definitions. A default-enabled sensor still requires its source tags to be enabled. Units follow the integration sensor definitions. Keys are stable within a release; see the card development guide for discovery.
+Generated from the integration sensor definitions. A default-enabled sensor still requires its source tags to be enabled. Values and units reflect the current implementation, not yet independently verified on physical machines. Keys are stable within a release; see the card development guide for discovery.
 
 | Stable key | Display name | Domain | Sources | Unit | Enabled by default | Extra data attributes |
 |---|---|---|---|---|---|---|
@@ -126,3 +126,7 @@ Generated from the integration sensor definitions. A default-enabled sensor stil
 | `diag_connection` | OPC UA connection | binary_sensor | Diagnostics | — | Yes | Yes |
 | `diag_read_time` | OPC UA read time | sensor | Diagnostics | ms | Yes | Yes |
 | `diag_paused` | Paused nodes | sensor | Diagnostics | — | Yes | Yes |
+
+### Alarm attributes (v0.4.5)
+
+The existing `alarms` sensor retains its entity ID and total main-slot count. Attributes distinguish `alarm_count` and `operator_message_count`; each main record has `description_known`, raw slot, code, category and auxiliary data. Local catalog matches add stop/reset levels, source page, and available descriptions. `loading_alarms` preserves raw loader slots separately. History rows include catalog messages and metadata without copying the long cause/solution into history attributes.

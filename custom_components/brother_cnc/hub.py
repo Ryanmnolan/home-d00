@@ -199,6 +199,9 @@ class BrotherHub:
             self.data[key] = parse_alarm(node.value, self.alarm_table)
         elif key in PARSERS:
             try:
+                if key in ("log", "logbk"):
+                    self.data[key] = PARSERS[key](node.value, self.alarm_table)
+                    return
                 self.data[key] = PARSERS[key](node.value)
                 if key == "toln": self.data["tool_metadata"] = parse_tool_metadata(node.value)
             except Exception:  # noqa: BLE001 - odd text must not kill polling

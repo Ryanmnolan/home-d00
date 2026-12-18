@@ -4,7 +4,7 @@
 
 Every configured machine is represented by a Home Assistant device. Each enabled sensor is an HA entity and its entity ID is user-editable. Do not derive entity IDs from a machine name, assume a shared prefix, or assume a fixed machine model.
 
-Each integration entity exposes `brother_machine_id` (opaque config-entry ID) and `brother_key` (stable role within that machine). The connection binary sensor has `brother_key: diag_connection`, `machine_name`, `read_only`, and diagnostic attributes. These metadata fields contain no OPC UA passwords. They do not grant access to a machine.
+In v0.4.2 each integration entity exposes `brother_machine_id` (opaque config-entry ID) and `brother_key` (stable role within that machine). The connection binary sensor has `brother_key: diag_connection`, `machine_name`, `read_only`, and diagnostic attributes. These metadata fields contain no OPC UA passwords. They do not grant access to a machine.
 
 Use one connection entity ID as the anchor. Resolve its machine ID and find the entity whose machine ID and key both match. If zero or multiple entities match, treat the value as unavailable. A disabled entity might not be present in the HA state machine at all. An unavailable entity may not expose its usual attributes. Do not rely on a previous cached value when connection is not confirmed.
 
@@ -173,10 +173,14 @@ To put it in the card picker, register metadata in `window.customCards` and opti
 
 The integration and these examples are independent community tooling. Monitoring status cannot substitute for the CNC's physical interlocks, local controls or authorized safety procedures.
 
-## Styling and labels
+## Styling and labels in the bundled card (v0.4.3)
 
-If the built-in layouts meet your needs, you do not need to write JavaScript. The [dashboard guide](dashboard-guide.md#appearance-editor) documents per-card RGB colors, theme presets, typography, labels and section headings. The `labels` map is intended for additional row/table labels; it uses exact default display strings as keys. Common `label_*` and `heading_*` fields take precedence. The bundled card defines scoped `--bc-*` CSS properties on its host. For your own card, define your own CSS properties and validate all values before interpolating them into styles; escape user labels or use `textContent`. Never use arbitrary HTML/CSS configuration to render untrusted values. Preserve explicit disconnected, alarm and unknown states independently of styling.
+If the built-in layouts meet your needs, you do not need to write JavaScript. The [dashboard guide](dashboard-guide.md#appearance-editor-v043) documents per-card RGB colors, theme presets, typography, labels and section headings. The `labels` map is intended for additional row/table labels; it uses exact default display strings as keys. Common `label_*` and `heading_*` fields take precedence. The bundled card defines scoped `--bc-*` CSS properties on its host. For your own card, define your own CSS properties and validate all values before interpolating them into styles; escape user labels or use `textContent`. Never use arbitrary HTML/CSS configuration to render untrusted values. Preserve explicit disconnected, alarm and unknown states independently of styling.
 
-## Card titles and status
+## Clean presentation and safety documentation (v0.4.5)
 
-The bundled layouts omit the fixed read-only header and version/disclaimer footer. Custom card authors may use a machine name and optional subtitle, while documenting that monitoring is read-only and not safety-rated in their accompanying documentation. Cosmetic settings never grant write access. Keep actual alarms, connection failures and unknown/unavailable states visible; do not interpret a reported door or emergency stop state as safety clearance. No custom card should replace native CNC interlocks or controls. See the [dashboard user guide](dashboard-guide.md#display-limitations).
+The bundled layouts omit the fixed read-only header and version/disclaimer footer. Custom card authors may use a machine name and optional subtitle, while documenting that monitoring is read-only and not safety-rated in their accompanying documentation. Cosmetic settings never grant write access. Keep actual alarms, connection failures and unknown/unavailable states visible; do not interpret a reported door or emergency stop state as safety clearance. No custom card should replace native CNC interlocks or controls. See the [dashboard user guide](dashboard-guide.md#display-limitations-and-release-information-v044).
+
+## Alarm monitor (v0.4.5)
+
+Use `layout: alarms`, or add `alarms` to `sections`. The `alarms` sensor key publishes `alarms`, `alarm_count`, `operator_message_count` and `loading_alarms` attributes. The state retains the total number of main slots. History entity keys `alarm_history` and `older_alarm_history` publish `entries` with controller timestamps and catalog-enriched messages. Do not infer that historical alarms are cleared or currently active. All values are monitoring only. See [alarm database guide](alarm-database.md).

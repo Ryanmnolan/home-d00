@@ -11,7 +11,7 @@ from asyncua import Server, ua
 
 STATS = {"reads": 0, "sizes": [], "writes": 0, "calls": 0}
 
-ALARM_SLOT = "04" + "2004" + "0" * 16  # NC2004 tool life end
+ALARM_SLOT = "04" + "2004" + "0" * 16  # NC2004 user parameter data error
 BLANK = " " * 22
 
 TAG_VALUES = {

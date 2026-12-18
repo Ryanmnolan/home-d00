@@ -2,7 +2,7 @@
   "config": {
     "step": {
       "user": {
-        "title": "Brother CNC (read-only)",
+        "title": "Home-D00",
         "description": "Connects to the machine's OPC UA server and only reads. Nothing is ever written to the machine. Most Brother machines need the OPC UA username and password.",
         "data": {
           "name": "Name in Home Assistant",
@@ -35,7 +35,7 @@
   "options": {
     "step": {
       "init": {
-        "title": "Brother CNC settings",
+        "title": "Home-D00 settings",
         "menu_options": {
           "tags": "Tags on / off",
           "rates": "Poll rates (running / idle)",

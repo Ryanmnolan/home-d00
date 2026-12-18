@@ -17,6 +17,7 @@ jobs:
           node-version: '22'
       - run: python -m compileall -q custom_components tests
       - run: python tests/test_v040.py
+      - run: python tests/test_alarms.py
       - run: node tests/test_dashboard.cjs
   simulator:
     runs-on: ubuntu-latest

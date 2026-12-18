@@ -186,43 +186,60 @@ def parse_wkcntr(raw: Any) -> dict[str, Any]:
     return {"nc": banks["A"], "conversation": banks["B"], "counters": banks["A"], **banks["A"].get(1, {})}
 
 
+def alarm_details(table: list[dict], category: str, number: int) -> dict:
+    """A missing definition is never treated as a cleared alarm."""
+    code = f"{category}{number:04d}"
+    details = _lookup_alarm(table, category, number)
+    result = {"message": f"No description available ({code})", "description_known": False}
+    if details:
+        message = details.get("message")
+        if isinstance(message, str) and message.strip():
+            result.update(message=message, description_known=True)
+        for key in ("cause", "solution", "stop_level", "reset_level", "source", "page", "page_end"):
+            if key in details:
+                result[key] = details[key]
+    return result
+
+
 def parse_alarm(raw: Any, table: list[dict] | None = None) -> dict[str, Any]:
-    """E01 is ONE row; each non-blank field is an active alarm slot."""
+    """E01 holds 36 main slots; retain raw L01 loader slots separately."""
     text = clean(raw)
     alarms: list[dict[str, Any]] = []
     line = find_line(text, "E01,")
     if line:
-        rest = line[line.index(",") + 1:]
-        for i, field in enumerate(rest.split(",")):
+        for i, field in enumerate(line.split(",")[1:]):
             if not field.strip():
                 continue
             cat_id, num_s, aux = field[0:2], field[2:6], field[6:]
             category = ALARM_CATEGORY.get(cat_id)
-            number = _int(num_s)
-            if not category or number is None:
+            if not re.fullmatch(r"[0-9]{4}", num_s) or len(field) != 22:
+                alarms.append({"slot": i+1, "code": "Unparsed", "category": "unknown", "raw": field,
+                               "message": "Unrecognized alarm slot", "description_known": False})
                 continue
+            category = category or cat_id
+            number = int(num_s)
             code = category + num_s
-            entry: dict[str, Any] = {
-                "slot": i + 1, "code": code, "category": category,
-                "number": number, "auxiliary": aux.strip(),
-            }
-            details = _lookup_alarm(table or [], category, number)
-            entry["message"] = details["message"] if details else f"Unknown alarm ({code})"
-            if details:
-                entry["cause"] = details.get("cause", "")
-                entry["solution"] = details.get("solution", "")
+            entry = {"slot": i+1, "code": code, "category": category, "number": number,
+                     "auxiliary": aux.strip(), "raw": field}
+            entry.update(alarm_details(table or [], category, number))
             alarms.append(entry)
-    return {"alarms": alarms, "count": len(alarms), "first": alarms[0] if alarms else None}
+    loader = find_line(text, "L01,")
+    loading = [{"slot": i+1, "raw": field} for i, field in enumerate(loader.split(",")[1:]) if field.strip()] if loader else []
+    return {"alarms": alarms, "count": len(alarms), "first": alarms[0] if alarms else None,
+            "operator_message_count": sum(a["category"] == "OM" for a in alarms),
+            "alarm_count": sum(a["category"] != "OM" for a in alarms), "loading_alarms": loading}
 
 
 def _lookup_alarm(table: list[dict], category: str, number: int) -> dict | None:
+    # An exact definition takes priority over a range, then the narrowest range.
+    matches = []
     for e in table:
         try:
             if e.get("category") == category and int(e["start"]) <= number <= int(e["end"]):
-                return e
-        except (KeyError, TypeError, ValueError):
+                matches.append(e)
+        except (AttributeError, KeyError, TypeError, ValueError):
             continue
-    return None
+    return min(matches, key=lambda e: int(e["end"])-int(e["start"])) if matches else None
 
 
 def parse_atctld(raw: Any) -> dict[int, int]:

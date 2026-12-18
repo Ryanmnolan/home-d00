@@ -114,11 +114,11 @@ async def test_full(hass, fake_server):
 
     # Options: alarm table file in /config gives messages
     pathlib.Path(hass.config.path("brother_alarm_codes.json")).write_text(json.dumps(
-        [{"category": "NC", "start": 2004, "end": 2004, "message": "Tool life end"}]))
+        [{"category": "NC", "start": 2004, "end": 2004, "message": "User parameter data error"}]))
     await nodes["NC/Alarm/ALARM"].write_value("E01," + ",".join([FB.ALARM_SLOT] + [FB.BLANK] * 35))
     await hass.config_entries.async_reload(entry.entry_id)
     await settle(hass, 3)
-    assert hass.states.get("sensor.m300_active_alarms").attributes["first_message"] == "Tool life end"
+    assert hass.states.get("sensor.m300_active_alarms").attributes["first_message"] == "User parameter data error"
 
     # Options: rates (running / idle)
     flow = await hass.config_entries.options.async_init(entry.entry_id)

@@ -147,7 +147,9 @@ def _alarm_attrs(d: Data) -> dict[str, Any]:
     a = d.get("alarm") or {}
     first = a.get("first") or {}
     return {"alarms": a.get("alarms", []), "first_code": first.get("code"),
-            "first_message": first.get("message")}
+            "first_message": first.get("message"),
+            "alarm_count": a.get("alarm_count"), "operator_message_count": a.get("operator_message_count"),
+            "loading_alarms": a.get("loading_alarms", [])}
 
 
 def _counter_value(index: int, field: str, bank: str = "nc") -> Callable[[Data], Any]:
