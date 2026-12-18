@@ -172,7 +172,8 @@ def _tool_list_attrs(d: Data) -> dict[str, Any]:
 
 def _mem_attrs(d: Data) -> dict[str, Any]:
     m = d.get("mem") or {}
-    return {"folder": m.get("folder"), "program": m.get("program")}
+    return {"folder": m.get("folder"), "program": m.get("program"),
+            "operation_status": m.get("operation_status")}
 
 
 SENSORS: tuple[SensorDef, ...] = (
@@ -202,10 +203,12 @@ SENSORS: tuple[SensorDef, ...] = (
     SensorDef("door_side", "Side door", "binary_sensor", ("panel",), g("panel", "door_side"),
               device_class="door", enabled=False),
     SensorDef("rapid_override", "Rapid override", "sensor", ("panel",), g("panel", "rapid_ovr"),
-              unit="%", icon="mdi:speedometer"),
+              lambda d: {"code": (d.get("panel") or {}).get("rapid_ovr_code")}, icon="mdi:speedometer"),
     SensorDef("feed_override", "Feed override", "sensor", ("panel",), g("panel", "feed_ovr"),
+              lambda d: {"prohibited": (d.get("panel") or {}).get("feed_ovr_prohibited")},
               unit="%", icon="mdi:speedometer-medium"),
     SensorDef("spindle_override", "Spindle override", "sensor", ("panel",), g("panel", "spindle_ovr"),
+              lambda d: {"prohibited": (d.get("panel") or {}).get("spindle_ovr_prohibited")},
               unit="%", icon="mdi:speedometer-slow"),
     SensorDef("estop", "Emergency stop", "binary_sensor", ("panel",), g("panel", "estop"),
               device_class="safety"),
@@ -220,6 +223,8 @@ SENSORS: tuple[SensorDef, ...] = (
               icon="mdi:file-code"),
     SensorDef("running", "Program running", "binary_sensor", ("mem",), g("mem", "running"),
               device_class="running"),
+    SensorDef("operation_status", "Operation status", "sensor", ("mem",), g("mem", "operation_status"),
+              lambda d: {"code": (d.get("mem") or {}).get("running_flag")}, icon="mdi:state-machine"),
     # PDSP -------------------------------------------------------------------
     SensorDef("feed_rate", "Feed rate", "sensor", ("pdsp",), g("pdsp", "feedrate"),
               unit="mm/min", state_class="measurement", icon="mdi:speedometer"),

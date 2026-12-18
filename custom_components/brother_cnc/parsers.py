@@ -29,6 +29,14 @@ MODE_MAP = {
     "5": "OPERATING_EDIT",
 }
 
+# Operation Manual II 3.6.5.10 (PANEL S01): rapid override is a code, not a percent.
+RAPID_OVERRIDE = {"0": "Speed 1", "1": "Speed 2", "2": "Speed 3", "3": "Speed 4",
+                  "4": "100%", "5": "0%", "9": "Prohibited"}
+OVERRIDE_PROHIBITED = 999  # feed / spindle override: 999 = override prohibited
+
+# Operation Manual II 3.6.5.8 (MEM A01): operation status.
+OPERATION_STATUS = {"0": "reset", "1": "operation", "2": "temporary_stop", "3": "block_stop"}
+
 ALARM_CATEGORY = {
     "01": "EX", "02": "EC", "03": "SV", "04": "NC",
     "05": "IO", "06": "SP", "07": "SM", "08": "SL",
@@ -100,10 +108,15 @@ def parse_panel(raw: Any) -> dict[str, Any]:
     if s01:
         f = _fields(s01)
         dp = _at(f, 4)
+        rapid = _at(f, 0)
+        feed, spindle = _num(_at(f, 1)), _num(_at(f, 2))
         out.update(
-            rapid_ovr=_num(_at(f, 0)),
-            feed_ovr=_num(_at(f, 1)),
-            spindle_ovr=_num(_at(f, 2)),
+            rapid_ovr=RAPID_OVERRIDE.get(rapid, f"UNKNOWN({rapid})") if rapid else None,
+            rapid_ovr_code=rapid,
+            feed_ovr=None if feed == OVERRIDE_PROHIBITED else feed,
+            feed_ovr_prohibited=feed == OVERRIDE_PROHIBITED,
+            spindle_ovr=None if spindle == OVERRIDE_PROHIBITED else spindle,
+            spindle_ovr_prohibited=spindle == OVERRIDE_PROHIBITED,
             estop=_at(f, 3) == "1" if _at(f, 3) in ("0", "1") else None,
             data_protection="ENABLED" if dp == "0" else "DISABLED" if dp == "1" else None,
             interlock_right=_at(f, 5) == "1" if _at(f, 5) in ("0", "1") else None,
@@ -132,6 +145,7 @@ def parse_mem(raw: Any) -> dict[str, Any]:
         "program": program_s,
         "display": display,
         "running_flag": rf,
+        "operation_status": OPERATION_STATUS.get(rf, f"UNKNOWN({rf})") if rf else None,
         "running": True if rf == "1" else False if rf == "0" else None,
     }
 

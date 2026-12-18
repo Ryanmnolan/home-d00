@@ -125,6 +125,7 @@ class BrotherReadTimeSensor(_SlowDiag):
             "last_batch_size": st.last_batch,
             "skipped_ticks": st.skipped_ticks,
             "reconnects": st.reconnects,
+            "callback_errors": st.callback_errors,
             "last_error": st.last_error,
             "alarm_table_entries": len(self.hub.alarm_table),
         }

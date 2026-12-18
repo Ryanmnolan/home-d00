@@ -95,7 +95,7 @@ async def test_full(hass, fake_server):
     assert hass.states.get("binary_sensor.m300_outer_door") is None  # off by default
 
     # Live change: door opens, alarm clears
-    await nodes["Panel/Data/PANEL"].write_value("K01,2,0,1,0,0,0,1,0\r\nD01,1,1,0\r\nS01,100,90,110,0,0,1,1")
+    await nodes["Panel/Data/PANEL"].write_value("K01,2,0,1,0,0,0,1,0\r\nD01,1,1,0\r\nS01,4,90,110,0,0,1,1")
     await nodes["NC/Alarm/ALARM"].write_value("E01," + ",".join([FB.BLANK] * 36))
     await settle(hass, 2.5)
     assert st(hass, "binary_sensor.m300_door") == "on"

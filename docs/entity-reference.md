@@ -16,15 +16,16 @@ Generated from the integration sensor definitions. A default-enabled sensor stil
 | `door_outer` | Outer door | binary_sensor | panel | — | No | No |
 | `door_inner` | Inner door | binary_sensor | panel | — | No | No |
 | `door_side` | Side door | binary_sensor | panel | — | No | No |
-| `rapid_override` | Rapid override | sensor | panel | % | Yes | No |
-| `feed_override` | Feed override | sensor | panel | % | Yes | No |
-| `spindle_override` | Spindle override | sensor | panel | % | Yes | No |
+| `rapid_override` | Rapid override | sensor | panel | — (Speed 1–4, 100%, 0%, Prohibited) | Yes | Yes |
+| `feed_override` | Feed override | sensor | panel | % (unknown when prohibited) | Yes | Yes |
+| `spindle_override` | Spindle override | sensor | panel | % (unknown when prohibited) | Yes | Yes |
 | `estop` | Emergency stop | binary_sensor | panel | — | Yes | No |
 | `data_protection` | Data protection | sensor | panel | — | No | No |
 | `interlock_right` | Door interlock right | binary_sensor | panel | — | No | No |
 | `interlock_left` | Door interlock left | binary_sensor | panel | — | No | No |
 | `program` | Program | sensor | mem | — | Yes | Yes |
 | `running` | Program running | binary_sensor | mem | — | Yes | No |
+| `operation_status` | Operation status | sensor | mem | reset / operation / temporary_stop / block_stop | Yes | Yes |
 | `feed_rate` | Feed rate | sensor | pdsp | mm/min | Yes | No |
 | `spindle_speed` | Spindle speed | sensor | pdsp | rpm | Yes | No |
 | `spindle_tool` | Spindle tool | sensor | pdsp | — | Yes | No |
