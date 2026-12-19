@@ -1,1 +1,1 @@
-asyncua==2.0.1
+asyncua==2.2.0
