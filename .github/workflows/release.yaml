@@ -21,7 +21,7 @@ jobs:
           fi
           git archive --format=zip --prefix=ha-brother-cnc/ -o "ha-brother-cnc-$VERSION.zip" HEAD
           unzip -t "ha-brother-cnc-$VERSION.zip"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: brother-cnc-release
           path: ha-brother-cnc-*.zip
