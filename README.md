@@ -1,7 +1,4 @@
-<p align="center">
-  <img src="assets/logo.png#gh-light-mode-only" alt="Home-D00" width="740">
-  <img src="assets/logo-dark-mode.png#gh-dark-mode-only" alt="Home-D00" width="740">
-</p>
+![Home-D00](assets/logo.png)
 
 # Home-D00
 
