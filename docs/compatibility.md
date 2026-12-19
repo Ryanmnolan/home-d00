@@ -1,18 +1,18 @@
 # Compatibility
 
-| Item | Supported target |
+| | |
 |---|---|
-| Controller | Brother CNC-D00 |
+| Control | Brother CNC-D00 |
 | Home Assistant | 2026.11 or newer |
-| OPC UA | Security mode None, optional login |
-| Integration in this source archive | 0.4.4 |
+| OPC UA | Security policy None, username/password or anonymous |
+| Home-D00 | 0.4.5 |
 
-## Machine records
+The OPC UA tree comes from the control, but what's inside the tags can change with the machine model and the control software version. A rotary table adds axes, a two-pallet machine adds pallet data, and so on. So I only list a machine as tested once someone has actually run the [machine test](testing.md) on it.
 
-Add a row after completing the [machine checks](testing.md). Record the actual model and software version; do not infer support from the model name alone.
+## Test records
 
-| Machine | Control software | Integration version | Result |
-|---|---|---|---|
-| Local simulator | Not applicable | 0.4.x | Development testing |
+| Machine | Control software | Home-D00 | Result | Notes |
+|---|---|---|---|---|
+| Simulator | — | 0.4.5 | Pass | Development testing only |
 
-No physical-machine results are recorded in this archive. Other controller families are not covered by this compatibility table.
+No physical machine results are recorded yet. If you run the test on yours, send the results and I'll add a row. Use the model and the control software version from the VER tag, not just the model name.

@@ -1,6 +1,8 @@
-# Entity reference — v0.4.2
+# Entity reference
 
-Generated from the integration sensor definitions. A default-enabled sensor still requires its source tags to be enabled. Values and units reflect the current implementation, not yet independently verified on physical machines. Keys are stable within a release; see the card development guide for discovery.
+Every sensor Home-D00 can create, with the tag it comes from. A sensor only works if its tags are turned on under **Configure → Tags on / off**. "Enabled by default" means the sensor is on as soon as its tag is. Sensors marked No are there but switched off. Turn them on under **Sensors on / off**.
+
+The key in the first column is the `brother_key` attribute. It doesn't change when you rename the entity, so use it in your own cards and automations (see [Build your own cards](build-your-own-cards.md)). Units are the ones Home-D00 assigns to the control's numbers. They haven't all been checked against a real machine yet, so confirm the ones you rely on.
 
 | Stable key | Display name | Domain | Sources | Unit | Enabled by default | Extra data attributes |
 |---|---|---|---|---|---|---|
@@ -128,6 +130,6 @@ Generated from the integration sensor definitions. A default-enabled sensor stil
 | `diag_read_time` | OPC UA read time | sensor | Diagnostics | ms | Yes | Yes |
 | `diag_paused` | Paused nodes | sensor | Diagnostics | — | Yes | Yes |
 
-### Alarm attributes (v0.4.5)
+### Alarm attributes
 
-The existing `alarms` sensor retains its entity ID and total main-slot count. Attributes distinguish `alarm_count` and `operator_message_count`; each main record has `description_known`, raw slot, code, category and auxiliary data. Local catalog matches add stop/reset levels, source page, and available descriptions. `loading_alarms` preserves raw loader slots separately. History rows include catalog messages and metadata without copying the long cause/solution into history attributes.
+The `alarms` sensor's state is the number of active alarm slots, operator messages included, the same way the control counts them. Its attributes split that into `alarm_count` and `operator_message_count`. Each alarm has its raw slot, code, category and auxiliary data, plus `description_known`. If you've added an [alarm descriptions file](alarm-database.md), each matched alarm also gets its message, stop and reset levels and manual page. `loading_alarms` holds loader slots as raw text. History rows carry the message but not the full cause and fix, to keep the attributes small.

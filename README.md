@@ -27,7 +27,7 @@ You need Home Assistant 2026.11 or newer, a CNC-D00 with OPC UA enabled, and a n
 
 Install using HACS as a custom repository once repository access is available, or copy the integration manually. See [installation](docs/installation.md) for both methods.
 
-In Home Assistant, go to **Settings → Devices & services → Add integration → Brother CNC**. Enter the machine name, IP address and OPC UA login. Repeat for each machine.
+In Home Assistant, go to **Settings → Devices & services → Add integration → Home-D00**. Enter the machine name, IP address and OPC UA login. Repeat for each machine.
 
 ## Dashboards
 
