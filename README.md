@@ -39,7 +39,7 @@ See the [dashboard guide](docs/dashboard-guide.md) to register the card and find
 
 ## Dashboard examples
 
-These examples use the Home-D00 v0.4.5 cards with simulated machine data.
+These examples use the Home-D00 v0.4.45 cards with simulated machine data.
 
 ### Operator dashboard
 

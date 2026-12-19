@@ -1,4 +1,4 @@
-/* Brother CNC dashboard, v0.4.5. State-only; no service calls or CNC requests. */
+/* Brother CNC dashboard, v0.4.45. State-only; no service calls or CNC requests. */
 const layouts = ['operator','control','production','tools','position','diagnostics','alarms'];
 const labels = {operator:'Operator overview',control:'CNC control panel',production:'Production monitor',tools:'Tool database',position:'Position monitor',diagnostics:'Diagnostics',alarms:'Alarm monitor'};
 const sections = ['status','machining','counters','tooling','tools','overrides','panel','position','cycle','diagnostics','alarms'];

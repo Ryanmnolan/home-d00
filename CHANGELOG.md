@@ -8,7 +8,7 @@
 - Add repository validation, CI workflows and synthetic Node-RED test data.
 - Add contributor, security and physical testing documentation.
 
-## 0.4.5 — development pre-release
+## 0.4.45 — development pre-release
 - Polling no longer stops if a parser or entity update raises; the error is counted (`callback_errors`) and logged.
 - Reconnects after a lost link are counted.
 - Rapid override reports the documented code (Speed 1–4, 100%, 0%, Prohibited) instead of a percentage; feed/spindle override 999 now reads as unknown with a `prohibited` attribute (Operation Manual II 3.6.5.10).

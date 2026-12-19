@@ -10,7 +10,7 @@ The integration serves the card file itself. You just have to tell the dashboard
 
 1. If you don't see **Resources**, turn on **Advanced mode** in your user profile.
 2. Go to **Settings → Dashboards → ⋮ → Resources → Add resource**.
-3. URL: `/brother_cnc_static/brother-cnc-card.js?v=0.4.5`. Type: **JavaScript module**.
+3. URL: `/brother_cnc_static/brother-cnc-card.js?v=0.4.45`. Type: **JavaScript module**.
 4. Refresh the browser.
 
 If you're upgrading, edit the existing resource and change the number after `?v=` instead of adding a second one. The number is only there so browsers pick up the new file.
@@ -19,11 +19,11 @@ If you manage dashboards in YAML, add it to your `resources` list:
 
 ```yaml
 resources:
-  - url: /brother_cnc_static/brother-cnc-card.js?v=0.4.5
+  - url: /brother_cnc_static/brother-cnc-card.js?v=0.4.45
     type: module
 ```
 
-If you can't use that URL, copy `custom_components/brother_cnc/frontend/brother-cnc-card.js` into your config `www` folder and register `/local/brother-cnc-card.js?v=0.4.5` instead. Use one URL or the other, not both. If you ever uninstall Home-D00, delete the resource too.
+If you can't use that URL, copy `custom_components/brother_cnc/frontend/brother-cnc-card.js` into your config `www` folder and register `/local/brother-cnc-card.js?v=0.4.45` instead. Use one URL or the other, not both. If you ever uninstall Home-D00, delete the resource too.
 
 ## Add a card
 
