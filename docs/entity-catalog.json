@@ -138,9 +138,9 @@
     "sources": [
       "panel"
     ],
-    "unit": "%",
+    "unit": null,
     "enabled_by_default": true,
-    "has_data_attributes": false
+    "has_data_attributes": true
   },
   {
     "key": "feed_override",
@@ -151,7 +151,7 @@
     ],
     "unit": "%",
     "enabled_by_default": true,
-    "has_data_attributes": false
+    "has_data_attributes": true
   },
   {
     "key": "spindle_override",
@@ -162,7 +162,7 @@
     ],
     "unit": "%",
     "enabled_by_default": true,
-    "has_data_attributes": false
+    "has_data_attributes": true
   },
   {
     "key": "estop",
@@ -229,6 +229,17 @@
     "unit": null,
     "enabled_by_default": true,
     "has_data_attributes": false
+  },
+  {
+    "key": "operation_status",
+    "name": "Operation status",
+    "domain": "sensor",
+    "sources": [
+      "mem"
+    ],
+    "unit": null,
+    "enabled_by_default": true,
+    "has_data_attributes": true
   },
   {
     "key": "feed_rate",

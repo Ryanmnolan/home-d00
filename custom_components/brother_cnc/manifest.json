@@ -1,6 +1,6 @@
 {
   "domain": "brother_cnc",
-  "name": "Brother CNC (OPC UA, read-only)",
+  "name": "Home-D00",
   "codeowners": [
     "@Ryanmnolan"
   ],
@@ -18,5 +18,5 @@
   "requirements": [
     "asyncua==2.0.1"
   ],
-  "version": "0.4.4"
+  "version": "0.4.5"
 }

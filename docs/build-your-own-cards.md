@@ -1,18 +1,23 @@
-# Build your own Brother CNC cards
+# Build your own cards
 
-## 1. Data model and stable discovery
+The bundled card covers the common screens. When you want something else, like a cell overview, a counter on a TV or a tool life list, you can build it with the standard Home Assistant cards, a Markdown template, or your own JavaScript. This page shows all three.
 
-Every configured machine is represented by a Home Assistant device. Each enabled sensor is an HA entity and its entity ID is user-editable. Do not derive entity IDs from a machine name, assume a shared prefix, or assume a fixed machine model.
+## How to find a machine's sensors
 
-Each integration entity exposes `brother_machine_id` (opaque config-entry ID) and `brother_key` (stable role within that machine). The connection binary sensor has `brother_key: diag_connection`, `machine_name`, `read_only`, and diagnostic attributes. These metadata fields contain no OPC UA passwords. They do not grant access to a machine.
+Every machine is a device, and every sensor is an entity on it. Entity IDs can be renamed, so don't build cards that guess IDs from the machine name.
 
-Use one connection entity ID as the anchor. Resolve its machine ID and find the entity whose machine ID and key both match. If zero or multiple entities match, treat the value as unavailable. A disabled entity might not be present in the HA state machine at all. An unavailable entity may not expose its usual attributes. Do not rely on a previous cached value when connection is not confirmed.
+Instead, every Home-D00 entity carries two attributes that never change:
 
-The [entity reference](entity-reference.md) lists every preset sensor key, tag, domain and unit. [entity-catalog.json](entity-catalog.json) provides the same information in a machine-readable form. Optional tags and individually disabled sensors must be enabled by the user; cards never change the poll configuration.
+- `brother_machine_id`, the same on every entity of one machine
+- `brother_key`, which says what the entity is (`spindle_speed`, `part_count_1`, `tool_list` and so on)
 
-## 2. First card using native YAML
+The OPC UA connection entity has `brother_key: diag_connection`, plus `machine_name`. Use it as the anchor: read its `brother_machine_id`, then look for the entity with that machine ID and the `brother_key` you want. If you find none, or more than one, treat the value as unavailable. A disabled entity won't be in the state list at all.
 
-No custom resource is required for this example. Add a Manual card, paste this YAML, and change the first entity ID to your machine's spindle speed entity:
+The [entity reference](entity-reference.md) lists every key with its tag and unit. [entity-catalog.json](entity-catalog.json) has the same list in a form scripts can read.
+
+## A gauge with the built-in card
+
+No extra resource needed. Add a manual card, paste this, and change the entity to your machine's spindle speed sensor (find it under **Developer tools → States**):
 
 ```yaml
 type: gauge
@@ -23,11 +28,11 @@ max: 16000
 needle: true
 ```
 
-The maximum is just a visual scale. Find exact entity IDs in Developer tools → States. Native gauge cards require an individual entity ID and do not automatically resolve other sensors. A native entities card can show a collection of IDs but must be configured with each. Use the next pattern for reusable cards with one anchor.
+`max` is just the scale. The built-in cards need one entity ID each, so they're quick but they don't follow renames. For cards you'll reuse, use the next pattern.
 
-## 3. Single-anchor Markdown template
+## A Markdown card from one anchor
 
-In Developer tools → Template, prototype your Jinja logic. `device_id()` resolves a connection entity to its device and `device_entities()` returns that device's registered entities. Match stable keys in their state attributes, not entity name suffixes. The following card works without the bundled JS module:
+This one needs only the connection entity. It finds the rest by key. Try the template in **Developer tools → Template** first, then paste it into a Markdown card:
 
 ```yaml
 type: markdown
@@ -62,26 +67,26 @@ content: |
   {% endif %}
 ```
 
-Extend the table with `read('feed_override')`, `read('op_mode')`, `read('part_count_2')`, etc. The macro returns a display string; do not use it for numerical calculations. For numerical calculations, resolve the actual state, verify `is_number(value)`, and then convert. A target of zero or an unavailable target has no defined completion percentage. Keep missing values distinct from legitimate zero readings. Binary sensors are `on`, `off`, `unknown`, or `unavailable`; for example `running` on means the reported program running bit, not a safety clearance.
+Add rows with `read('feed_override')`, `read('op_mode')`, `read('part_count_2')` and so on. The macro returns display text, so don't do math with it. For numbers, get the state, check it with `is_number()` and convert it. Keep "missing" apart from a real zero, and remember a target of 0 has no percent complete. Binary sensors are `on`, `off`, `unknown` or `unavailable`. `running` on means the control says a program is running, nothing more.
 
-## 4. Structured data attributes
+## The structured sensors
 
-Inspect the live attributes in Developer tools → States. These are the important structured sensors:
+Some sensors carry tables in their attributes. Look at them live in **Developer tools → States**.
 
 | Key | State | Attributes |
 |---|---|---|
-| `tool_list` | Tool record count | `tools` array of records; `groups`, `limits` when parsed |
-| `position_list` | Number of machine axes | `machine`, `absolute`, `relative`, `remaining` maps keyed by axis; `language` |
+| `tool_list` | Number of tools | `tools` list, plus `groups` and `limits` when the control sends them |
+| `position_list` | Number of axes | `machine`, `absolute`, `relative`, `remaining`, each by axis, plus `language` |
 | `modal_codes` | Availability text | `g_codes`, `m_codes` |
-| `alarms` | Active alarm count | `alarms`, `first_code`, `first_message` |
-| `part_count_1` through `_4` | Current NC count | `count`, `current`, `target`, `signal` and other parsed fields if present |
-| `conversation_count_1` through `_4` | Conversation count | Same structure; optional sensors |
-| `diag_read_time` | Last read latency in ms | `tags`, `read_requests`, `values_read`, `last_batch_size`, `skipped_ticks`, `reconnects`, `last_error` |
-| `diag_paused` | Paused node count | `paused` map |
+| `alarms` | Active alarm count | `alarms`, `first_code`, `first_message`, `alarm_count`, `operator_message_count`, `loading_alarms` |
+| `part_count_1` to `_4` | Current count | `count`, `current`, `target`, `signal` and any other parsed fields |
+| `conversation_count_1` to `_4` | Conversation count | Same as the part counters. Off by default. |
+| `diag_read_time` | Last read in ms | `tags`, `read_requests`, `values_read`, `last_batch_size`, `skipped_ticks`, `reconnects`, `last_error` |
+| `diag_paused` | Paused node count | `paused`, a map of node to error |
 
-TOLN records use keys `tool`, `name`, `length`, `length_wear`, `cutter_comp`, `cutter_wear`, `life_type`, `life_unit`, `initial_life`, `life_warning`, `tool_life`, `peripheral_speed`, `rotation_feed`, `s_command`, `f_command`, `maximum_speed`, `tool_wash_code`, `cts_code`, `tool_type_number`, `x_offset`, `x_wear`, `y_offset`, `y_wear`, `virtual_teeth_direction`, `maximum_angular_acceleration`. Missing fields are null. The numeric meaning and scaling must be checked against the actual controller; do not label tool life as percent or assume rotary axes use linear units.
+Each tool record in `tools` has these keys: `tool`, `name`, `length`, `length_wear`, `cutter_comp`, `cutter_wear`, `life_type`, `life_unit`, `initial_life`, `life_warning`, `tool_life`, `peripheral_speed`, `rotation_feed`, `s_command`, `f_command`, `maximum_speed`, `tool_wash_code`, `cts_code`, `tool_type_number`, `x_offset`, `x_wear`, `y_offset`, `y_wear`, `virtual_teeth_direction` and `maximum_angular_acceleration`. A field the control didn't send is null. Tool life is in whatever unit the tool is set up for, not percent. Rotary axes aren't in mm.
 
-Example tool template (replace the first line with the actual Tool list entity ID):
+A quick tool list (change the first line to your Tool list entity):
 
 ```jinja2
 {% set e = 'sensor.brother_cnc_tool_list' %}
@@ -95,11 +100,11 @@ Example tool template (replace the first line with the actual Tool list entity I
 {% endif %}
 ```
 
-This direct-ID example deliberately uses one tool-list entity; for a whole-machine card use the stable anchor lookup above. Escape controller-provided names when rendering HTML/Markdown. Large list attributes are excluded from recorder history by the integration where configured. Use separate numeric sensors for HA history graphs rather than expecting historic tool tables.
+Tool names come from the control, so escape them before putting them in HTML or Markdown. The big list attributes aren't recorded in history. If you want a graph, make a template sensor for the one number you care about.
 
-## 5. Your own JavaScript custom card
+## Your own JavaScript card
 
-Use a unique custom-element tag, not `brother-cnc-card`, to avoid conflicts. Create `config/www/my-brother-card.js`. Add the `/local/my-brother-card.js` JavaScript module resource and refresh. Paste the code below into the file. This simple card renders text via `textContent`, avoiding HTML injection. It automatically refreshes when HA supplies a new `hass` object.
+Give it its own tag name, not `brother-cnc-card`. Save this as `config/www/my-brother-card.js`, add `/local/my-brother-card.js` as a JavaScript module resource, and refresh.
 
 ```javascript
 class MyBrotherCard extends HTMLElement {
@@ -144,39 +149,31 @@ if (!customElements.get('my-brother-card')) {
 }
 ```
 
-Add as a manual card:
+Then use it:
 
 ```yaml
 type: custom:my-brother-card
 entity: binary_sensor.brother_cnc_opc_ua_connection
 ```
 
-To put it in the card picker, register metadata in `window.customCards` and optionally implement `getStubConfig(hass)` to return a sensible initial entity. See the bundled frontend source for a more complete example. Use HA theme CSS variables (`--primary-text-color`, `--card-background-color`, `--primary-color`) instead of fixed dark colors. Use flexible grids and horizontal scrolling for wide tables. Use `textContent` or escape all controller/user-derived text. Never evaluate tool names or data as code. No card should call CNC services or access OPC UA directly.
+It writes text with `textContent`, so a tool name can't inject HTML. Keep it that way in anything you add. To show it in the card picker, push an entry onto `window.customCards`. The bundled card's source is a fuller example. Use Home Assistant's theme variables (`--primary-text-color`, `--card-background-color`, `--primary-color`) so it works in light and dark themes.
 
-## 6. Developing and validating changes
+A card is only a view. It should never call services on the machine or open its own OPC UA connection.
 
-- Test with the included loopback simulator before connecting to physical equipment. Enable optional tags only as needed.
-- Create a second simulated/configured machine and confirm that cards do not mix machine data. Use a distinct simulator endpoint for the second machine.
-- Rename a spindle sensor, verify discovery is still correct, then rename the anchor and update the card's `entity` once.
-- Disable optional sensors, stop the simulator, and verify unknown data and disconnection. Do not show missing alarms as zero or missing E-stop as inactive.
-- Test mobile, tablet, narrow columns, light/dark themes, long tool names, zero target, unusually large values, quoted names and no tool data.
-- Verify native templates in Developer tools; verify JS syntax with `node --check` and frontend behavior in the actual dashboard. Test before publication.
-- For new data groups, modify sensor definitions and parsers in the integration, update the entity catalog and documentation, and add simulator fixtures and tests. A frontend card is not a new OPC UA client.
+## Test it before you rely on it
 
-## 7. Upstream references
+- Run it against the simulator first.
+- Add a second machine and make sure the card never mixes their data.
+- Rename a sensor and check the card still finds it. Then rename the anchor and update the one `entity` line.
+- Stop the simulator. The card should show disconnected, not zeros. A missing alarm isn't the same as no alarm, and a missing e-stop isn't the same as released.
+- Try it on a phone, a tablet and a narrow column, in light and dark, with long tool names, a zero target and no tool data.
+
+If you need data Home-D00 doesn't read yet, that's a change to the integration (parser, sensor, catalog, tests), not to a card.
+
+## Further reading
 
 - [Home Assistant custom cards](https://contributors.home-assistant.io/frontend/custom-ui/card/)
-- [Visual editor and picker](https://contributors.home-assistant.io/frontend/custom-ui/card-editor/)
-- [Resource registration](https://contributors.home-assistant.io/frontend/custom-ui/resources/)
+- [Card editor and picker](https://contributors.home-assistant.io/frontend/custom-ui/card-editor/)
+- [Registering resources](https://contributors.home-assistant.io/frontend/custom-ui/resources/)
 - [Markdown card](https://www.home-assistant.io/dashboards/markdown/)
 - [Templating](https://www.home-assistant.io/docs/configuration/templating/)
-
-The integration and these examples are independent community tooling. Monitoring status cannot substitute for the CNC's physical interlocks, local controls or authorized safety procedures.
-
-## Styling and labels
-
-If the built-in layouts meet your needs, you do not need to write JavaScript. The [dashboard guide](dashboard-guide.md#appearance-editor) documents per-card RGB colors, theme presets, typography, labels and section headings. The `labels` map is intended for additional row/table labels; it uses exact default display strings as keys. Common `label_*` and `heading_*` fields take precedence. The bundled card defines scoped `--bc-*` CSS properties on its host. For your own card, define your own CSS properties and validate all values before interpolating them into styles; escape user labels or use `textContent`. Never use arbitrary HTML/CSS configuration to render untrusted values. Preserve explicit disconnected, alarm and unknown states independently of styling.
-
-## Card titles and status
-
-The bundled layouts omit the fixed read-only header and version/disclaimer footer. Custom card authors may use a machine name and optional subtitle, while documenting that monitoring is read-only and not safety-rated in their accompanying documentation. Cosmetic settings never grant write access. Keep actual alarms, connection failures and unknown/unavailable states visible; do not interpret a reported door or emergency stop state as safety clearance. No custom card should replace native CNC interlocks or controls. See the [dashboard user guide](dashboard-guide.md#display-limitations).

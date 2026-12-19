@@ -76,6 +76,7 @@ class Stats:
     last_read_ms: float = 0.0
     skipped_ticks: int = 0
     reconnects: int = 0
+    callback_errors: int = 0
     last_error: str | None = None
     paused_nodes: list[str] = field(default_factory=list)
 
@@ -239,6 +240,7 @@ class Poller:
         self._tick = 0
         self._stop = asyncio.Event()
         self._backoff_i = 0
+        self._was_connected = False
         # nodes: {key: (nodeid, interval[, idle_interval[, read_with]])}
         self.nodes: dict[str, NodeState] = {}
         for key, spec in nodes.items():
@@ -326,6 +328,19 @@ class Poller:
         return changed, read_ok
 
     # ---- main loop --------------------------------------------------------
+    def _notify(self, changed: set[str], read: set[str]) -> None:
+        """A failing parser or entity must never stop polling.
+
+        If the callback raised out of run(), the task would end while
+        stats.connected stayed True, freezing stale values on screen.
+        """
+        try:
+            self.on_update(changed, read)
+        except Exception as err:  # noqa: BLE001
+            self.stats.callback_errors += 1
+            self.stats.last_error = f"update callback: {err}"
+            _LOGGER.exception("Update callback failed; polling continues")
+
     def stop(self) -> None:
         self._stop.set()
 
@@ -361,14 +376,15 @@ class Poller:
                     if await self._sleep(wait):
                         break
                     continue
-                if self._backoff_i:
+                if self._backoff_i or self._was_connected:
                     self.stats.reconnects += 1
+                self._was_connected = True
                 self._backoff_i = 0
                 self.stats.connected = True
                 self.stats.last_error = None
                 for node in self.nodes.values():  # read everything once
                     node.next_due = 0
-                self.on_update({"__connection__"}, set())
+                self._notify({"__connection__"}, set())
 
             tick = int(self._clock() - self._t0)
             if last_tick >= 0 and tick > last_tick + 1:
@@ -383,10 +399,10 @@ class Poller:
                 self.stats.connected = False
                 self.stats.last_error = str(err) or type(err).__name__
                 await self.client.disconnect()
-                self.on_update(self._mark_all_unavailable() | {"__connection__"}, set())
+                self._notify(self._mark_all_unavailable() | {"__connection__"}, set())
                 continue
             if changed or read_ok:
-                self.on_update(changed, read_ok)
+                self._notify(changed, read_ok)
             # Sleep to the start of the next whole second (shared tick grid).
             next_at = self._t0 + tick + 1
             if await self._sleep(next_at - self._clock()):

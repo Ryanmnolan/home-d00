@@ -29,6 +29,14 @@ MODE_MAP = {
     "5": "OPERATING_EDIT",
 }
 
+# Operation Manual II 3.6.5.10 (PANEL S01): rapid override is a code, not a percent.
+RAPID_OVERRIDE = {"0": "Speed 1", "1": "Speed 2", "2": "Speed 3", "3": "Speed 4",
+                  "4": "100%", "5": "0%", "9": "Prohibited"}
+OVERRIDE_PROHIBITED = 999  # feed / spindle override: 999 = override prohibited
+
+# Operation Manual II 3.6.5.8 (MEM A01): operation status.
+OPERATION_STATUS = {"0": "reset", "1": "operation", "2": "temporary_stop", "3": "block_stop"}
+
 ALARM_CATEGORY = {
     "01": "EX", "02": "EC", "03": "SV", "04": "NC",
     "05": "IO", "06": "SP", "07": "SM", "08": "SL",
@@ -100,10 +108,15 @@ def parse_panel(raw: Any) -> dict[str, Any]:
     if s01:
         f = _fields(s01)
         dp = _at(f, 4)
+        rapid = _at(f, 0)
+        feed, spindle = _num(_at(f, 1)), _num(_at(f, 2))
         out.update(
-            rapid_ovr=_num(_at(f, 0)),
-            feed_ovr=_num(_at(f, 1)),
-            spindle_ovr=_num(_at(f, 2)),
+            rapid_ovr=RAPID_OVERRIDE.get(rapid, f"UNKNOWN({rapid})") if rapid else None,
+            rapid_ovr_code=rapid,
+            feed_ovr=None if feed == OVERRIDE_PROHIBITED else feed,
+            feed_ovr_prohibited=feed == OVERRIDE_PROHIBITED,
+            spindle_ovr=None if spindle == OVERRIDE_PROHIBITED else spindle,
+            spindle_ovr_prohibited=spindle == OVERRIDE_PROHIBITED,
             estop=_at(f, 3) == "1" if _at(f, 3) in ("0", "1") else None,
             data_protection="ENABLED" if dp == "0" else "DISABLED" if dp == "1" else None,
             interlock_right=_at(f, 5) == "1" if _at(f, 5) in ("0", "1") else None,
@@ -132,6 +145,7 @@ def parse_mem(raw: Any) -> dict[str, Any]:
         "program": program_s,
         "display": display,
         "running_flag": rf,
+        "operation_status": OPERATION_STATUS.get(rf, f"UNKNOWN({rf})") if rf else None,
         "running": True if rf == "1" else False if rf == "0" else None,
     }
 
@@ -186,43 +200,60 @@ def parse_wkcntr(raw: Any) -> dict[str, Any]:
     return {"nc": banks["A"], "conversation": banks["B"], "counters": banks["A"], **banks["A"].get(1, {})}
 
 
+def alarm_details(table: list[dict], category: str, number: int) -> dict:
+    """A missing definition is never treated as a cleared alarm."""
+    code = f"{category}{number:04d}"
+    details = _lookup_alarm(table, category, number)
+    result = {"message": f"No description available ({code})", "description_known": False}
+    if details:
+        message = details.get("message")
+        if isinstance(message, str) and message.strip():
+            result.update(message=message, description_known=True)
+        for key in ("cause", "solution", "stop_level", "reset_level", "source", "page", "page_end"):
+            if key in details:
+                result[key] = details[key]
+    return result
+
+
 def parse_alarm(raw: Any, table: list[dict] | None = None) -> dict[str, Any]:
-    """E01 is ONE row; each non-blank field is an active alarm slot."""
+    """E01 holds 36 main slots; retain raw L01 loader slots separately."""
     text = clean(raw)
     alarms: list[dict[str, Any]] = []
     line = find_line(text, "E01,")
     if line:
-        rest = line[line.index(",") + 1:]
-        for i, field in enumerate(rest.split(",")):
+        for i, field in enumerate(line.split(",")[1:]):
             if not field.strip():
                 continue
             cat_id, num_s, aux = field[0:2], field[2:6], field[6:]
             category = ALARM_CATEGORY.get(cat_id)
-            number = _int(num_s)
-            if not category or number is None:
+            if not re.fullmatch(r"[0-9]{4}", num_s) or len(field) != 22:
+                alarms.append({"slot": i+1, "code": "Unparsed", "category": "unknown", "raw": field,
+                               "message": "Unrecognized alarm slot", "description_known": False})
                 continue
+            category = category or cat_id
+            number = int(num_s)
             code = category + num_s
-            entry: dict[str, Any] = {
-                "slot": i + 1, "code": code, "category": category,
-                "number": number, "auxiliary": aux.strip(),
-            }
-            details = _lookup_alarm(table or [], category, number)
-            entry["message"] = details["message"] if details else f"Unknown alarm ({code})"
-            if details:
-                entry["cause"] = details.get("cause", "")
-                entry["solution"] = details.get("solution", "")
+            entry = {"slot": i+1, "code": code, "category": category, "number": number,
+                     "auxiliary": aux.strip(), "raw": field}
+            entry.update(alarm_details(table or [], category, number))
             alarms.append(entry)
-    return {"alarms": alarms, "count": len(alarms), "first": alarms[0] if alarms else None}
+    loader = find_line(text, "L01,")
+    loading = [{"slot": i+1, "raw": field} for i, field in enumerate(loader.split(",")[1:]) if field.strip()] if loader else []
+    return {"alarms": alarms, "count": len(alarms), "first": alarms[0] if alarms else None,
+            "operator_message_count": sum(a["category"] == "OM" for a in alarms),
+            "alarm_count": sum(a["category"] != "OM" for a in alarms), "loading_alarms": loading}
 
 
 def _lookup_alarm(table: list[dict], category: str, number: int) -> dict | None:
+    # An exact definition takes priority over a range, then the narrowest range.
+    matches = []
     for e in table:
         try:
             if e.get("category") == category and int(e["start"]) <= number <= int(e["end"]):
-                return e
-        except (KeyError, TypeError, ValueError):
+                matches.append(e)
+        except (AttributeError, KeyError, TypeError, ValueError):
             continue
-    return None
+    return min(matches, key=lambda e: int(e["end"])-int(e["start"])) if matches else None
 
 
 def parse_atctld(raw: Any) -> dict[int, int]:

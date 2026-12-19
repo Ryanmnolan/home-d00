@@ -8,19 +8,20 @@ from homeassistant.components.diagnostics import async_redact_data
 from homeassistant.core import HomeAssistant
 
 from . import BrotherConfigEntry
-from .const import CONF_PASSWORD, CONF_USERNAME
+from .const import CONF_HOST, CONF_PASSWORD, CONF_USERNAME
 
 
 async def async_get_config_entry_diagnostics(hass: HomeAssistant, entry: BrotherConfigEntry) -> dict[str, Any]:
     hub = entry.runtime_data
     s = hub.poller.stats
     return {
-        "connection": async_redact_data(dict(entry.data), {CONF_PASSWORD, CONF_USERNAME}),
+        "connection": async_redact_data(dict(entry.data), {CONF_HOST, CONF_PASSWORD, CONF_USERNAME}),
         "options": dict(entry.options),
         "stats": {
             "connected": s.connected, "read_requests": s.polls, "values_read": s.nodes_read,
             "last_batch": s.last_batch, "last_read_ms": s.last_read_ms,
             "skipped_ticks": s.skipped_ticks, "reconnects": s.reconnects,
+            "callback_errors": s.callback_errors,
             "last_error": s.last_error, "paused": s.paused_nodes,
             "machine_running": hub.poller.running,
         },

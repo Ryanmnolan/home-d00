@@ -95,7 +95,7 @@ async def test_full(hass, fake_server):
     assert hass.states.get("binary_sensor.m300_outer_door") is None  # off by default
 
     # Live change: door opens, alarm clears
-    await nodes["Panel/Data/PANEL"].write_value("K01,2,0,1,0,0,0,1,0\r\nD01,1,1,0\r\nS01,100,90,110,0,0,1,1")
+    await nodes["Panel/Data/PANEL"].write_value("K01,2,0,1,0,0,0,1,0\r\nD01,1,1,0\r\nS01,4,90,110,0,0,1,1")
     await nodes["NC/Alarm/ALARM"].write_value("E01," + ",".join([FB.BLANK] * 36))
     await settle(hass, 2.5)
     assert st(hass, "binary_sensor.m300_door") == "on"
@@ -114,11 +114,11 @@ async def test_full(hass, fake_server):
 
     # Options: alarm table file in /config gives messages
     pathlib.Path(hass.config.path("brother_alarm_codes.json")).write_text(json.dumps(
-        [{"category": "NC", "start": 2004, "end": 2004, "message": "Tool life end"}]))
+        [{"category": "NC", "start": 2004, "end": 2004, "message": "User parameter data error"}]))
     await nodes["NC/Alarm/ALARM"].write_value("E01," + ",".join([FB.ALARM_SLOT] + [FB.BLANK] * 35))
     await hass.config_entries.async_reload(entry.entry_id)
     await settle(hass, 3)
-    assert hass.states.get("sensor.m300_active_alarms").attributes["first_message"] == "Tool life end"
+    assert hass.states.get("sensor.m300_active_alarms").attributes["first_message"] == "User parameter data error"
 
     # Options: rates (running / idle)
     flow = await hass.config_entries.options.async_init(entry.entry_id)
@@ -138,7 +138,7 @@ async def test_full(hass, fake_server):
     await settle(hass, 2)
     assert set(entry.runtime_data.poller.nodes) == {"panel", "mem", "alarm", "wkcntr"}
     assert st(hass, "sensor.m300_spindle_speed") in (None, "unavailable")
-    assert st(hass, "sensor.m300_part_counter_3") == "12"
+    assert st(hass, "sensor.m300_part_counter_3") == "42"
 
     # Options: sensors on/off
     flow = await hass.config_entries.options.async_init(entry.entry_id)
@@ -168,7 +168,7 @@ async def test_full(hass, fake_server):
         "name": "PDSP raw", "node_id": "ns=3;s=NC/System/PDSP", "kind": "text", "unit": "", "interval": "5"})
     assert flow["type"] is FlowResultType.CREATE_ENTRY
     await settle(hass, 2)
-    assert st(hass, "sensor.m300_pdsp_raw").startswith("X01,1200")
+    assert st(hass, "sensor.m300_pdsp_raw").startswith("L01,0")
 
     # Options: node IDs refuse write paths
     flow = await hass.config_entries.options.async_init(entry.entry_id)

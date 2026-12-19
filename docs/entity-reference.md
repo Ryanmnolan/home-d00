@@ -1,6 +1,8 @@
 # Entity reference
 
-Generated from the integration sensor definitions. A default-enabled sensor still requires its source tags to be enabled. Units follow the integration sensor definitions. Keys are stable within a release; see the card development guide for discovery.
+Every sensor Home-D00 can create, with the tag it comes from. A sensor only works if its tags are turned on under **Configure → Tags on / off**. "Enabled by default" means the sensor is on as soon as its tag is. Sensors marked No are there but switched off. Turn them on under **Sensors on / off**.
+
+The key in the first column is the `brother_key` attribute. It doesn't change when you rename the entity, so use it in your own cards and automations (see [Build your own cards](build-your-own-cards.md)). Units are the ones Home-D00 assigns to the control's numbers. They haven't all been checked against a real machine yet, so confirm the ones you rely on.
 
 | Stable key | Display name | Domain | Sources | Unit | Enabled by default | Extra data attributes |
 |---|---|---|---|---|---|---|
@@ -16,15 +18,16 @@ Generated from the integration sensor definitions. A default-enabled sensor stil
 | `door_outer` | Outer door | binary_sensor | panel | — | No | No |
 | `door_inner` | Inner door | binary_sensor | panel | — | No | No |
 | `door_side` | Side door | binary_sensor | panel | — | No | No |
-| `rapid_override` | Rapid override | sensor | panel | % | Yes | No |
-| `feed_override` | Feed override | sensor | panel | % | Yes | No |
-| `spindle_override` | Spindle override | sensor | panel | % | Yes | No |
+| `rapid_override` | Rapid override | sensor | panel | — (Speed 1–4, 100%, 0%, Prohibited) | Yes | Yes |
+| `feed_override` | Feed override | sensor | panel | % (unknown when prohibited) | Yes | Yes |
+| `spindle_override` | Spindle override | sensor | panel | % (unknown when prohibited) | Yes | Yes |
 | `estop` | Emergency stop | binary_sensor | panel | — | Yes | No |
 | `data_protection` | Data protection | sensor | panel | — | No | No |
 | `interlock_right` | Door interlock right | binary_sensor | panel | — | No | No |
 | `interlock_left` | Door interlock left | binary_sensor | panel | — | No | No |
 | `program` | Program | sensor | mem | — | Yes | Yes |
 | `running` | Program running | binary_sensor | mem | — | Yes | No |
+| `operation_status` | Operation status | sensor | mem | reset / operation / temporary_stop / block_stop | Yes | Yes |
 | `feed_rate` | Feed rate | sensor | pdsp | mm/min | Yes | No |
 | `spindle_speed` | Spindle speed | sensor | pdsp | rpm | Yes | No |
 | `spindle_tool` | Spindle tool | sensor | pdsp | — | Yes | No |
@@ -126,3 +129,7 @@ Generated from the integration sensor definitions. A default-enabled sensor stil
 | `diag_connection` | OPC UA connection | binary_sensor | Diagnostics | — | Yes | Yes |
 | `diag_read_time` | OPC UA read time | sensor | Diagnostics | ms | Yes | Yes |
 | `diag_paused` | Paused nodes | sensor | Diagnostics | — | Yes | Yes |
+
+### Alarm attributes
+
+The `alarms` sensor's state is the number of active alarm slots, operator messages included, the same way the control counts them. Its attributes split that into `alarm_count` and `operator_message_count`. Each alarm has its raw slot, code, category and auxiliary data, plus `description_known`. If you've added an [alarm descriptions file](alarm-database.md), each matched alarm also gets its message, stop and reset levels and manual page. `loading_alarms` holds loader slots as raw text. History rows carry the message but not the full cause and fix, to keep the attributes small.

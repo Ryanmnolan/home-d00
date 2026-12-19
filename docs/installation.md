@@ -1,61 +1,64 @@
-# Installation and configuration
+# Installation
+
+You need:
 
 - Home Assistant **2026.11** or newer
-- A Brother machine with a CNC-D00 controller and its OPC UA server turned on
-- A network route from Home Assistant to the machine on TCP port **4840**
-- The machine's OPC UA username and password (if login is turned on)
+- A CNC-D00 with its OPC UA server on (see [Connecting to the machine](machine-setup.md))
+- A network route from Home Assistant to the machine on TCP **4840**
+- The machine's OPC UA username and password, if it has one
 
+## Install
 
-## Installation
+### HACS
 
-### HACS (custom repository)
-
-The repository must be accessible to HACS. Home-D00 is not listed in the default HACS catalog.
+Home-D00 isn't in the default HACS list yet, so add it as a custom repository.
 
 1. In HACS, open **⋮ → Custom repositories**.
-2. Paste `https://github.com/Ryanmnolan/ha-brother-cnc-d00`, choose type **Integration**, then click **Add**.
-3. Search for **Brother CNC**, install it, and restart Home Assistant.
+2. Paste `https://github.com/Ryanmnolan/ha-brother-cnc-d00`, pick **Integration** and click **Add**.
+3. Search for **Home-D00**, download it and restart Home Assistant.
 
-### Manual
+### By hand
 
-1. Download the latest release.
-2. Copy `custom_components/brother_cnc` into your Home Assistant `config/custom_components/` folder. You should end up with `config/custom_components/brother_cnc/manifest.json`.
+1. Download the latest release zip.
+2. Copy the `custom_components/brother_cnc` folder into your Home Assistant `config/custom_components/` folder. When you're done, `config/custom_components/brother_cnc/manifest.json` should exist.
 3. Restart Home Assistant.
 
+## Add a machine
 
-## Setup
+Go to **Settings → Devices & services → Add integration** and search for **Home-D00**.
 
-1. Go to **Settings → Devices & services → Add integration → Brother CNC**.
-2. Fill in:
+| Field | Example | What it's for |
+|---|---|---|
+| Name in Home Assistant | `Mill 1` | Every entity ID starts with this, so `Mill 1` gives you `sensor.mill_1_part_counter_1`. Pick it before you build dashboards. |
+| Machine IP address | `192.168.1.50` | The IP set in the control's communication parameters |
+| OPC UA port | `4840` | Always 4840 on the D00 |
+| Username / Password | | The machine's OPC UA login. Leave blank if it allows anonymous. |
+| Timeout | `5` s | How long to wait for an answer before calling it a failure |
+| Most nodes in one read request | `100` | Leave it unless you have a reason |
 
-   | Field | Example | Notes |
-   |---|---|---|
-   | Name | `Mill 1` | Entity IDs start with this, e.g. `sensor.mill_1_part_counter_1` |
-   | Host | `192.168.1.50` | The machine's IP address |
-   | Port | `4840` | OPC UA default |
-   | Username / Password | | Leave blank if the machine allows anonymous access |
-   | Timeout | `5` s | |
-   | Max batch | `100` | Most nodes in one read request |
+Submit. The next screen reads the seven base tags once and shows something like **7 of 7 tags answering**. If you see fewer, the list shows which tag failed and why. You can add the machine anyway and fix it later from **Configure**.
 
-3. The next screen reads the seven base tags and shows how many answered, e.g. **7 of 7 tags answering**. Press **Submit**.
+Each machine becomes its own device. Add the integration again for the next machine.
 
-Each machine is added as its own device. Add the integration again for more machines.
+## Configure
 
-## Configuration
+**Settings → Devices & services → Home-D00 → Configure** opens a menu. Saving any page reloads that machine only.
 
-**Settings → Devices & services → Brother CNC → Configure**
-
-| Menu item | What it does |
+| Menu item | Use it to |
 |---|---|
-| Tags on / off | Choose which tags (and custom nodes) are read. Turning a tag off removes its sensors. |
-| Poll rates (running / idle) | Set a running rate and an idle rate for each tag |
-| Sensors on / off | Choose which sensors are created |
-| Machine settings | Turret size, ignore outer door, alarm codes file |
-| Node IDs | Override a tag's node ID; blank uses the default. Write nodes are refused. |
-| Test the tags now | Reads every enabled tag once and shows which ones answer |
-| Add a custom node | Read any other node as a raw value (number, on/off or text) at its own rate |
-| Remove custom nodes | |
-| Find more nodes | Browse the machine's address space. Results fill the custom node picker; write and method nodes are left out. |
-| Connection settings | Host, port, login, timeout, batch size |
+| Tags on / off | Pick which tags are read. Turning a tag off removes its sensors. |
+| Poll rates (running / idle) | Set how often each tag is read while a program runs and while it doesn't |
+| Sensors on / off | Hide sensors you don't want, without changing what's read |
+| Machine settings | Turret size (default 28), ignore the outer door (on by default), alarm descriptions file |
+| Node IDs | Point a tag at a different node. Blank uses the default. Write nodes are refused. |
+| Test the tags now | Read every enabled tag once and show which ones answer |
+| Add a custom node | Read any other node as a raw number, on/off or text sensor, at its own rate |
+| Remove custom nodes | Remove nodes you added |
+| Find more nodes | Browse the machine and pick nodes for custom sensors. Write and method nodes are left out. |
+| Connection settings | Change the IP, port, login, timeout or batch size |
 
-Saving reloads only this integration.
+**Ignore the outer door** is on by default because some machines report the outer door as open all the time (an M300 did). With it on, the Door sensor goes by the inner and side doors only. If your machine reports the outer door properly, turn it off.
+
+## Remove a machine
+
+**Settings → Devices & services → Home-D00 →** the machine **→ ⋮ → Delete**. The session to the control closes right away.

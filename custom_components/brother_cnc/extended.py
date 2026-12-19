@@ -1,5 +1,5 @@
 """Documented read-only monitoring parsers. CNC-D00 manual II 69A779001(13), §§3.6.5, 4.2.3."""
-from .parsers import clean, _split_quoted, _num, _int, ALARM_CATEGORY
+from .parsers import clean, _split_quoted, _num, _int, ALARM_CATEGORY, alarm_details
 import re
 
 
@@ -54,12 +54,13 @@ def maintenance(raw):
     return {'count':len(entries),'entries':entries}
 
 
-def alarm_history(raw):
+def alarm_history(raw, table=None):
     entries=[]
     for k,f in rows(raw):
         if re.fullmatch(r'B\d{4}',k) and len(f)>=12 and re.fullmatch(r'\d{6}',f[1]):
             code=ALARM_CATEGORY.get(f[1][:2],f[1][:2])+f[1][2:]
             entries.append(dict(record=k,date=f[0],code=code,auxiliary=f[2],attributes=f[3],operation_program=f[4],edit_program=f[5],block=f[6],mode=f[7],screen=f[8],expansion=f[9],operation_folder=f[10],edit_folder=f[11]))
+            entries[-1].update({k:v for k,v in alarm_details(table or [],code[:-4],int(code[-4:])).items() if k not in ('cause','solution')})
     return {'count':len(entries),'entries':entries[:100]}
 
 

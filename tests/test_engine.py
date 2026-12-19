@@ -54,10 +54,10 @@ def test_parsers():
     check(pd["spindle_speed"] == 8000 and pd["spindle_tool"] == 12 and pd["pot_no"] == 5, "PDSP X01")
     wk = P.parse_wkcntr(FB.TAG_VALUES["NC/ProductionMonitor/WKCNTR"])
     check(wk["current"] == 12 and wk["target"] == 50, "WKCNTR A01")
-    table = [{"category": "NC", "start": 2004, "end": 2004, "message": "Tool life end",
-              "cause": "life ran out", "solution": "change tool"}]
+    table = [{"category": "NC", "start": 2004, "end": 2004, "message": "User parameter data error",
+              "cause": "Synthetic parameter error", "solution": "Refer to controller manual"}]
     al = P.parse_alarm(FB.TAG_VALUES["NC/Alarm/ALARM"], table)
-    check(al["count"] == 1 and al["first"]["code"] == "NC2004" and al["first"]["message"] == "Tool life end",
+    check(al["count"] == 1 and al["first"]["code"] == "NC2004" and al["first"]["message"] == "User parameter data error",
           "ALARM E01 22-char slots + table lookup")
     check(P.parse_alarm("E01," + ",".join([" " * 22] * 36))["count"] == 0, "ALARM blank row = 0 alarms")
     pots = P.parse_atctld(FB.TAG_VALUES["ATC/Data/ATCTLD"])
