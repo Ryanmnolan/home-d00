@@ -8,10 +8,10 @@
   "dependencies": [
     "http"
   ],
-  "documentation": "https://github.com/Ryanmnolan/ha-brother-cnc-d00",
+  "documentation": "https://github.com/Ryanmnolan/home-d00",
   "integration_type": "device",
   "iot_class": "local_polling",
-  "issue_tracker": "https://github.com/Ryanmnolan/ha-brother-cnc-d00/issues",
+  "issue_tracker": "https://github.com/Ryanmnolan/home-d00/issues",
   "loggers": [
     "asyncua"
   ],

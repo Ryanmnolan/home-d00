@@ -14,7 +14,7 @@ You need:
 Home-D00 isn't in the default HACS list yet, so add it as a custom repository.
 
 1. In HACS, open **⋮ → Custom repositories**.
-2. Paste `https://github.com/Ryanmnolan/ha-brother-cnc-d00`, pick **Integration** and click **Add**.
+2. Paste `https://github.com/Ryanmnolan/home-d00`, pick **Integration** and click **Add**.
 3. Search for **Home-D00**, download it and restart Home Assistant.
 
 ### By hand
