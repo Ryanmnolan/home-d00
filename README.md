@@ -65,6 +65,111 @@ These examples use the Home-D00 v0.4.45 cards with simulated machine data.
 
 ![Card customization examples](images/screenshots/customization.png)
 
+## Automation examples
+
+These two send a message to your phone, one when an alarm comes up and one when a program finishes. They only need sensors that are on by default, plus the Home Assistant app on your phone.
+
+1. Go to **Settings → Automations & scenes → Create automation → Create new automation**.
+2. Open **⋮ → Edit in YAML** and paste in one of the examples.
+3. Change `mill_1` and "Mill 1" to your machine, and `mobile_app_your_phone` to your phone.
+
+Both were tested in Home Assistant with simulated values, not on a real machine yet. Try them on yours before you count on them.
+
+### Alarm notification
+
+Sends the code of each new alarm and the program name. If you've added an [alarm descriptions file](docs/alarm-database.md), the description is included. An alarm that's still active after a lost connection is sent again.
+
+<details>
+<summary>Show the YAML</summary>
+
+```yaml
+alias: CNC alarm notification
+description: Sends the new alarm code(s) to a phone. Replace mill_1 and your_phone.
+mode: queued
+max: 10
+triggers:
+  - trigger: state
+    entity_id: sensor.mill_1_active_alarms
+variables:
+  # Alarms that are in the new reading but were not in the last one.
+  # OM (operator messages) are skipped. Delete the rejectattr line to get them too.
+  old_codes: >-
+    {{ ((trigger.from_state.attributes.get('alarms') or []) if trigger.from_state else [])
+       | map(attribute='code') | list }}
+  new_alarms: >-
+    {{ ((trigger.to_state.attributes.get('alarms') or []) if trigger.to_state else [])
+       | rejectattr('category', 'eq', 'OM')
+       | rejectattr('code', 'in', old_codes)
+       | list }}
+conditions:
+  - condition: template
+    value_template: "{{ new_alarms | count > 0 }}"
+actions:
+  - action: notify.mobile_app_your_phone
+    data:
+      title: "Mill 1 alarm: {{ new_alarms | map(attribute='code') | join(', ') }}"
+      message: |-
+        {% for a in new_alarms -%}
+        {{ a.code }}{% if a.description_known %} - {{ a.message }}{% endif %}
+        {% endfor -%}
+        Program: {{ states('sensor.mill_1_program') }}
+      data:
+        tag: mill_1_alarm
+        channel: CNC alarms
+        importance: high
+        priority: high
+        ttl: 0
+```
+
+</details>
+
+### Program finished notification
+
+Sends the program name and run time when the control goes from `operation` to `reset`, unless there's an active alarm or the e-stop is pressed. Pressing Reset in the middle of a program looks the same to Home Assistant, so that sends a message too. If the program was paused, the run time only counts from the last restart.
+
+<details>
+<summary>Show the YAML</summary>
+
+```yaml
+alias: CNC program finished notification
+description: Tells a phone when a program ends without an alarm. Replace mill_1 and your_phone.
+mode: queued
+max: 10
+triggers:
+  - trigger: state
+    entity_id: sensor.mill_1_operation_status
+    from: operation
+    to: reset
+variables:
+  # Saved right away, before the wait below.
+  program: "{{ states('sensor.mill_1_program') }}"
+  run_seconds: >-
+    {{ (trigger.to_state.last_changed - trigger.from_state.last_changed).total_seconds() | int }}
+conditions:
+  # Ignore runs shorter than this many seconds. Set to 0 to get every one.
+  - condition: template
+    value_template: "{{ run_seconds >= 30 }}"
+actions:
+  # Give the alarm reading time to catch up, then make sure an alarm didn't end the program.
+  - delay:
+      seconds: 5
+  - condition: state
+    entity_id: binary_sensor.mill_1_alarm
+    state: "off"
+  - condition: state
+    entity_id: binary_sensor.mill_1_emergency_stop
+    state: "off"
+  - action: notify.mobile_app_your_phone
+    data:
+      title: Mill 1 finished
+      message: "{{ program }} finished. Run time {{ run_seconds // 60 }} min {{ run_seconds % 60 }} s."
+      data:
+        tag: mill_1_finished
+        channel: CNC finished
+```
+
+</details>
+
 ## Documentation
 
 | Guide | Contents |
