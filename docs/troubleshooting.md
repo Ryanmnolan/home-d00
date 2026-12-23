@@ -17,7 +17,7 @@ Start with the diagnostics. **Device → ⋮ → Download diagnostics** gives yo
 
 | What you see | What to do |
 |---|---|
-| Fewer than 7 base tags answering | **Configure → Test the tags now** shows which tag failed and the status code. Check **Node IDs** to make sure nobody overrode one. |
+| Fewer than 7 base tags answering | The tag check when you add a machine lists which tag failed and the status code. Check that tag's group is turned on at the controller; you can also turn the tag off under **Configure → Tags on / off**. |
 | A sensor stays unavailable | Its tag is probably off. Check **Tags on / off**, then **Sensors on / off**. |
 | **Paused nodes** is above 0 | A node failed three times in a row. The sensor's attributes name the node and the error. It retries every 10 minutes on its own. |
 | Cycle times missing | Turn on PRDD2 |
@@ -27,7 +27,7 @@ Start with the diagnostics. **Device → ⋮ → Download diagnostics** gives yo
 
 | What you see | Why |
 |---|---|
-| Door shows closed with the outer door open | **Ignore the outer door** is on (the default). Turn it off under **Machine settings** if your machine reports the outer door properly. |
+| Door shows closed with the outer door open | By design: the Door sensor ignores the outer door, because some machines report it open all the time. The Outer door sensor still shows it. |
 | Door always shows open | Some machines report the outer door as open all the time. Make sure **Ignore the outer door** is on. |
 | Rapid override shows "Speed 1"–"Speed 4" | That's how the control reports it. Rapid is a setting, not a percentage. 100% and 0% show as percentages. |
 | Feed or spindle override is unknown | The control reports 999 when that override is prohibited. The sensor's `prohibited` attribute is true. |

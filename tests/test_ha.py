@@ -102,16 +102,6 @@ async def test_full(hass, fake_server):
     assert hass.states.get("binary_sensor.m300_door").attributes["inner_door"] == "OPEN"
     assert st(hass, "binary_sensor.m300_alarm") == "off"
 
-    # Options: machine settings (turret 5 -> right of pot 5 wraps to pot 1)
-    flow = await hass.config_entries.options.async_init(entry.entry_id)
-    flow = await hass.config_entries.options.async_configure(flow["flow_id"], {"next_step_id": "machine"})
-    flow = await hass.config_entries.options.async_configure(flow["flow_id"], {
-        "turret_size": 5, "ignore_outer_door": False, "alarm_codes_file": "brother_alarm_codes.json"})
-    assert flow["type"] is FlowResultType.CREATE_ENTRY
-    await settle(hass, 3)
-    assert st(hass, "binary_sensor.m300_door") == "on"
-    assert st(hass, "sensor.m300_spindle_tool_name") == "ENDMILL 10"
-
     # Options: alarm table file in /config gives messages
     pathlib.Path(hass.config.path("brother_alarm_codes.json")).write_text(json.dumps(
         [{"category": "NC", "start": 2004, "end": 2004, "message": "User parameter data error"}]))
@@ -148,38 +138,9 @@ async def test_full(hass, fake_server):
     await settle(hass, 2)
     assert st(hass, "binary_sensor.m300_outer_door") == "on"
 
-    # Options: find nodes from synthetic flows.json, then add one as custom
-    if FLOWS.exists():
-        flow = await hass.config_entries.options.async_init(entry.entry_id)
-        flow = await hass.config_entries.options.async_configure(flow["flow_id"], {"next_step_id": "find_nodes"})
-        flow = await hass.config_entries.options.async_configure(flow["flow_id"], {"next_step_id": "import_flows"})
-        flow = await hass.config_entries.options.async_configure(flow["flow_id"], {"flows_json": FLOWS.read_text()})
-        assert flow["step_id"] == "review"
-        assert "Found 7 read nodes" in flow["description_placeholders"]["summary"]
-        flow = await hass.config_entries.options.async_configure(flow["flow_id"], {})
-        await settle(hass, 1)
-
+    # Options menu offers only these four
     flow = await hass.config_entries.options.async_init(entry.entry_id)
-    flow = await hass.config_entries.options.async_configure(flow["flow_id"], {"next_step_id": "custom_add"})
-    flow = await hass.config_entries.options.async_configure(flow["flow_id"], {
-        "name": "Mode raw", "node_id": "ns=3;s=NC/System/Mode", "kind": "text", "unit": "", "interval": "5"})
-    assert flow["errors"] == {"node_id": "write_node"}
-    flow = await hass.config_entries.options.async_configure(flow["flow_id"], {
-        "name": "PDSP raw", "node_id": "ns=3;s=NC/System/PDSP", "kind": "text", "unit": "", "interval": "5"})
-    assert flow["type"] is FlowResultType.CREATE_ENTRY
-    await settle(hass, 2)
-    assert st(hass, "sensor.m300_pdsp_raw").startswith("L01,0")
-
-    # Options: node IDs refuse write paths
-    flow = await hass.config_entries.options.async_init(entry.entry_id)
-    flow = await hass.config_entries.options.async_configure(flow["flow_id"], {"next_step_id": "node_ids"})
-    flow = await hass.config_entries.options.async_configure(flow["flow_id"], {"PANEL": "ns=3;s=Panel/Keys/B.SKIP"})
-    assert flow["errors"] == {"PANEL": "write_node"}
-
-    # Options: test tags now
-    flow = await hass.config_entries.options.async_init(entry.entry_id)
-    flow = await hass.config_entries.options.async_configure(flow["flow_id"], {"next_step_id": "check"})
-    assert "answering" in flow["description_placeholders"]["summary"]
+    assert flow["menu_options"] == ["tags", "rates", "sensors", "connection"]
 
     # Machine off -> unavailable
     await server.stop()

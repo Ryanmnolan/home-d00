@@ -40,12 +40,6 @@
           "tags": "Tags on / off",
           "rates": "Poll rates (running / idle)",
           "sensors": "Sensors on / off",
-          "machine": "Machine settings (turret, doors, alarm file)",
-          "node_ids": "Node IDs",
-          "check": "Test the tags now",
-          "custom_add": "Add a custom node",
-          "custom_remove": "Remove custom nodes",
-          "find_nodes": "Find more nodes (Node-RED import / browse)",
           "connection": "Connection settings"
         }
       },

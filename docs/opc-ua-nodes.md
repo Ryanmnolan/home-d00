@@ -52,6 +52,6 @@ These rules are built in. They're there so Home-D00 never becomes the reason a c
 8. **Lost connection.** Polling stops, the sensors go unavailable, and reconnects are tried after 5, 10, 30 and then every 60 s. After a reconnect every tag is read once.
 9. **Nothing faster than once a second**, and disabled tags are never read.
 
-Setup, *Test the tags now*, *Find more nodes* and *Connection settings* each open their own short session. Don't run them while you're timing the poller on a machine, or you'll be measuring two clients.
+Setup and *Connection settings* each open their own short session. Don't run them while you're timing the poller on a machine, or you'll be measuring two clients.
 
 The [node catalog](../custom_components/brother_cnc/node_catalog.json) lists every node the D00 publishes. It's a reference for custom sensors, not a list of things Home-D00 polls.

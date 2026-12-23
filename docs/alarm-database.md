@@ -4,7 +4,7 @@ The control only sends alarm codes, something like `NC2004`. The message, cause 
 
 ## Add the file
 
-1. Put `brother_alarm_codes.json` in your Home Assistant config folder, the same folder as `configuration.yaml`. To use a different name, change it under **Configure → Machine settings**.
+1. Put `brother_alarm_codes.json` in your Home Assistant config folder, the same folder as `configuration.yaml`.
 2. Reload Home-D00, or restart Home Assistant. The file is read once at startup. It doesn't add any OPC UA traffic.
 3. Add a card with `layout: alarms`.
 

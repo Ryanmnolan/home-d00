@@ -220,8 +220,7 @@ class BrotherOptionsFlow(OptionsFlow):
 
     async def async_step_init(self, user_input=None) -> ConfigFlowResult:
         return self.async_show_menu(step_id="init", menu_options=[
-            "tags", "rates", "sensors", "machine", "node_ids", "check",
-            "custom_add", "custom_remove", "find_nodes", "connection"])
+            "tags", "rates", "sensors", "connection"])
 
     # ---- tags on / off ------------------------------------------------------------
     async def async_step_tags(self, user_input=None) -> ConfigFlowResult:

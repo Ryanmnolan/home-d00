@@ -49,15 +49,9 @@ Each machine becomes its own device. Add the integration again for the next mach
 | Tags on / off | Pick which tags are read. Turning a tag off removes its sensors. |
 | Poll rates (running / idle) | Set how often each tag is read while a program runs and while it doesn't |
 | Sensors on / off | Hide sensors you don't want, without changing what's read |
-| Machine settings | Turret size (default 28), ignore the outer door (on by default), alarm descriptions file |
-| Node IDs | Point a tag at a different node. Blank uses the default. Write nodes are refused. |
-| Test the tags now | Read every enabled tag once and show which ones answer |
-| Add a custom node | Read any other node as a raw number, on/off or text sensor, at its own rate |
-| Remove custom nodes | Remove nodes you added |
-| Find more nodes | Browse the machine and pick nodes for custom sensors. Write and method nodes are left out. |
 | Connection settings | Change the IP, port, login, timeout or batch size |
 
-**Ignore the outer door** is on by default because some machines report the outer door as open all the time (an M300 did). With it on, the Door sensor goes by the inner and side doors only. If your machine reports the outer door properly, turn it off.
+The Door sensor goes by the inner and side doors only, because some machines report the outer door as open all the time (an M300 did).
 
 ## Remove a machine
 

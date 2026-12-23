@@ -29,7 +29,7 @@ Before adding a machine, check it with a general OPC UA client like UaExpert fro
 
 ## Count the clients
 
-Ten clients sounds like plenty until you count them. Cell controllers, MES or monitoring packages, a tablet app and an engineer's laptop all use a session. Home-D00 holds **one** session per machine for polling. It opens a second, short one only while you're in the setup screens (adding the machine, *Test the tags now*, *Find more nodes*). If a machine is already busy with other clients, talk to the owner before adding another.
+Ten clients sounds like plenty until you count them. Cell controllers, MES or monitoring packages, a tablet app and an engineer's laptop all use a session. Home-D00 holds **one** session per machine for polling. It opens a second, short one only while you're in the setup screens (adding the machine or changing its connection settings). If a machine is already busy with other clients, talk to the owner before adding another.
 
 ## When the machine won't talk
 
