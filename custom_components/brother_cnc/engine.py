@@ -132,6 +132,14 @@ class BrotherClient:
             raise CannotConnect(text) from err
         except (OSError, asyncio.TimeoutError, ConnectionError) as err:
             raise CannotConnect(str(err) or type(err).__name__) from err
+        except asyncio.CancelledError:
+            raise
+        except Exception as err:  # noqa: BLE001 - any other failure must keep retrying
+            try:
+                await client.disconnect()
+            except Exception:  # noqa: BLE001
+                pass
+            raise CannotConnect(f"{type(err).__name__}: {err}") from err
         self._client = client
 
     async def disconnect(self) -> None:
