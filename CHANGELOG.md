@@ -2,7 +2,7 @@
 
 ## Unreleased
 - Reorganize the README and technical guides.
-- Add alarm and program finished notification examples to the README.
+- Add alarm and program finished examples (phone and email) and a list of automation ideas to the README.
 - Add issue templates and compatibility records.
 - No changes to the integration code.
 - Correct repository metadata and owner.

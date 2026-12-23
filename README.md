@@ -67,13 +67,22 @@ These examples use the Home-D00 v0.4.45 cards with simulated machine data.
 
 ## Automation examples
 
-These two send a message to your phone, one when an alarm comes up and one when a program finishes. They only need sensors that are on by default, plus the Home Assistant app on your phone.
+These two send a phone message and an email, one when an alarm comes up and one when a program finishes. They only need sensors that are on by default.
+
+**Set up the phone and email**
+
+- **Phone:** install the Home Assistant app and sign in to the same Home Assistant that has your machine.
+- **Email:** go to **Settings → Devices & services → Add integration → SMTP** and enter your mail server. Then use **Add recipient** for each person who should get the emails. Each one gets its own notify entity. Gmail needs an app password instead of your normal one. See the [SMTP page](https://www.home-assistant.io/integrations/smtp/) for details.
+
+**Add the automations**
 
 1. Go to **Settings → Automations & scenes → Create automation → Create new automation**.
 2. Open **⋮ → Edit in YAML** and paste in one of the examples.
-3. Change `mill_1` and "Mill 1" to your machine, and `mobile_app_your_phone` to your phone.
+3. Change `mill_1` and "Mill 1" to your machine, `mobile_app_your_phone` to your phone and `notify.your_email` to your email recipient.
 
-Both were tested in Home Assistant with simulated values, not on a real machine yet. Try them on yours before you count on them.
+The phone message and the email go out side by side, so a problem with one doesn't stop the other. If you only want one of them, delete the other block, from its `- action:` line to the end of that block.
+
+Both were tested in Home Assistant with simulated values, not with a real mail server or on a real machine yet. Try them on yours before you count on them.
 
 ### Alarm notification
 
@@ -84,7 +93,7 @@ Sends the code of each new alarm and the program name. If you've added an [alarm
 
 ```yaml
 alias: CNC alarm notification
-description: Sends the new alarm code(s) to a phone. Replace mill_1 and your_phone.
+description: Sends the new alarm code(s) to a phone and email. Replace mill_1, your_phone and your_email.
 mode: queued
 max: 10
 triggers:
@@ -105,20 +114,32 @@ conditions:
   - condition: template
     value_template: "{{ new_alarms | count > 0 }}"
 actions:
-  - action: notify.mobile_app_your_phone
-    data:
-      title: "Mill 1 alarm: {{ new_alarms | map(attribute='code') | join(', ') }}"
-      message: |-
-        {% for a in new_alarms -%}
-        {{ a.code }}{% if a.description_known %} - {{ a.message }}{% endif %}
-        {% endfor -%}
-        Program: {{ states('sensor.mill_1_program') }}
-      data:
-        tag: mill_1_alarm
-        channel: CNC alarms
-        importance: high
-        priority: high
-        ttl: 0
+  # Sent side by side, so a problem with one doesn't stop the other.
+  - parallel:
+      - action: notify.mobile_app_your_phone
+        data:
+          title: "Mill 1 alarm: {{ new_alarms | map(attribute='code') | join(', ') }}"
+          message: |-
+            {% for a in new_alarms -%}
+            {{ a.code }}{% if a.description_known %} - {{ a.message }}{% endif %}
+            {% endfor -%}
+            Program: {{ states('sensor.mill_1_program') }}
+          data:
+            tag: mill_1_alarm
+            channel: CNC alarms
+            importance: high
+            priority: high
+            ttl: 0
+      - action: notify.send_message
+        target:
+          entity_id: notify.your_email
+        data:
+          title: "Mill 1 alarm: {{ new_alarms | map(attribute='code') | join(', ') }}"
+          message: |-
+            {% for a in new_alarms -%}
+            {{ a.code }}{% if a.description_known %} - {{ a.message }}{% endif %}
+            {% endfor -%}
+            Program: {{ states('sensor.mill_1_program') }}
 ```
 
 </details>
@@ -132,7 +153,7 @@ Sends the program name and run time when the control goes from `operation` to `r
 
 ```yaml
 alias: CNC program finished notification
-description: Tells a phone when a program ends without an alarm. Replace mill_1 and your_phone.
+description: Sends a phone message and email when a program ends without an alarm. Replace mill_1, your_phone and your_email.
 mode: queued
 max: 10
 triggers:
@@ -159,16 +180,54 @@ actions:
   - condition: state
     entity_id: binary_sensor.mill_1_emergency_stop
     state: "off"
-  - action: notify.mobile_app_your_phone
-    data:
-      title: Mill 1 finished
-      message: "{{ program }} finished. Run time {{ run_seconds // 60 }} min {{ run_seconds % 60 }} s."
-      data:
-        tag: mill_1_finished
-        channel: CNC finished
+  # Sent side by side, so a problem with one doesn't stop the other.
+  - parallel:
+      - action: notify.mobile_app_your_phone
+        data:
+          title: Mill 1 finished
+          message: "{{ program }} finished. Run time {{ run_seconds // 60 }} min {{ run_seconds % 60 }} s."
+          data:
+            tag: mill_1_finished
+            channel: CNC finished
+      - action: notify.send_message
+        target:
+          entity_id: notify.your_email
+        data:
+          title: Mill 1 finished
+          message: "{{ program }} finished. Run time {{ run_seconds // 60 }} min {{ run_seconds % 60 }} s."
 ```
 
 </details>
+
+### More ideas
+
+Here's what else you can build from the data Home-D00 reads. These are ideas, not ready-made automations. An asterisk means you need to turn on an extra tag first, under **Configure → Tags on / off**.
+
+| Area | Automation | What it does |
+|---|---|---|
+| Production | Machine sitting idle | Message when no program has run for 10 minutes during shift hours |
+| Production | Stopped mid-program | Message when a program has been paused for more than 2 minutes |
+| Production | Parts almost done | Message at 5 parts left, and again when the target is reached |
+| Production | Running slow* | Message when a part takes 20% longer than normal |
+| Production | Unattended run ended | Louder alert when the machine stops overnight |
+| Tools | Tool life low | Sends the tool number, name and life left at the warning level |
+| Tools | Morning tool list | Lists every tool at its warning level |
+| Tools | Tool offset changed | Sends the tool number with the old and new values |
+| Setup | Something left on | Message when a program runs with dry run, machine lock or single block on |
+| Setup | Override turned down | Message when feed or rapid stays below 100% |
+| Setup | Wrong program | Message when the program doesn't match the scheduled job |
+| Maintenance | Maintenance due* | Passes along the control's own maintenance notices |
+| Maintenance | Repeat alarm | Message when the same code comes up three times in a day |
+| Maintenance | Machine offline | Message when the connection has been down for 5 minutes |
+| Reports | End of shift email | Parts made, run time, idle time and alarms for each machine |
+| Reports | Power use* | Daily or weekly summary |
+| Reports | Probe results* | Message when a measurement is outside limits you set |
+| Shop floor | Stack light | Smart lights turn green, yellow or red with the machine |
+| Shop floor | Speaker | Announces which machine needs an operator |
+| Shop floor | Shop TV | Switches to the machine that's in alarm |
+| Shop floor | Lights, air or mist collector | Turns them off when every machine has been idle for 30 minutes |
+
+Don't use any of these for safety. The readings run a second or more behind, and they stop if the network drops.
 
 ## Documentation
 
