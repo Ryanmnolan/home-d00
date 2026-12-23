@@ -6,6 +6,8 @@ Home-D00 connects Brother SPEEDIO machines with the CNC-D00 control to Home Assi
 
 The integration reads directly from the control over OPC UA. You can use the data in dashboards, production tracking, notifications and Home Assistant automations. Each machine gets its own device and entities.
 
+It can also write to the machine: start programs, set panel keys and change tool data, offsets, macros, counters and PLC addresses. That's off until you turn it on for a machine.
+
 ## Machine data
 
 - Operation mode, current program and running status
@@ -39,7 +41,7 @@ See the [dashboard guide](docs/dashboard-guide.md) to register the card and find
 
 ## Dashboard examples
 
-These examples use the Home-D00 v0.4.45 cards with simulated machine data.
+These examples use simulated machine data.
 
 ### Operator dashboard
 
@@ -82,7 +84,7 @@ These two send a phone message and an email, one when an alarm comes up and one 
 
 The phone message and the email go out side by side, so a problem with one doesn't stop the other. If you only want one of them, delete the other block, from its `- action:` line to the end of that block.
 
-Both were tested in Home Assistant with simulated values, not with a real mail server or on a real machine yet. Try them on yours before you count on them.
+Both have run on a real machine. Try them on yours before you count on them.
 
 ### Alarm notification
 
@@ -229,6 +231,19 @@ Here's what else you can build from the data Home-D00 reads. These are ideas, no
 
 Don't use any of these for safety. The readings run a second or more behind, and they stop if the network drops.
 
+## Writing to the machine
+
+Writing is off for every machine. To turn it on, go to **Configure → Writing to the machine** and type `UNDERSTAND`. Then a Home Assistant admin can:
+
+- Change the mode and panel keys (single block, machine lock, dry run, block skip, optional stop)
+- Select and start a program
+- Change tool data, work offsets, macro variables and part counters
+- Write PLC relays and registers you've put on an allow-list
+
+Every command checks the machine first (mode, reset, alarms, doors, e-stop), refuses to change a value that isn't what you expected it to be, and reads the result back. Reads pause while a command runs. Only admins can write, so a write always has a name in the log.
+
+There's no feed hold or stop command. Use the machine's own. See [Writing to the machine](docs/writing.md) for the machine settings it needs and every command.
+
 ## Documentation
 
 | Guide | Contents |
@@ -240,9 +255,10 @@ Don't use any of these for safety. The readings run a second or more behind, and
 | [Entity reference](docs/entity-reference.md) | Sensor keys and attributes |
 | [OPC UA reference](docs/opc-ua-nodes.md) | Tags and polling rates |
 | [Troubleshooting](docs/troubleshooting.md) | Connection and data problems |
-| [Compatibility](docs/compatibility.md) | Controller and test records |
+| [Writing to the machine](docs/writing.md) | Turning writes on, machine settings and commands |
+| [Compatibility](docs/compatibility.md) | Machines it has run on |
 
-Home-D00 is read-only. It does not start programs or change machine data. Use the machine's local controls and safety systems for operation and personnel protection.
+Home-D00 is not a safety system. Use the machine's own controls, interlocks and e-stop for operation and personnel protection.
 
 ## Development
 

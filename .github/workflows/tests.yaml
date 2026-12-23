@@ -32,6 +32,7 @@ jobs:
       - run: python -m pip install -r requirements-test.txt
       - run: python tests/test_engine.py
       - run: python tests/test_v045_fixes.py
+      - run: python tests/test_write_core.py
   home-assistant:
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -43,4 +44,4 @@ jobs:
         with:
           python-version: '3.14'
       - run: python -m pip install -r requirements-test.txt pytest-homeassistant-custom-component
-      - run: python -m pytest tests/test_ha.py -q
+      - run: python -m pytest tests/test_ha.py tests/test_writes_ha.py -q

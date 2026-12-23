@@ -2,6 +2,8 @@
 
 The CNC-D00 has an OPC UA server built in. Home-D00 is just another client on it. Nothing gets installed on the control, and you don't touch the ladder or the NC programs. What you do need is the network set up and the OPC UA login squared away.
 
+This page is everything reading needs. Writing needs a few more settings on the control; see [Writing to the machine](writing.md#machine-settings).
+
 ## What the control expects
 
 | Item | Value |

@@ -1,6 +1,5 @@
 """Parsers for the Brother CNC-D00 OPC UA text tags.
 
-Ported from the "Just One" function in the YMZ Brother UIbuilder Node-RED flow.
 Every tag is a block of CSV-like lines:
 
   PANEL   K01 mode + keys + coolant, D01 doors, S01 overrides / e-stop

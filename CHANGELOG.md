@@ -1,13 +1,18 @@
 # Changelog
 
-## Unreleased
-- Reorganize the README and technical guides.
-- Add alarm and program finished examples (phone and email) and a list of automation ideas to the README.
-- Add issue templates and compatibility records.
-- No changes to the integration code.
-- Correct repository metadata and owner.
-- Add repository validation, CI workflows and synthetic Node-RED test data.
-- Add contributor, security and physical testing documentation.
+## 0.5.0 — development pre-release
+- Writing to the machine, off until turned on per machine under **Configure → Writing to the machine** by typing UNDERSTAND. Admin only.
+- Actions: set mode, panel keys, select program, start program, start pallet program, tool data and name, work offsets, macro variables, part counters, allow-listed PLC addresses, read state, clear lockout.
+- Every write checks the machine first, compares the current value with the expected one, reads the result back and is kept in a journal. An unclear result locks out writes until an admin clears it.
+- Reads pause while a write runs and everything is read again right after.
+- No feed hold or stop action: a remote feed hold stays on until it's released remotely.
+- Program start sends the selected program's name (the control refused a start without one). Program names 1, 0001 and O0001 count as the same program.
+- Part counter writes keep the control's own spacing.
+- Settings menu trimmed to tags, poll rates, sensors, writing and connection.
+- The connection keeps retrying after any connect error.
+- Home-D00 icon and logo ship with the integration (Home Assistant 2026.3 and newer).
+- Run on a real CNC-D00: reads, writes and program start.
+- Docs: reorganized README and guides, alarm and program-finished automation examples and ideas, writing guide, issue templates, compatibility list, contributor and security notes.
 
 ## 0.4.45 — development pre-release
 - Polling no longer stops if a parser or entity update raises; the error is counted (`callback_errors`) and logged.

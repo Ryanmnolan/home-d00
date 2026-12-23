@@ -11,6 +11,7 @@ Start with the diagnostics. **Device → ⋮ → Download diagnostics** gives yo
 | `BadTcpInternalError` in the log | **Restrict Ethernet access** is Yes and no server login is set, so the control has the OPC UA server off | Set a server user name and password on the control, then use them in Home-D00 |
 | `BadTooManySessions` | Ten clients are already connected | Find out what else is connected. Cell controllers, MES packages and laptops left running all count. |
 | Certificate errors | **OPC UA security communication** isn't 0: None | Set it to 0: None. Home-D00 doesn't use certificates. |
+| "Can't reach the machine" with a cable straight from the Home Assistant host to the machine | The host's wired port has no address on the machine's network. With no router on that cable, nothing hands one out. | Give the host's wired port a fixed address on the machine's subnet, with no gateway. Example: machine 192.168.0.101/24, host 192.168.0.217/24. Then ping the machine. |
 | Drops out for a few minutes, then comes back | Someone is in the maintenance menu sub-screens, or a large data export is running | Normal. The control pauses slave communication for both. |
 
 ## Connected, but some data is missing
@@ -28,12 +29,23 @@ Start with the diagnostics. **Device → ⋮ → Download diagnostics** gives yo
 | What you see | Why |
 |---|---|
 | Door shows closed with the outer door open | By design: the Door sensor ignores the outer door, because some machines report it open all the time. The Outer door sensor still shows it. |
-| Door always shows open | Some machines report the outer door as open all the time. Make sure **Ignore the outer door** is on. |
 | Rapid override shows "Speed 1"–"Speed 4" | That's how the control reports it. Rapid is a setting, not a percentage. 100% and 0% show as percentages. |
 | Feed or spindle override is unknown | The control reports 999 when that override is prohibited. The sensor's `prohibited` attribute is true. |
 | Program running never turned on for a short program | A program that starts and ends between two reads can be missed. The MEM tag is read every second, so test with programs that run at least 30 seconds. |
 | Tool life doesn't look like a percent | It isn't one. Depending on the tool's settings it's minutes, holes, cycles or not counted. |
 | Spindle tool name shows "—" | The tool has no name in the tool table, or there is no tool in the spindle |
+
+## Writing
+
+| What you see | What to do |
+|---|---|
+| "Writing is off for …" | Turn it on under **Configure → Writing to the machine**. |
+| `Unauthorized` | The action didn't come from a signed-in admin. Automations and scripts that don't run as a person can't write. |
+| "Machine refused StartProgram" | Set **Remote operation** to 1: Valid at the control. |
+| "Machine refused write to …" for tool, offset, macro or counter data | Set **Data overwrite (slave)** to 1: Yes, and turn the DATA PROTECTION key off. |
+| "Operator message active" | Clear the message at the machine, or allow it under **Configure → Writing to the machine**. |
+| "Locked out by an UNCERTAIN command" | Check the machine, then clear it under **Configure → Writing to the machine**. See [Lockout](writing.md#lockout). |
+| "…has more decimals than the control keeps" | Use no more decimals than the control shows for that value. |
 
 ## Alarm descriptions
 

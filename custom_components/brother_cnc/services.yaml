@@ -1,0 +1,76 @@
+# Every action: signed-in admin only, and only for machines with writing turned on (Configure -> Writing).
+# Data writes need the machine in reset and the DATA PROTECTION key off.
+set_mode:
+  fields:
+    config_entry_id: {selector: {config_entry: {integration: brother_cnc}}}
+    mode: {required: true, selector: {select: {options: [MNL, MDI, MEM, EDIT]}}}
+set_panel_key:
+  fields:
+    config_entry_id: {selector: {config_entry: {integration: brother_cnc}}}
+    key: {required: true, selector: {select: {options: [B.SKIP, DRY, M.LCK, OP.STP, SINGL]}}}
+    "on": {required: true, selector: {boolean: {}}}
+select_program:
+  fields:
+    config_entry_id: {selector: {config_entry: {integration: brother_cnc}}}
+    program: {required: true, example: O1000, selector: {text: {}}}
+start_program:
+  fields:
+    config_entry_id: {selector: {config_entry: {integration: brother_cnc}}}
+    program: {example: O1000, selector: {text: {}}}
+    confirm: {required: true, example: START, selector: {text: {}}}
+    require_machine_lock: {default: false, selector: {boolean: {}}}
+start_pallet_program:
+  fields:
+    config_entry_id: {selector: {config_entry: {integration: brother_cnc}}}
+    program: {selector: {text: {}}}
+    confirm: {required: true, example: START, selector: {text: {}}}
+    require_machine_lock: {default: false, selector: {boolean: {}}}
+write_macro:
+  fields:
+    config_entry_id: {selector: {config_entry: {integration: brother_cnc}}}
+    bank: {default: MCRN, selector: {select: {options: [MCRN, MCRS]}}}
+    variable: {required: true, selector: {number: {min: 500, max: 999, mode: box}}}
+    value: {required: true, selector: {text: {}}}
+    expected: {required: true, selector: {text: {}}}
+write_tool:
+  fields:
+    config_entry_id: {selector: {config_entry: {integration: brother_cnc}}}
+    tool: {required: true, selector: {number: {min: 1, max: 299, mode: box}}}
+    field: {required: true, selector: {select: {options: [length, length_wear, radius, radius_wear, position_x, position_y, position_x_wear, position_y_wear, life_monitoring, life, life_warning, initial_life]}}}
+    value: {required: true, selector: {text: {}}}
+    expected: {required: true, selector: {text: {}}}
+write_tool_name:
+  fields:
+    config_entry_id: {selector: {config_entry: {integration: brother_cnc}}}
+    tool: {required: true, selector: {number: {min: 1, max: 299, mode: box}}}
+    name: {required: true, selector: {text: {}}}
+    expected: {required: true, selector: {text: {}}}
+write_work_offset:
+  fields:
+    config_entry_id: {selector: {config_entry: {integration: brother_cnc}}}
+    coordinate: {required: true, example: G054, selector: {text: {}}}
+    axis: {required: true, selector: {select: {options: [X, Y, Z, A, B, C]}}}
+    value: {required: true, selector: {text: {}}}
+    expected: {required: true, selector: {text: {}}}
+write_counter:
+  fields:
+    config_entry_id: {selector: {config_entry: {integration: brother_cnc}}}
+    counter: {required: true, selector: {number: {min: 1, max: 4, mode: box}}}
+    field: {required: true, selector: {select: {options: [current, target]}}}
+    value: {required: true, selector: {number: {min: 0, max: 999999, mode: box}}}
+    expected: {required: true, selector: {number: {min: 0, max: 999999, mode: box}}}
+write_plc:
+  fields:
+    config_entry_id: {selector: {config_entry: {integration: brother_cnc}}}
+    address: {required: true, example: D0100, selector: {text: {}}}
+    value: {required: true, selector: {text: {}}}
+    expected: {required: true, selector: {text: {}}}
+read_state:
+  fields:
+    config_entry_id: {selector: {config_entry: {integration: brother_cnc}}}
+    nodes: {example: "Resources/DataBank/POSN/G054", selector: {text: {multiple: true}}}
+clear_lockout:
+  fields:
+    config_entry_id: {selector: {config_entry: {integration: brother_cnc}}}
+    confirm: {required: true, example: CLEARED, selector: {text: {}}}
+    note: {required: true, selector: {text: {}}}

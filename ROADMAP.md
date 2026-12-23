@@ -10,6 +10,6 @@
 
 Build a separate package that connects directly to the CNC using the same protocol rules. Neither integration should require the other.
 
-## Read/write
+## Writing
 
-Develop writes separately from the read-only release. Pause polling during write transactions, verify results and test with a simulator before authorized machine trials.
+Writing is in 0.5.0, off until turned on per machine. Next: confirm whether tool radius is stored as a radius or a diameter, and add more machine models to the compatibility list.

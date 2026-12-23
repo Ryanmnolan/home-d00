@@ -1,7 +1,8 @@
-"""Brother CNC (OPC UA, READ-ONLY) integration for Home Assistant.
+"""Home-D00: Brother SPEEDIO / CNC-D00 over OPC UA for Home Assistant.
 
-Reads data from a Brother SPEEDIO / CNC-D00 controller over OPC UA.
-This integration never writes to the machine.
+Reads machine data. Writing (program start, keys, tool / offset / macro /
+counter / PLC data) stays off for each machine until an admin types
+UNDERSTAND under Configure -> Writing.
 """
 
 from __future__ import annotations
@@ -16,6 +17,7 @@ from homeassistant.helpers import entity_registry as er
 
 from .const import DOMAIN
 from .hub import BrotherHub, discovered_store, load_alarm_table
+from .writes import make_controller, register_services, writing_enabled
 
 PLATFORMS: list[Platform] = [Platform.BINARY_SENSOR, Platform.SENSOR]
 
@@ -28,6 +30,7 @@ async def async_setup(hass: HomeAssistant, config: dict) -> bool:
         StaticPathConfig("/brother_cnc_static/brother-cnc-card.js",
                          str(Path(__file__).parent / "frontend" / "brother-cnc-card.js"), False)
     ])
+    register_services(hass)
     return True
 
 
@@ -39,6 +42,8 @@ async def async_setup_entry(hass: HomeAssistant, entry: BrotherConfigEntry) -> b
     table = await hass.async_add_executor_job(
         load_alarm_table, BrotherHub.alarm_path(hass, dict(entry.options)))
     hub = BrotherHub(hass, entry, table)
+    if writing_enabled(entry):
+        hub.writer = await hass.async_add_executor_job(make_controller, hass, entry)
     entry.runtime_data = hub
     await hub.async_start()
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)

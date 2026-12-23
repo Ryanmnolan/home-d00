@@ -15,7 +15,6 @@ import fake_brother as FB  # noqa: E402
 
 DOMAIN = "brother_cnc"
 PORT = 48410
-FLOWS = pathlib.Path(__file__).resolve().parent / "fixtures" / "synthetic_flows.json"
 CONN = {"name": "M300", "host": "127.0.0.1", "port": PORT, "timeout": 3, "max_batch": 100}
 
 
@@ -140,7 +139,7 @@ async def test_full(hass, fake_server):
 
     # Options menu offers only these four
     flow = await hass.config_entries.options.async_init(entry.entry_id)
-    assert flow["menu_options"] == ["tags", "rates", "sensors", "connection"]
+    assert flow["menu_options"] == ["tags", "rates", "sensors", "writing", "connection"]
 
     # Machine off -> unavailable
     await server.stop()

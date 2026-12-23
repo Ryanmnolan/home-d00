@@ -1,4 +1,4 @@
-"""Constants for the Brother CNC (OPC UA, read-only) integration."""
+"""Constants for Home-D00 (Brother CNC-D00 over OPC UA)."""
 
 from __future__ import annotations
 

@@ -1,11 +1,11 @@
 """Pre-set Brother CNC-D00 tags and the sensors built from them.
 
-TAGS are the real OPC UA nodes the machine is read from (taken from the
-working "YMZ Brother UIbuilder" Node-RED flow). Only READ nodes are listed:
-none of the flow's write/method nodes (NC/System/Mode, Panel/Keys/*,
-SelectedProgram, StartProgram, StopProgram, TOLN/Txxx writes) are here.
+TAGS are the real OPC UA nodes the machine is read from. Only READ nodes are
+listed: write and method nodes (NC/System/Mode, Panel/Keys/*, SelectedProgram,
+StartProgram, StopProgram, TOLN/Txxx) are never polled. Writing goes through
+the separate write commands (write_core.py), and only when turned on.
 
-SENSORS are parsed out of those tags, exactly like the flow's "Just One".
+SENSORS are parsed out of those tags.
 """
 
 from __future__ import annotations

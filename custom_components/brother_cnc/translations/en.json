@@ -3,7 +3,7 @@
     "step": {
       "user": {
         "title": "Home-D00",
-        "description": "Connects to the machine's OPC UA server and only reads. Nothing is ever written to the machine. Most Brother machines need the OPC UA username and password.",
+        "description": "Connects to the machine's OPC UA server and reads its data. Writing to the machine stays off until you turn it on under Configure → Writing. Most Brother machines need the OPC UA username and password.",
         "data": {
           "name": "Name in Home Assistant",
           "host": "Machine IP address",
@@ -22,10 +22,6 @@
     "error": {
       "cannot_connect": "Can't reach the machine. Check the IP, port 4840 and that OPC UA is on.",
       "invalid_auth": "Username or password rejected.",
-      "bad_flows": "That isn't a Node-RED flows.json (or the file wasn't found).",
-      "bad_nodeid": "Not a valid node ID (example: ns=3;s=Panel/Data/PANEL).",
-      "write_node": "That is a write/method node (mode, panel keys, program select, start/stop, tool editor). This integration is read-only.",
-      "name_taken": "That name is already used.",
       "unknown": "Unexpected error, see the log."
     },
     "abort": {
@@ -40,6 +36,7 @@
           "tags": "Tags on / off",
           "rates": "Poll rates (running / idle)",
           "sensors": "Sensors on / off",
+          "writing": "Writing to the machine",
           "connection": "Connection settings"
         }
       },
@@ -60,63 +57,6 @@
           "sensors": "Sensors"
         }
       },
-      "machine": {
-        "title": "Machine settings",
-        "description": "Turret size is used for the tools left/right of the spindle. Alarm file: copy alarm_codes.json from the Node-RED Pi into your HA config folder to get alarm messages, causes and solutions.",
-        "data": {
-          "turret_size": "Turret size (pockets)",
-          "ignore_outer_door": "Ignore outer door (stuck at OPEN on some machines)",
-          "alarm_codes_file": "Alarm codes file"
-        }
-      },
-      "node_ids": {
-        "title": "Node IDs",
-        "description": "Blank = the Brother default. Write/method nodes are refused."
-      },
-      "check": {
-        "title": "Tag check",
-        "description": "{summary}"
-      },
-      "find_nodes": {
-        "title": "Find more nodes",
-        "menu_options": {
-          "import_flows": "Import from a Node-RED flows.json",
-          "browse": "Browse the machine"
-        }
-      },
-      "import_flows": {
-        "title": "Import from Node-RED",
-        "description": "Read nodes only: items feeding write or method clients are skipped.",
-        "data": {
-          "flows_json": "Paste flows.json here",
-          "file_path": "…or a file in your config folder (e.g. flows.json)"
-        }
-      },
-      "browse": {
-        "title": "Browse the machine",
-        "description": "Walks the machine's node tree (read-only). Takes a few seconds."
-      },
-      "review": {
-        "title": "Nodes found",
-        "description": "{summary}"
-      },
-      "custom_add": {
-        "title": "Add a custom node",
-        "description": "Pick a node found by import/browse, or type a node ID. Custom nodes show the raw value.",
-        "data": {
-          "name": "Name",
-          "node_id": "Node ID",
-          "kind": "Type",
-          "unit": "Unit (optional)",
-          "interval": "Poll every"
-        }
-      },
-      "custom_remove": {
-        "title": "Remove custom nodes",
-        "data": {
-          "remove": "Remove"
-        }
-      },
       "connection": {
         "title": "Connection",
         "data": {
@@ -128,21 +68,302 @@
           "timeout": "Timeout",
           "max_batch": "Most nodes in one read request"
         }
+      },
+      "writing": {
+        "title": "Writing to the machine",
+        "description": "Writing is {status}.\n\nWith writing on, Home Assistant admins can change the mode and panel keys, select and start programs, and change tool data, work offsets, macro variables, part counters and allow-listed PLC addresses. Every command checks the machine first (mode, reset, alarms, doors, e-stop), checks the current value, and reads the result back. Reads pause while a command runs.\n\nThis is not a safety system. Keep the machine's own e-stop and feed hold in reach.\n\nTo turn writing on, type {phrase}. To clear a lockout, check the machine, write what you checked, and type {cleared}.",
+        "data": {
+          "confirm": "Type UNDERSTAND to turn writing on",
+          "writing_enabled": "Writing on",
+          "plc_allowlist": "PLC addresses that may be written (e.g. M01000-M01010, D0100)",
+          "allow_start_with_operator_message": "Allow program start with an operator message showing",
+          "clear_note": "Lockout: what did you check at the machine?",
+          "clear_confirm": "Type CLEARED to clear the lockout"
+        }
       }
     },
     "error": {
       "cannot_connect": "Can't reach the machine. Check the IP, port 4840 and that OPC UA is on.",
       "invalid_auth": "Username or password rejected.",
-      "bad_flows": "That isn't a Node-RED flows.json (or the file wasn't found).",
-      "bad_nodeid": "Not a valid node ID (example: ns=3;s=Panel/Data/PANEL).",
-      "write_node": "That is a write/method node (mode, panel keys, program select, start/stop, tool editor). This integration is read-only.",
-      "name_taken": "That name is already used.",
-      "unknown": "Unexpected error, see the log."
+      "unknown": "Unexpected error, see the log.",
+      "type_understand": "Type UNDERSTAND exactly (capital letters) to turn writing on.",
+      "type_cleared": "Type CLEARED exactly to clear the lockout.",
+      "bad_plc_list": "Use addresses like M01000, D0100 or ranges like M01000-M01010."
     },
     "abort": {
-      "nothing_enabled": "Turn some tags on first.",
-      "no_custom": "There are no custom nodes.",
-      "checked": "Done."
+      "nothing_enabled": "Turn some tags on first."
+    }
+  },
+  "services": {
+    "set_mode": {
+      "name": "Set mode",
+      "description": "Change the operation mode. Machine must be in reset.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Machine",
+          "description": "Needed when more than one machine has writing on."
+        },
+        "mode": {
+          "name": "Mode",
+          "description": "MNL, MDI, MEM or EDIT."
+        }
+      }
+    },
+    "set_panel_key": {
+      "name": "Set panel key",
+      "description": "Turn a panel key on or off. Dry run and machine lock need the machine in reset.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Machine",
+          "description": "Needed when more than one machine has writing on."
+        },
+        "key": {
+          "name": "Key",
+          "description": "B.SKIP, DRY, M.LCK, OP.STP or SINGL."
+        },
+        "on": {
+          "name": "On",
+          "description": "On or off."
+        }
+      }
+    },
+    "select_program": {
+      "name": "Select program",
+      "description": "Select a program in MEM. Machine must be in reset.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Machine",
+          "description": "Needed when more than one machine has writing on."
+        },
+        "program": {
+          "name": "Program",
+          "description": "Program name as the control shows it (1, 0001 and O0001 are the same program)."
+        }
+      }
+    },
+    "start_program": {
+      "name": "Start program",
+      "description": "Start a program. Needs MEM, reset, no alarms, inner and side doors closed and e-stop released.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Machine",
+          "description": "Needed when more than one machine has writing on."
+        },
+        "program": {
+          "name": "Program",
+          "description": "Leave blank to start the selected program."
+        },
+        "confirm": {
+          "name": "Confirm",
+          "description": "Type START."
+        },
+        "require_machine_lock": {
+          "name": "Require machine lock",
+          "description": "Refuse unless machine lock is on (a start with no axis motion)."
+        }
+      }
+    },
+    "start_pallet_program": {
+      "name": "Start pallet program",
+      "description": "Start the pallet program. Same checks as Start program.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Machine",
+          "description": "Needed when more than one machine has writing on."
+        },
+        "program": {
+          "name": "Program",
+          "description": "Leave blank for the selected program."
+        },
+        "confirm": {
+          "name": "Confirm",
+          "description": "Type START."
+        },
+        "require_machine_lock": {
+          "name": "Require machine lock",
+          "description": "Refuse unless machine lock is on."
+        }
+      }
+    },
+    "write_macro": {
+      "name": "Write macro variable",
+      "description": "Write a common macro variable #500-#999. Machine in reset, data protection off.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Machine",
+          "description": "Needed when more than one machine has writing on."
+        },
+        "bank": {
+          "name": "Bank",
+          "description": "MCRN or MCRS."
+        },
+        "variable": {
+          "name": "Variable",
+          "description": "500 to 999."
+        },
+        "value": {
+          "name": "Value",
+          "description": "New value."
+        },
+        "expected": {
+          "name": "Expected",
+          "description": "The value it has now. Nothing is written if it differs."
+        }
+      }
+    },
+    "write_tool": {
+      "name": "Write tool data",
+      "description": "Write one tool data field. Machine in reset, data protection off.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Machine",
+          "description": "Needed when more than one machine has writing on."
+        },
+        "tool": {
+          "name": "Tool",
+          "description": "1-99 or 201-299."
+        },
+        "field": {
+          "name": "Field",
+          "description": "Which value to change."
+        },
+        "value": {
+          "name": "Value",
+          "description": "New value."
+        },
+        "expected": {
+          "name": "Expected",
+          "description": "The value it has now. Nothing is written if it differs."
+        }
+      }
+    },
+    "write_tool_name": {
+      "name": "Write tool name",
+      "description": "Change a tool's name (12 characters).",
+      "fields": {
+        "config_entry_id": {
+          "name": "Machine",
+          "description": "Needed when more than one machine has writing on."
+        },
+        "tool": {
+          "name": "Tool",
+          "description": "1-99 or 201-299."
+        },
+        "name": {
+          "name": "Name",
+          "description": "New name."
+        },
+        "expected": {
+          "name": "Expected",
+          "description": "The name it has now."
+        }
+      }
+    },
+    "write_work_offset": {
+      "name": "Write work offset",
+      "description": "Write one axis of a work offset (G054-G059, X001-X300, H001).",
+      "fields": {
+        "config_entry_id": {
+          "name": "Machine",
+          "description": "Needed when more than one machine has writing on."
+        },
+        "coordinate": {
+          "name": "Coordinate",
+          "description": "For example G054."
+        },
+        "axis": {
+          "name": "Axis",
+          "description": "X, Y, Z, A, B or C."
+        },
+        "value": {
+          "name": "Value",
+          "description": "New value."
+        },
+        "expected": {
+          "name": "Expected",
+          "description": "The value it has now. Nothing is written if it differs."
+        }
+      }
+    },
+    "write_counter": {
+      "name": "Write part counter",
+      "description": "Change a part counter's current or target value (0-999999).",
+      "fields": {
+        "config_entry_id": {
+          "name": "Machine",
+          "description": "Needed when more than one machine has writing on."
+        },
+        "counter": {
+          "name": "Counter",
+          "description": "1 to 4."
+        },
+        "field": {
+          "name": "Field",
+          "description": "current or target."
+        },
+        "value": {
+          "name": "Value",
+          "description": "New value."
+        },
+        "expected": {
+          "name": "Expected",
+          "description": "The value it has now."
+        }
+      }
+    },
+    "write_plc": {
+      "name": "Write PLC address",
+      "description": "Write an allow-listed PLC address (M relay or D register).",
+      "fields": {
+        "config_entry_id": {
+          "name": "Machine",
+          "description": "Needed when more than one machine has writing on."
+        },
+        "address": {
+          "name": "Address",
+          "description": "For example M01000 or D0100."
+        },
+        "value": {
+          "name": "Value",
+          "description": "true/false for M, a number for D."
+        },
+        "expected": {
+          "name": "Expected",
+          "description": "The value it has now."
+        }
+      }
+    },
+    "read_state": {
+      "name": "Read machine state",
+      "description": "Read the state the write checks use, plus any nodes you list.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Machine",
+          "description": "Needed when more than one machine has writing on."
+        },
+        "nodes": {
+          "name": "Nodes",
+          "description": "Node paths to read, for example Resources/DataBank/MCRN/C500/Value."
+        }
+      }
+    },
+    "clear_lockout": {
+      "name": "Clear write lockout",
+      "description": "After an UNCERTAIN result, check the machine, then clear the lockout.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Machine",
+          "description": "Needed when more than one machine has writing on."
+        },
+        "confirm": {
+          "name": "Confirm",
+          "description": "Type CLEARED."
+        },
+        "note": {
+          "name": "Note",
+          "description": "What you checked at the machine."
+        }
+      }
     }
   }
 }

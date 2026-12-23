@@ -1,20 +1,16 @@
-"""Setup and options screens for Brother CNC (read-only)."""
+"""Setup and options screens for Home-D00."""
 
 from __future__ import annotations
 
 import copy
 import logging
-import os
-import re
 from typing import Any
 
-from asyncua import ua
 import voluptuous as vol
 
 from homeassistant.config_entries import ConfigFlow, ConfigFlowResult, OptionsFlow
 from homeassistant.core import callback
 from homeassistant.helpers.selector import (
-    BooleanSelector,
     NumberSelector,
     NumberSelectorConfig,
     NumberSelectorMode,
@@ -34,32 +30,26 @@ from .const import (
     CONF_PORT,
     CONF_TIMEOUT,
     CONF_USERNAME,
-    DEFAULT_ALARM_FILE,
     DEFAULT_MAX_BATCH,
     DEFAULT_PORT,
     DEFAULT_TIMEOUT,
-    DEFAULT_TURRET,
     DOMAIN,
     KIND_BINARY,
     KIND_NUMBER,
     KIND_TEXT,
-    OPT_ALARM_FILE,
-    OPT_CUSTOM,
     OPT_ENABLED,
     OPT_IDLE,
-    OPT_IGNORE_OUTER,
     OPT_INTERVALS,
-    OPT_NODE_IDS,
     OPT_SENSORS,
-    OPT_TURRET,
     POLL_STEPS,
     interval_label,
     snap_interval,
 )
 from .engine import AuthFailed, BrotherClient, CannotConnect
-from .hub import build_node_defs, discovered_store
-from .nodered_import import parse_flows
-from .presets import SENSORS, TAG_BY_KEY, TAGS, is_write_path
+from .hub import build_node_defs
+from .write_const import CLEAR_PHRASE, OPT_ALLOW_OM, OPT_PLC_ALLOW, OPT_WRITING, WRITE_PHRASE
+from .write_core import parse_plc_allowlist
+from .presets import SENSORS, TAG_BY_KEY, TAGS
 
 _LOGGER = logging.getLogger(__name__)
 CONF_NAME = "name"
@@ -127,38 +117,6 @@ def _tag_summary(statuses: dict[str, str]) -> str:
     return f"{good} of {len(statuses)} tags answering:\n" + "\n".join(lines)
 
 
-async def _browse(data: dict[str, Any]) -> list[dict]:
-    client = _client(data)
-    try:
-        await client.connect()
-        found = await client.browse()
-    finally:
-        await client.disconnect()
-    return [c for c in found if not is_write_path(c["nodeid"])]
-
-
-def _read_flows(hass, text: str, path: str) -> list[dict]:
-    if path:
-        full = path if os.path.isabs(path) else hass.config.path(path)
-        if not os.path.realpath(full).startswith(os.path.realpath(hass.config.config_dir)):
-            raise ValueError("File must be inside the Home Assistant config folder")
-        with open(full, encoding="utf-8") as fh:
-            text = fh.read()
-    if not text.strip():
-        raise ValueError("Paste flows.json or give a file path")
-    return parse_flows(text)
-
-
-def _nodeid_error(text: str) -> str | None:
-    try:
-        ua.NodeId.from_string(text.strip())
-    except Exception:  # noqa: BLE001
-        return "bad_nodeid"
-    if is_write_path(text):
-        return "write_node"
-    return None
-
-
 class BrotherCncConfigFlow(ConfigFlow, domain=DOMAIN):
     """First-time setup: connect, check the 7 tags, done."""
 
@@ -199,15 +157,8 @@ class BrotherCncConfigFlow(ConfigFlow, domain=DOMAIN):
                                     description_placeholders={"summary": self._summary})
 
 
-def _flows_schema() -> vol.Schema:
-    return vol.Schema({
-        vol.Optional("flows_json", default=""): TextSelector(TextSelectorConfig(multiline=True)),
-        vol.Optional("file_path", default=""): str,
-    })
-
-
 class BrotherOptionsFlow(OptionsFlow):
-    """Change tags, rates, sensors, node IDs and connection after setup."""
+    """Change tags, rates, sensors, writing and connection after setup."""
 
     _pending: dict[str, Any] = {}
     _summary: str = ""
@@ -220,7 +171,7 @@ class BrotherOptionsFlow(OptionsFlow):
 
     async def async_step_init(self, user_input=None) -> ConfigFlowResult:
         return self.async_show_menu(step_id="init", menu_options=[
-            "tags", "rates", "sensors", "connection"])
+            "tags", "rates", "sensors", "writing", "connection"])
 
     # ---- tags on / off ------------------------------------------------------------
     async def async_step_tags(self, user_input=None) -> ConfigFlowResult:
@@ -274,160 +225,53 @@ class BrotherOptionsFlow(OptionsFlow):
         }))
 
     # ---- machine settings ------------------------------------------------------------------
-    async def async_step_machine(self, user_input=None) -> ConfigFlowResult:
-        o = self.config_entry.options
-        if user_input is not None:
-            opts = self._opts()
-            opts[OPT_TURRET] = int(user_input[OPT_TURRET])
-            opts[OPT_IGNORE_OUTER] = bool(user_input[OPT_IGNORE_OUTER])
-            opts[OPT_ALARM_FILE] = (user_input.get(OPT_ALARM_FILE) or DEFAULT_ALARM_FILE).strip()
-            return self.async_create_entry(data=opts)
-        return self.async_show_form(step_id="machine", data_schema=vol.Schema({
-            vol.Required(OPT_TURRET, default=o.get(OPT_TURRET, DEFAULT_TURRET)): NumberSelector(
-                NumberSelectorConfig(min=1, max=120, step=1, mode=NumberSelectorMode.BOX)),
-            vol.Required(OPT_IGNORE_OUTER, default=o.get(OPT_IGNORE_OUTER, True)): BooleanSelector(),
-            vol.Optional(OPT_ALARM_FILE, default=o.get(OPT_ALARM_FILE, DEFAULT_ALARM_FILE)): str,
-        }))
-
-    # ---- node IDs by hand ------------------------------------------------------------------
-    async def async_step_node_ids(self, user_input=None) -> ConfigFlowResult:
-        defs = self._defs()
+    # ---- writing ------------------------------------------------------------------------
+    async def async_step_writing(self, user_input=None) -> ConfigFlowResult:
+        opts = self._opts()
+        enabled = bool(opts.get(OPT_WRITING, False))
+        hub = getattr(self.config_entry, "runtime_data", None)
+        writer = getattr(hub, "writer", None)
+        locked = bool(writer is not None and writer.locked_out)
         errors: dict[str, str] = {}
         if user_input is not None:
-            ids: dict[str, str] = {}
-            for d in defs.values():
-                text = (user_input.get(d.name) or "").strip()
-                if not text:
-                    continue  # blank = preset default (tags) / no ID (custom)
-                err = _nodeid_error(text)
-                if err:
-                    errors[d.name] = err
-                elif d.custom or text != TAG_BY_KEY[d.key].nodeid:
-                    ids[d.key] = text
+            plc = user_input.get(OPT_PLC_ALLOW, "").strip()
+            try:
+                parse_plc_allowlist(plc)
+            except Exception:  # noqa: BLE001 - shown as a form error
+                errors[OPT_PLC_ALLOW] = "bad_plc_list"
+            if enabled:
+                turn_on = bool(user_input.get(OPT_WRITING, True))
+            else:
+                typed = str(user_input.get("confirm", "")).strip()
+                turn_on = typed == WRITE_PHRASE
+                if typed and not turn_on:
+                    errors["confirm"] = "type_understand"
+            note = str(user_input.get("clear_note", "")).strip()
+            if locked and note and str(user_input.get("clear_confirm", "")).strip() != CLEAR_PHRASE:
+                errors["clear_confirm"] = "type_cleared"
             if not errors:
-                opts = self._opts()
-                opts[OPT_NODE_IDS] = ids
+                if locked and note:
+                    from .writes import clear
+                    await clear(self.hass, writer, "Configure → Writing", note)
+                opts[OPT_WRITING] = turn_on
+                opts[OPT_PLC_ALLOW] = plc
+                opts[OPT_ALLOW_OM] = bool(user_input.get(OPT_ALLOW_OM, False))
                 return self.async_create_entry(data=opts)
-        schema = {vol.Optional(d.name, description={"suggested_value": d.nodeid}): str
-                  for d in defs.values()}
-        return self.async_show_form(step_id="node_ids", data_schema=vol.Schema(schema), errors=errors)
+        schema: dict[Any, Any] = {}
+        if enabled:
+            schema[vol.Optional(OPT_WRITING, default=True)] = bool
+        else:
+            schema[vol.Optional("confirm", default="")] = str
+        schema[vol.Optional(OPT_PLC_ALLOW, default=opts.get(OPT_PLC_ALLOW, ""))] = str
+        schema[vol.Optional(OPT_ALLOW_OM, default=bool(opts.get(OPT_ALLOW_OM, False)))] = bool
+        if locked:
+            schema[vol.Optional("clear_note", default="")] = str
+            schema[vol.Optional("clear_confirm", default="")] = str
+        status = ("ON" if enabled else "OFF") + (" · LOCKED OUT: check the machine, then clear below" if locked else "")
+        return self.async_show_form(step_id="writing", data_schema=vol.Schema(schema), errors=errors,
+                                    description_placeholders={"status": status, "phrase": WRITE_PHRASE,
+                                                              "cleared": CLEAR_PHRASE})
 
-    # ---- test the tags now -------------------------------------------------------------------
-    async def async_step_check(self, user_input=None) -> ConfigFlowResult:
-        if user_input is not None:
-            return self.async_abort(reason="checked")
-        defs = {k: d.nodeid for k, d in self._defs().items() if d.enabled and d.nodeid}
-        error, statuses = await _check_tags(dict(self.config_entry.data), defs)
-        summary = _tag_summary(statuses) if not error else f"Could not connect ({error})."
-        return self.async_show_form(step_id="check", data_schema=vol.Schema({}),
-                                    description_placeholders={"summary": summary})
-
-    # ---- custom nodes -----------------------------------------------------------------------
-    async def async_step_custom_add(self, user_input=None) -> ConfigFlowResult:
-        errors: dict[str, str] = {}
-        if user_input is not None:
-            nodeid = (user_input.get("node_id") or "").strip()
-            name = user_input["name"].strip()
-            key = "c_" + re.sub(r"[^a-z0-9]+", "_", name.lower()).strip("_")
-            opts = self._opts()
-            custom = opts.setdefault(OPT_CUSTOM, {})
-            taken = {s.name.lower() for s in SENSORS} | {t.name.lower() for t in TAGS}
-            err = _nodeid_error(nodeid)
-            if err:
-                errors["node_id"] = err
-            elif key in custom or key == "c_" or name.lower() in taken:
-                errors["name"] = "name_taken"
-            else:
-                custom[key] = {"name": name, "kind": user_input["kind"],
-                               "unit": (user_input.get("unit") or "").strip()}
-                opts.setdefault(OPT_NODE_IDS, {})[key] = nodeid
-                opts.setdefault(OPT_INTERVALS, {})[key] = snap_interval(int(user_input["interval"]))
-                if OPT_ENABLED in opts:
-                    opts[OPT_ENABLED].append(key)
-                return self.async_create_entry(data=opts)
-        found = await discovered_store(self.hass, self.config_entry.entry_id).async_load() or []
-        pick = [SelectOptionDict(value=c["nodeid"], label=f"{c.get('path') or c.get('name')}  ({c['nodeid']})")
-                for c in found[:2000] if not is_write_path(c["nodeid"])]
-        node_field: Any = (SelectSelector(SelectSelectorConfig(options=pick, custom_value=True,
-                                                               mode=SelectSelectorMode.DROPDOWN))
-                           if pick else str)
-        return self.async_show_form(step_id="custom_add", errors=errors, data_schema=vol.Schema({
-            vol.Required("name"): str,
-            vol.Required("node_id"): node_field,
-            vol.Required("kind", default=KIND_TEXT): SelectSelector(
-                SelectSelectorConfig(options=KIND_OPTIONS, mode=SelectSelectorMode.DROPDOWN)),
-            vol.Optional("unit", default=""): str,
-            vol.Required("interval", default="5"): _rate_select(),
-        }))
-
-    async def async_step_custom_remove(self, user_input=None) -> ConfigFlowResult:
-        custom = self.config_entry.options.get(OPT_CUSTOM, {})
-        if not custom:
-            return self.async_abort(reason="no_custom")
-        if user_input is not None:
-            opts = self._opts()
-            for key in user_input["remove"]:
-                opts[OPT_CUSTOM].pop(key, None)
-                for sect in (OPT_NODE_IDS, OPT_INTERVALS, OPT_IDLE):
-                    opts.get(sect, {}).pop(key, None)
-                if key in opts.get(OPT_ENABLED, []):
-                    opts[OPT_ENABLED].remove(key)
-            return self.async_create_entry(data=opts)
-        options = [SelectOptionDict(value=k, label=v.get("name", k)) for k, v in custom.items()]
-        return self.async_show_form(step_id="custom_remove", data_schema=vol.Schema({
-            vol.Required("remove", default=[]): SelectSelector(
-                SelectSelectorConfig(options=options, multiple=True, mode=SelectSelectorMode.LIST)),
-        }))
-
-    # ---- find nodes for the custom picker ---------------------------------------------------
-    async def async_step_find_nodes(self, user_input=None) -> ConfigFlowResult:
-        return self.async_show_menu(step_id="find_nodes", menu_options=["import_flows", "browse"])
-
-    async def async_step_import_flows(self, user_input=None) -> ConfigFlowResult:
-        errors: dict[str, str] = {}
-        if user_input is not None:
-            try:
-                cands = await self.hass.async_add_executor_job(
-                    _read_flows, self.hass, user_input.get("flows_json", ""),
-                    user_input.get("file_path", "").strip())
-            except (ValueError, OSError) as err:
-                _LOGGER.warning("flows.json import failed: %s", err)
-                errors["base"] = "bad_flows"
-            else:
-                return await self._store_found(cands)
-        return self.async_show_form(step_id="import_flows", data_schema=_flows_schema(), errors=errors)
-
-    async def async_step_browse(self, user_input=None) -> ConfigFlowResult:
-        errors: dict[str, str] = {}
-        if user_input is not None:
-            try:
-                cands = await _browse(dict(self.config_entry.data))
-            except Exception as err:  # noqa: BLE001
-                _LOGGER.warning("Browse failed: %s", err)
-                errors["base"] = "cannot_connect"
-            else:
-                return await self._store_found(cands)
-        return self.async_show_form(step_id="browse", data_schema=vol.Schema({}), errors=errors)
-
-    async def _store_found(self, cands: list[dict]) -> ConfigFlowResult:
-        store = discovered_store(self.hass, self.config_entry.entry_id)
-        merged = {c["nodeid"]: c for c in (await store.async_load() or [])}
-        merged.update({c["nodeid"]: c for c in cands})
-        await store.async_save(list(merged.values())[:5000])
-        preview = "\n".join(f"• {c.get('name') or c.get('path')} ({c['nodeid']})" for c in cands[:25])
-        more = f"\n…and {len(cands) - 25} more" if len(cands) > 25 else ""
-        self._pending = self._opts()
-        self._summary = (f"Found {len(cands)} read nodes (write and method nodes are left out). "
-                         f"They are now in the list under Add a custom node.\n\n{preview}{more}")
-        return await self.async_step_review()
-
-    async def async_step_review(self, user_input=None) -> ConfigFlowResult:
-        if user_input is not None:
-            return self.async_create_entry(data=self._pending)
-        return self.async_show_form(step_id="review", data_schema=vol.Schema({}),
-                                    description_placeholders={"summary": self._summary})
-
-    # ---- connection -------------------------------------------------------------------------
     async def async_step_connection(self, user_input=None) -> ConfigFlowResult:
         errors: dict[str, str] = {}
         if user_input is not None:

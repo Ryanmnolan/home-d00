@@ -49,6 +49,7 @@ Each machine becomes its own device. Add the integration again for the next mach
 | Tags on / off | Pick which tags are read. Turning a tag off removes its sensors. |
 | Poll rates (running / idle) | Set how often each tag is read while a program runs and while it doesn't |
 | Sensors on / off | Hide sensors you don't want, without changing what's read |
+| Writing to the machine | Turn writing on (type `UNDERSTAND`) or off, set the PLC allow-list, clear a lockout. See [Writing to the machine](writing.md). |
 | Connection settings | Change the IP, port, login, timeout or batch size |
 
 The Door sensor goes by the inner and side doors only, because some machines report the outer door as open all the time (an M300 did).

@@ -125,7 +125,7 @@ def discovered_store(hass: HomeAssistant, entry_id: str) -> Store:
 
 
 def load_alarm_table(path: str) -> list[dict]:
-    """Optional alarm_codes.json from the Node-RED Pi (message / cause / solution)."""
+    """Optional brother_alarm_codes.json in the config folder (message / cause / solution)."""
     if not path or not os.path.isfile(path):
         return []
     try:
@@ -166,6 +166,7 @@ class BrotherHub:
                              max_batch=int(data.get(CONF_MAX_BATCH, DEFAULT_MAX_BATCH)))
         self._listeners: dict[str, list[Callable[[], None]]] = {}
         self._task: asyncio.Task | None = None
+        self.writer = None  # write_core.Controller when writing is turned on
 
     @staticmethod
     def alarm_path(hass: HomeAssistant, options: dict[str, Any]) -> str:

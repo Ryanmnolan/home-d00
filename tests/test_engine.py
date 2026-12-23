@@ -8,12 +8,11 @@ import types
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 PKG = ROOT / "custom_components" / "brother_cnc"
-FLOWS = pathlib.Path(__file__).resolve().parent / "fixtures" / "synthetic_flows.json"
 
 pkg = types.ModuleType("brother_cnc")
 pkg.__path__ = [str(PKG)]
 sys.modules["brother_cnc"] = pkg
-for mod in ("const", "parsers", "presets", "nodered_import", "engine"):
+for mod in ("const", "parsers", "presets", "engine"):
     spec = importlib.util.spec_from_file_location(f"brother_cnc.{mod}", PKG / f"{mod}.py")
     m = importlib.util.module_from_spec(spec)
     sys.modules[f"brother_cnc.{mod}"] = m
@@ -22,7 +21,6 @@ for mod in ("const", "parsers", "presets", "nodered_import", "engine"):
 from brother_cnc import parsers as P  # noqa: E402
 from brother_cnc.const import snap_interval  # noqa: E402
 from brother_cnc.engine import BrotherClient, Poller  # noqa: E402
-from brother_cnc.nodered_import import parse_flows  # noqa: E402
 from brother_cnc.presets import TAGS, is_write_path  # noqa: E402
 
 sys.path.insert(0, str(ROOT / "tests"))
@@ -72,13 +70,7 @@ def test_parsers():
     check(P.tool_text(lu["spindle"]).startswith("P05 | T012 | ENDMILL 10"), "tool text like the dashboard")
 
 
-def test_flows():
-    if not FLOWS.exists():
-        return
-    cands = parse_flows(FLOWS.read_text())
-    ids = {c["nodeid"] for c in cands}
-    check(ids == {t.nodeid for t in TAGS if t.enabled}, f"synthetic flows.json -> exactly the 7 read tags ({len(ids)})")
-    check(not any(is_write_path(i) for i in ids), "no write/method nodes imported")
+def test_write_guard():
     check(is_write_path("ns=3;s=Panel/Keys/B.SKIP") and is_write_path("ns=3;s=Resources/DataBank/TOLN/T012/L90_Z")
           and not is_write_path("ns=3;s=Resources/DataBank/TOLN"), "write-path guard")
 
@@ -158,7 +150,7 @@ async def test_no_overlap():
 async def main():
     test_snap()
     test_parsers()
-    test_flows()
+    test_write_guard()
     await test_live()
     await test_no_overlap()
     print(f"\n{sum(OK)}/{len(OK)} passed")

@@ -129,6 +129,9 @@ The key in the first column is the `brother_key` attribute. It doesn't change wh
 | `diag_connection` | OPC UA connection | binary_sensor | Diagnostics | — | Yes | Yes |
 | `diag_read_time` | OPC UA read time | sensor | Diagnostics | ms | Yes | Yes |
 | `diag_paused` | Paused nodes | sensor | Diagnostics | — | Yes | Yes |
+| `last_write` | Last write command | sensor | Writing on only | — | Yes | Yes |
+
+`last_write` only exists while writing is on for that machine, and has no `brother_key` attribute. Its state is the last result and command, like `VERIFIED: write_macro`. Attributes: `last` (the full result), `locked_out` and `config_entry_id`.
 
 ### Alarm attributes
 

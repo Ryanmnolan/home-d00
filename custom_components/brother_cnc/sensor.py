@@ -28,6 +28,8 @@ async def async_setup_entry(hass: HomeAssistant, entry: BrotherConfigEntry,
         for s in hub.sensors if s.platform == "sensor"]
     entities += [BrotherCustomSensor(hub, d) for d in hub.custom_defs() if d.kind != KIND_BINARY]
     entities += [BrotherReadTimeSensor(hub), BrotherPausedSensor(hub)]
+    if hub.writer is not None:
+        entities.append(BrotherLastWriteSensor(hub))
     async_add_entities(entities)
 
 
@@ -150,3 +152,41 @@ class BrotherPausedSensor(_SlowDiag):
         nodes = self.hub.poller.nodes
         return {**card_metadata(self.hub, "diag_paused"), "paused": {k: f"{nodes[k].nodeid} ({nodes[k].status})"
                            for k in self.hub.poller.stats.paused_nodes}}
+
+
+class BrotherLastWriteSensor(SensorEntity):
+    """Result of the last write command, and whether writes are locked out."""
+
+    _attr_has_entity_name = True
+    _attr_name = "Last write command"
+    _attr_icon = "mdi:clipboard-text-clock"
+    _attr_should_poll = False
+    _unrecorded_attributes = frozenset({"last"})
+
+    def __init__(self, hub: BrotherHub) -> None:
+        self.hub = hub
+        self.writer = hub.writer
+        self._attr_unique_id = f"{hub.entry.entry_id}_last_write"
+        self._attr_device_info = hub.device_info
+
+    async def async_added_to_hass(self) -> None:
+        cb = self.async_write_ha_state
+        self.writer.listeners.append(cb)
+        self.async_on_remove(lambda: self.writer.listeners.remove(cb))
+        tail = await self.hass.async_add_executor_job(self.writer.journal.tail, 1)
+        if tail and self.writer.last is None:
+            self.writer.last = tail[-1]
+
+    @property
+    def native_value(self) -> str:
+        last = self.writer.last
+        if not last:
+            return "none"
+        return f"{last.get('state')}: {last.get('command', last.get('note', ''))}"[:255]
+
+    @property
+    def extra_state_attributes(self) -> dict[str, Any]:
+        last = dict(self.writer.last or {})
+        last.pop("before", None)
+        return {"last": last, "locked_out": self.writer.locked_out,
+                "config_entry_id": self.hub.entry.entry_id}

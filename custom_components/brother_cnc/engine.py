@@ -118,8 +118,8 @@ class BrotherClient:
         # Our own reads already prove the link every second, so the library's
         # keep-alive read only runs every 30 s (less traffic, less overlap).
         client = Client(self.url, timeout=self._timeout, watchdog_intervall=30.0)
-        client.name = "Home Assistant Brother CNC (read-only)"
-        client.description = "Home Assistant Brother CNC (read-only)"
+        client.name = "Home-D00 (reads)"
+        client.description = "Home-D00 (reads)"
         if self._username:
             client.set_user(self._username)
             client.set_password(self._password or "")
@@ -291,6 +291,11 @@ class Poller:
             # Next multiple of the node's own step: keeps nodes aligned.
             iv = self.effective_interval(node)
             node.next_due = (tick // iv + 1) * iv
+
+    def refresh_all(self) -> None:
+        """Read every node again on the next tick (after a write)."""
+        for node in self.nodes.values():
+            node.next_due = 0
 
     async def poll_once(self, tick: int) -> tuple[set[str], set[str]]:
         """Read everything due at `tick` in as few requests as possible.
