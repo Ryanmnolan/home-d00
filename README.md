@@ -22,7 +22,7 @@ It can also write to the machine: start programs, set panel keys and change tool
 
 You need Home Assistant 2026.11 or newer, a CNC-D00 with OPC UA enabled, and a network connection to the control. The default OPC UA port is 4840.
 
-Install using HACS as a custom repository once repository access is available, or copy the integration manually. See [installation](docs/installation.md) for both methods.
+Install with HACS as a custom repository (`https://github.com/Ryanmnolan/home-d00`, type Integration), or copy the integration manually. See [installation](docs/installation.md) for both methods.
 
 In Home Assistant, go to **Settings → Devices & services → Add integration → Home-D00**. Enter the machine name, IP address and OPC UA login. Repeat for each machine.
 

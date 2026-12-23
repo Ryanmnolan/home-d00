@@ -19,10 +19,10 @@ jobs:
           if [[ "$GITHUB_REF_TYPE" == tag && "$GITHUB_REF_NAME" != "v$VERSION" ]]; then
             echo 'Tag and manifest version differ'; exit 1
           fi
-          git archive --format=zip --prefix=ha-brother-cnc/ -o "ha-brother-cnc-$VERSION.zip" HEAD
-          unzip -t "ha-brother-cnc-$VERSION.zip"
+          git archive --format=zip --prefix=home-d00/ -o "home-d00-$VERSION.zip" HEAD
+          unzip -t "home-d00-$VERSION.zip"
       - uses: actions/upload-artifact@v4
         with:
-          name: brother-cnc-release
-          path: ha-brother-cnc-*.zip
+          name: home-d00-release
+          path: home-d00-*.zip
           if-no-files-found: error
