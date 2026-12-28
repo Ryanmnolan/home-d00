@@ -18,7 +18,7 @@ The same page has two more settings:
 
 ## Who can write
 
-Only a signed-in Home Assistant **admin**. Actions from a read-only user are refused, and so are automations and scripts that don't run as a person. That's on purpose: a write should always have a name in the log.
+A person signed in to Home Assistant with full access. Read-only users are refused, and so are automations and scripts that don't run as a person. That's on purpose: a write should always have a name in the log.
 
 ## Machine settings
 

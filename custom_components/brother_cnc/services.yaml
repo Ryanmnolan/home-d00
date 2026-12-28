@@ -1,4 +1,4 @@
-# Every action: signed-in admin only, and only for machines with writing turned on (Configure -> Writing).
+# Every action: signed-in person only, and only for machines with writing turned on (Configure -> Writing).
 # Data writes need the machine in reset and the DATA PROTECTION key off.
 set_mode:
   fields:

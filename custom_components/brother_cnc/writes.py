@@ -2,11 +2,11 @@
 
 Writing is OFF for every machine until someone types UNDERSTAND under
 Configure -> Writing. Then:
-  * every command must come from a signed-in Home Assistant ADMIN user
+  * every command must come from a signed-in Home Assistant user with full access
     (automations and scripts without a user are refused),
   * reads pause while a command runs and everything is read again after it,
   * every command checks its interlocks, the current value (expected) and reads
-    back the result; an UNCERTAIN result locks out writes until an admin clears it.
+    back the result; an UNCERTAIN result locks out writes until it is cleared.
 """
 
 from __future__ import annotations

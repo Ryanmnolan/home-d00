@@ -9,7 +9,7 @@ Every command:
   5. records INTENT in an fsync'd journal, sends exactly one write or call,
   6. reads back and records VERIFIED, REFUSED (the machine said no; nothing changed)
      or UNCERTAIN (no clear answer). UNCERTAIN locks out every command until an
-     admin has checked the machine and cleared it.
+     person has checked the machine and cleared it.
 
 This is not a safety system. It does not replace the machine's own interlocks,
 e-stop or feed hold.
@@ -239,7 +239,7 @@ class Journal:
             if not line.strip():
                 continue
             row = json.loads(line)
-            if row.get("id") == "*":  # lockout cleared by an admin
+            if row.get("id") == "*":  # lockout cleared after a machine check
                 latest = {}
                 continue
             latest[row.get("id", "")] = row.get("state", "")
@@ -336,7 +336,7 @@ class Controller:
                     if isinstance(err, asyncio.CancelledError):
                         raise
                     raise Uncertain(f"Outcome unknown ({type(err).__name__}). Check the machine; "
-                                    "commands are locked until an admin clears the lockout.") from err
+                                    "commands are locked until the lockout is cleared.") from err
                 row = {**base, "state": "VERIFIED", **result}
                 await asyncio.to_thread(self.journal.append, row)
                 self._locked = await asyncio.to_thread(self.journal.unresolved)

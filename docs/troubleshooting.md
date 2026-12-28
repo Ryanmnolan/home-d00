@@ -40,7 +40,7 @@ Start with the diagnostics. **Device → ⋮ → Download diagnostics** gives yo
 | What you see | What to do |
 |---|---|
 | "Writing is off for …" | Turn it on under **Configure → Writing to the machine**. |
-| `Unauthorized` | The action didn't come from a signed-in admin. Automations and scripts that don't run as a person can't write. |
+| `Unauthorized` | The action didn't come from a signed-in person with full access. Automations and scripts that don't run as a person can't write. |
 | "Machine refused StartProgram" | Set **Remote operation** to 1: Valid at the control. |
 | "Machine refused write to …" for tool, offset, macro or counter data | Set **Data overwrite (slave)** to 1: Yes, and turn the DATA PROTECTION key off. |
 | "Operator message active" | Clear the message at the machine, or allow it under **Configure → Writing to the machine**. |

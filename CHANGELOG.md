@@ -1,9 +1,9 @@
 # Changelog
 
 ## 0.5.0 — development pre-release
-- Writing to the machine, off until turned on per machine under **Configure → Writing to the machine** by typing UNDERSTAND. Admin only.
+- Writing to the machine, off until turned on per machine under **Configure → Writing to the machine** by typing UNDERSTAND.
 - Actions: set mode, panel keys, select program, start program, start pallet program, tool data and name, work offsets, macro variables, part counters, allow-listed PLC addresses, read state, clear lockout.
-- Every write checks the machine first, compares the current value with the expected one, reads the result back and is kept in a journal. An unclear result locks out writes until an admin clears it.
+- Every write checks the machine first, compares the current value with the expected one, reads the result back and is kept in a journal. An unclear result locks out writes until someone checks the machine and clears it.
 - Reads pause while a write runs and everything is read again right after.
 - No feed hold or stop action: a remote feed hold stays on until it's released remotely.
 - Program start sends the selected program's name (the control refused a start without one). Program names 1, 0001 and O0001 count as the same program.

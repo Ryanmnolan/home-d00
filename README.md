@@ -233,14 +233,14 @@ Don't use any of these for safety. The readings run a second or more behind, and
 
 ## Writing to the machine
 
-Writing is off for every machine. To turn it on, go to **Configure → Writing to the machine** and type `UNDERSTAND`. Then a Home Assistant admin can:
+Writing is off for every machine. To turn it on, go to **Configure → Writing to the machine** and type `UNDERSTAND`. Then you can:
 
 - Change the mode and panel keys (single block, machine lock, dry run, block skip, optional stop)
 - Select and start a program
 - Change tool data, work offsets, macro variables and part counters
 - Write PLC relays and registers you've put on an allow-list
 
-Every command checks the machine first (mode, reset, alarms, doors, e-stop), refuses to change a value that isn't what you expected it to be, and reads the result back. Reads pause while a command runs. Only admins can write, so a write always has a name in the log.
+Every command checks the machine first (mode, reset, alarms, doors, e-stop), refuses to change a value that isn't what you expected it to be, and reads the result back. Reads pause while a command runs. Every write is logged with the name of the person who sent it.
 
 There's no feed hold or stop command. Use the machine's own. See [Writing to the machine](docs/writing.md) for the machine settings it needs and every command.
 

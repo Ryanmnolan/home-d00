@@ -71,7 +71,7 @@
       },
       "writing": {
         "title": "Writing to the machine",
-        "description": "Writing is {status}.\n\nWith writing on, Home Assistant admins can change the mode and panel keys, select and start programs, and change tool data, work offsets, macro variables, part counters and allow-listed PLC addresses. Every command checks the machine first (mode, reset, alarms, doors, e-stop), checks the current value, and reads the result back. Reads pause while a command runs.\n\nThis is not a safety system. Keep the machine's own e-stop and feed hold in reach.\n\nTo turn writing on, type {phrase}. To clear a lockout, check the machine, write what you checked, and type {cleared}.",
+        "description": "Writing is {status}.\n\nWith writing on, you can change the mode and panel keys, select and start programs, and change tool data, work offsets, macro variables, part counters and allow-listed PLC addresses. Every command checks the machine first (mode, reset, alarms, doors, e-stop), checks the current value, and reads the result back. Reads pause while a command runs.\n\nThis is not a safety system. Keep the machine's own e-stop and feed hold in reach.\n\nTo turn writing on, type {phrase}. To clear a lockout, check the machine, write what you checked, and type {cleared}.",
         "data": {
           "confirm": "Type UNDERSTAND to turn writing on",
           "writing_enabled": "Writing on",

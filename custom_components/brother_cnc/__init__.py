@@ -1,7 +1,7 @@
 """Home-D00: Brother SPEEDIO / CNC-D00 over OPC UA for Home Assistant.
 
 Reads machine data. Writing (program start, keys, tool / offset / macro /
-counter / PLC data) stays off for each machine until an admin types
+counter / PLC data) stays off for each machine until someone types
 UNDERSTAND under Configure -> Writing.
 """
 
