@@ -262,6 +262,6 @@ Home-D00 is not a safety system. Use the machine's own controls, interlocks and 
 
 ## Development
 
-See the [changelog](CHANGELOG.md), [roadmap](ROADMAP.md) and [contributing guide](CONTRIBUTING.md). A separate Node-RED integration is planned.
+See the [changelog](CHANGELOG.md) and [contributing guide](CONTRIBUTING.md). A separate Node-RED integration is planned.
 
 Home-D00 is an independent project and is not affiliated with or endorsed by Brother Industries or Yamazen.
