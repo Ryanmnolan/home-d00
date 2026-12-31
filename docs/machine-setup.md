@@ -47,4 +47,4 @@ None of these are faults. You'll see them as short gaps in the connection histor
 
 Add the machine with the [installation guide](installation.md). The setup screen reads the seven base tags once and tells you how many answered. Then stand at the control and compare a few values: mode, program, a part counter, the spindle tool. Once those line up, turn on the optional tags you actually need, one or two at a time.
 
-Home-D00 only reads. It doesn't start programs, change offsets or reset alarms, and the reads don't need **Remote operation** turned on.
+Out of the box Home-D00 only reads, and the reads don't need **Remote operation** turned on. Writing (starting programs, changing tool data, offsets and the rest) stays off until you turn it on for a machine. It needs more settings on the control, listed in [Writing to the machine](writing.md#machine-settings). Home-D00 never resets alarms.

@@ -1,6 +1,11 @@
 # Changelog
 
-## 0.5.0 — development pre-release
+## Unreleased
+- `start_pallet_program` removed until it has been run on a two-pallet machine.
+- Machine setup guide no longer says Home-D00 only reads.
+- Compatibility: the test machine is a SPEEDIO W1000 with control software 6.001.
+
+## 0.5.0
 - Writing to the machine, off until turned on per machine under **Configure → Writing to the machine** by typing UNDERSTAND.
 - Actions: set mode, panel keys, select program, start program, start pallet program, tool data and name, work offsets, macro variables, part counters, allow-listed PLC addresses, read state, clear lockout.
 - Every write checks the machine first, compares the current value with the expected one, reads the result back and is kept in a journal. An unclear result locks out writes until someone checks the machine and clears it.

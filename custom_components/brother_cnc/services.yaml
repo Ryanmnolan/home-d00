@@ -19,12 +19,6 @@ start_program:
     program: {example: O1000, selector: {text: {}}}
     confirm: {required: true, example: START, selector: {text: {}}}
     require_machine_lock: {default: false, selector: {boolean: {}}}
-start_pallet_program:
-  fields:
-    config_entry_id: {selector: {config_entry: {integration: brother_cnc}}}
-    program: {selector: {text: {}}}
-    confirm: {required: true, example: START, selector: {text: {}}}
-    require_machine_lock: {default: false, selector: {boolean: {}}}
 write_macro:
   fields:
     config_entry_id: {selector: {config_entry: {integration: brother_cnc}}}

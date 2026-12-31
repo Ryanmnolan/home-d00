@@ -13,6 +13,6 @@ The OPC UA tree comes from the control, but what's inside the tags can change wi
 
 | Machine | Control software | Home-D00 | What works | Notes |
 |---|---|---|---|---|
-| SPEEDIO with CNC-D00 (model to be added) | To be added | 0.4.45 reads, 0.5.0 writes | All 7 base tags, 30 minutes of steady polling, alarm and program-finished automations. Writes: panel keys, mode, program select and start, tool wear, work offset, macro variable, part counter, PLC relay | Optional tags (cycle times, alarm history, offsets, macros) not tried yet |
+| SPEEDIO W1000, inch | 6.001 | 0.4.45 reads, 0.5.0 writes | All 7 base tags, 30 minutes of steady polling, alarm and program-finished automations. Writes: panel keys, mode, program select and start, tool wear, work offset, macro variable, part counter, PLC relay | Optional tags (cycle times, alarm history, offsets, macros) not tried yet |
 
 If Home-D00 runs on your machine, send the model and the control software version from the VER tag, and I'll add a row.

@@ -91,8 +91,6 @@ data:
 
 The control refused a start sent without a program name, so Home-D00 always sends the selected program's name.
 
-`brother_cnc.start_pallet_program` works the same way. The control cancels any pallet start that's already scheduled.
-
 There is no feed hold or stop command. A feed hold sent over OPC UA stays on at the control until it's released over OPC UA, so a dropped connection could leave the machine held. Use the machine's own feed hold and e-stop.
 
 ### Data
