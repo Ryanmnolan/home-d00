@@ -112,7 +112,7 @@ Tool `field` is one of `length`, `length_wear`, `radius`, `radius_wear`, `positi
 
 Decimals follow what the control shows for that value. A value with more decimals than the control keeps is refused, not rounded. Write `10.`, `10.0` or `10.000`, they're all fine.
 
-Don't write `radius` yet: it isn't confirmed whether the control stores it as a radius or a diameter. The wear fields are fine.
+`radius` and `radius_wear` are the cutter compensation as a radius, not a diameter: a 1/2 in end mill is 0.2500 (checked on a W1000 with control 6.001).
 
 ```yaml
 action: brother_cnc.write_tool
