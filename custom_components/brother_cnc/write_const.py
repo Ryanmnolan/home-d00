@@ -18,6 +18,7 @@ N_MODE = "NC/System/Mode"
 N_SELECTED = "NC/MemoryOperation/SelectedProgram"
 N_MEMOP = "NC/MemoryOperation"
 N_START = "NC/MemoryOperation/StartProgram"
+N_START_PALLET = "NC/MemoryOperation/StartPalletProgram"
 N_STOP = "NC/MemoryOperation/StopProgram"
 N_WKCNTR = "NC/ProductionMonitor/WKCNTR"
 

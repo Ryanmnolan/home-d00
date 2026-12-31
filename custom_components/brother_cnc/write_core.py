@@ -42,6 +42,7 @@ from .write_const import (
     N_PANEL,
     N_SELECTED,
     N_START,
+    N_START_PALLET,
     N_WKCNTR,
     OFFSET_AXES,
     PANEL_KEYS,
@@ -487,6 +488,9 @@ class Controller:
 
     def _plan_start_program(self, p):
         return self._plan_start(p, N_START, "start_program")
+
+    def _plan_start_pallet_program(self, p):
+        return self._plan_start(p, N_START_PALLET, "start_pallet_program")
 
     def _plan_write_macro(self, p):
         bank = str(p.get("bank", "MCRN")).upper()

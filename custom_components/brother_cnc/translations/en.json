@@ -163,6 +163,28 @@
         }
       }
     },
+    "start_pallet_program": {
+      "name": "Start pallet program",
+      "description": "Start the pallet program. Same checks as Start program.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Machine",
+          "description": "Needed when more than one machine has writing on."
+        },
+        "program": {
+          "name": "Program",
+          "description": "Leave blank for the selected program."
+        },
+        "confirm": {
+          "name": "Confirm",
+          "description": "Type START."
+        },
+        "require_machine_lock": {
+          "name": "Require machine lock",
+          "description": "Refuse unless machine lock is on."
+        }
+      }
+    },
     "write_macro": {
       "name": "Write macro variable",
       "description": "Write a common macro variable #500-#999. Machine in reset, data protection off.",

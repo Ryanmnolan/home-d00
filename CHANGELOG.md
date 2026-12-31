@@ -1,7 +1,6 @@
 # Changelog
 
 ## Unreleased
-- `start_pallet_program` removed until it has been run on a two-pallet machine.
 - Machine setup guide no longer says Home-D00 only reads.
 - Compatibility: the test machine is a SPEEDIO W1000 with control software 6.001.
 
