@@ -2,7 +2,7 @@
 
 Home-D00 can also send commands to the control: change the mode and panel keys, select and start a program, and change tool data, work offsets, macro variables, part counters and PLC addresses. It's off for every machine until you turn it on.
 
-Everything here has been run on a real CNC-D00: panel keys, mode, program select and start, a tool wear value, a work offset, a macro variable, a part counter target and a PLC relay, each written, read back and put back.
+Every command except pallet start has been run on a SPEEDIO W1000 (control software 6.001, inch). Each value was read, written, checked on the control's screen, then put back. The full record is under [What has been run](#what-has-been-run).
 
 ## Turning it on
 
@@ -128,6 +128,28 @@ data:
 Only addresses in the allow-list are accepted. PLC writes don't need the machine in reset, because handshakes with the ladder often happen mid-cycle.
 
 `write_plc` sets a value and leaves it. Most Brother ladder commands act on a rising edge, so a pulse is two writes: ON, check the ladder saw it, then OFF. Read the result back before you trust it. If the ladder is busy (loading a program, for example) it can ignore a request without saying so.
+
+## What has been run
+
+SPEEDIO W1000, control software 6.001, inch, Home-D00 0.5.0, on 2026-12-23 and 2026-12-31. Every write came back VERIFIED (read back from the control) and matched the control's screen.
+
+| Command | What was run | Result |
+|---|---|---|
+| `set_mode` | MNL, MDI, EDIT, then back to MEM | Each mode read back and shown on the control |
+| `set_panel_key` | DRY, B.SKIP, OP.STP, SINGL and M.LCK on; SINGL and M.LCK off | Each key read back and lit on the panel |
+| `select_program` | O0001 and O0002 | Read back as `0001` and `0002` |
+| `start_program` | O0002 ran 100 s; O0001 started with machine lock and single block on | Started; the control showed it running |
+| `start_pallet_program` | Not run: the W1000 has no pallet changer. The control refused it (`BadRequestNotAllowed`) and nothing started | Not tested on a pallet machine. It uses the same start code as `start_program` |
+| `write_tool` | All 12 fields on a spare tool: lengths, radius, positions and wears +0.0010 in, life fields +1, life monitoring 1 → 2 | Each read back, screen matched, put back |
+| `write_tool_name` | Blank → `HD00TEST` → blank | Read back, screen matched |
+| `write_work_offset` | G059 X −18.3920 → −18.3910 and back; G059 C | Read back, screen matched |
+| `write_macro` | #998 48.0000 → 48.0010 and back; #999 | Read back, screen matched |
+| `write_counter` | Counter 1 current 2 → 3 → 2, target 3 → 4 → 3 | Read back, screen matched |
+| `write_plc` | M00001 off → on → off; D0013 50 → 51 → 50 | Read back, PLC monitor matched |
+
+Tool `radius` is the cutter compensation radius, not the diameter: the control shows and stores 0.2500 for a 1/2 in end mill.
+
+One write didn't verify, and that's worth knowing: D0010 accepted the write but read back 0, because the ladder writes D0010 itself every scan. Home-D00 called it UNCERTAIN and locked out writes until the machine was checked, which is what it should do. Only put addresses the ladder never writes in the PLC allow-list.
 
 ## Not a safety system
 

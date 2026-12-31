@@ -1,6 +1,7 @@
 # Changelog
 
-## Unreleased
+## 0.5.1
+- Every write except pallet start run on a SPEEDIO W1000 (control 6.001); results in docs/writing.md under What has been run.
 - Confirmed on a W1000: tool `radius` is stored as a radius, so the warning against writing it is gone.
 - Machine setup guide no longer says Home-D00 only reads.
 - Compatibility: the test machine is a SPEEDIO W1000 with control software 6.001.
