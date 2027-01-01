@@ -140,7 +140,7 @@ SPEEDIO W1000, control software 6.001, inch, Home-D00 0.5.0, on 2026-12-23 and 2
 | `write_tool` | All 12 fields on a spare tool: lengths, radius, positions and wears +0.0010 in, life fields +1, life monitoring 1 → 2 | Each read back, screen matched, put back |
 | `write_tool_name` | Blank → `HD00TEST` → blank | Read back, screen matched |
 | `write_work_offset` | G059 X −18.3920 → −18.3910 and back; G059 C | Read back, screen matched |
-| `write_macro` | Common variables (bank `MCRN`): #998 48.0000 → 48.0010 and back; #999. Bank `MCRS` not run | Read back, screen matched |
+| `write_macro` | Bank `MCRN` (macro variables type 1): #998 48.0000 → 48.0010 and back; #999. Bank `MCRS` (type 2: the same #500–#999 with one more decimal, only on machines with the smallest unit system option) not run | Read back, screen matched |
 | `write_counter` | Counter 1 current 2 → 3 → 2, target 3 → 4 → 3 | Read back, screen matched |
 | `write_plc` | M00001 off → on → off; D0013 50 → 51 → 50 | Read back, PLC monitor matched |
 
