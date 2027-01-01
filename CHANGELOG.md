@@ -1,5 +1,8 @@
 # Changelog
 
+## Unreleased
+- Home-D00 is in the HACS default store. README badge and install steps updated.
+
 ## 0.5.3
 - `write_macro` writes the type 1 macro bank (`MCRN`) only; the `bank` option is gone. `MCRS` is still read for the macro sensor.
 

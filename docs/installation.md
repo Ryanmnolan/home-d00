@@ -11,11 +11,12 @@ You need:
 
 ### HACS
 
-Home-D00 isn't in the default HACS list yet, so add it as a custom repository.
+Home-D00 is in the HACS store.
 
-1. In HACS, open **⋮ → Custom repositories**.
-2. Paste `https://github.com/Ryanmnolan/home-d00`, pick **Integration** and click **Add**.
-3. Search for **Home-D00**, download it and restart Home Assistant.
+1. Open **HACS** and search for **Home-D00**.
+2. Open it, click **Download** and restart Home Assistant.
+
+If it doesn't show up, HACS may not have refreshed its list yet: open **⋮ → Reload data**. Or add it as a custom repository: **⋮ → Custom repositories**, paste `https://github.com/Ryanmnolan/home-d00`, pick **Integration** and click **Add**.
 
 ### By hand
 

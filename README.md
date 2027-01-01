@@ -2,6 +2,8 @@
 
 # Home-D00
 
+[![HACS Default](https://img.shields.io/badge/HACS-Default-41BDF5.svg)](https://github.com/hacs/integration)
+
 Home-D00 connects Brother SPEEDIO machines with the CNC-D00 control to Home Assistant. I wanted a way to use machine data without having to build a separate monitoring system for every machine.
 
 The integration reads directly from the control over OPC UA. You can use the data in dashboards, production tracking, notifications and Home Assistant automations. Each machine gets its own device and entities.
@@ -22,7 +24,7 @@ It can also write to the machine: start programs, set panel keys and change tool
 
 You need Home Assistant 2026.11 or newer, a CNC-D00 with OPC UA enabled, and a network connection to the control. The default OPC UA port is 4840.
 
-Install with HACS as a custom repository (`https://github.com/Ryanmnolan/home-d00`, type Integration), or copy the integration manually. See [installation](docs/installation.md) for both methods.
+Home-D00 is in the HACS store: open HACS, search for **Home-D00**, download it and restart Home Assistant. You can also copy the integration by hand. See [installation](docs/installation.md) for both.
 
 In Home Assistant, go to **Settings → Devices & services → Add integration → Home-D00**. Enter the machine name, IP address and OPC UA login. Repeat for each machine.
 
