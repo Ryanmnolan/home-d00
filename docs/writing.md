@@ -2,7 +2,7 @@
 
 Home-D00 can also send commands to the control: change the mode and panel keys, select and start a program, and change tool data, work offsets, macro variables, part counters and PLC addresses. It's off for every machine until you turn it on.
 
-Every command except pallet start has been run on a SPEEDIO W1000 (control software 6.001, inch). Each value was read, written, checked on the control's screen, then put back. The full record is under [What has been run](#what-has-been-run).
+Every command has been run on a SPEEDIO W1000 (control software 6.001, inch). Each value was read, written, checked on the control's screen, then put back. The full record is under [What has been run](#what-has-been-run).
 
 ## Turning it on
 
@@ -91,8 +91,6 @@ data:
 
 The control refused a start sent without a program name, so Home-D00 always sends the selected program's name.
 
-`brother_cnc.start_pallet_program` works the same way. The control cancels any pallet start that's already scheduled.
-
 There is no feed hold or stop command. A feed hold sent over OPC UA stays on at the control until it's released over OPC UA, so a dropped connection could leave the machine held. Use the machine's own feed hold and e-stop.
 
 ### Data
@@ -139,7 +137,6 @@ SPEEDIO W1000, control software 6.001, inch, Home-D00 0.5.0, on 2026-12-23 and 2
 | `set_panel_key` | DRY, B.SKIP, OP.STP, SINGL and M.LCK on; SINGL and M.LCK off | Each key read back and lit on the panel |
 | `select_program` | O0001 and O0002 | Read back as `0001` and `0002` |
 | `start_program` | O0002 ran 100 s; O0001 started with machine lock and single block on | Started; the control showed it running |
-| `start_pallet_program` | Not run: the W1000 has no pallet changer. The control refused it (`BadRequestNotAllowed`) and nothing started | Not tested on a pallet machine. It uses the same start code as `start_program` |
 | `write_tool` | All 12 fields on a spare tool: lengths, radius, positions and wears +0.0010 in, life fields +1, life monitoring 1 → 2 | Each read back, screen matched, put back |
 | `write_tool_name` | Blank → `HD00TEST` → blank | Read back, screen matched |
 | `write_work_offset` | G059 X −18.3920 → −18.3910 and back; G059 C | Read back, screen matched |

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.5.2
+- `start_pallet_program` removed until it has been run on a machine with a pallet changer.
+- Writing guide names the macro bank that was run (`MCRN`).
+
 ## 0.5.1
 - Every write except pallet start run on a SPEEDIO W1000 (control 6.001); results in docs/writing.md under What has been run.
 - Confirmed on a W1000: tool `radius` is stored as a radius, so the warning against writing it is gone.

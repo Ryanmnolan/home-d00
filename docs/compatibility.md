@@ -5,7 +5,7 @@
 | Control | Brother CNC-D00 |
 | Home Assistant | 2026.11 or newer |
 | OPC UA | Security policy None, username/password or anonymous |
-| Home-D00 | 0.5.1 |
+| Home-D00 | 0.5.2 |
 
 The OPC UA tree comes from the control, but what's inside the tags can change with the machine model and the control software version. A rotary table adds axes, a two-pallet machine adds pallet data, and so on. This list only has machines Home-D00 has actually run on.
 
@@ -13,6 +13,6 @@ The OPC UA tree comes from the control, but what's inside the tags can change wi
 
 | Machine | Control software | Home-D00 | What works | Notes |
 |---|---|---|---|---|
-| SPEEDIO W1000, inch | 6.001 | 0.4.45 reads, 0.5.0 writes | All 7 base tags, 30 minutes of steady polling, alarm and program-finished automations. Every write except pallet start: see [What has been run](writing.md#what-has-been-run) | Optional tags (cycle times, alarm history, offsets, macros) not tried yet |
+| SPEEDIO W1000, inch | 6.001 | 0.4.45 reads, 0.5.0 writes | All 7 base tags, 30 minutes of steady polling, alarm and program-finished automations. Every write: see [What has been run](writing.md#what-has-been-run) | Optional tags (cycle times, alarm history, offsets, macros) not tried yet |
 
 If Home-D00 runs on your machine, send the model and the control software version from the VER tag, and I'll add a row.
