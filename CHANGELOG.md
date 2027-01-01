@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.5.3
+- `write_macro` writes the type 1 macro bank (`MCRN`) only; the `bank` option is gone. `MCRS` is still read for the macro sensor.
+
 ## 0.5.2
 - `start_pallet_program` removed until it has been run on a machine with a pallet changer.
 - Writing guide names the macro bank that was run (`MCRN`).

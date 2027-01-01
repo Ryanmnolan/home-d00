@@ -22,7 +22,6 @@ start_program:
 write_macro:
   fields:
     config_entry_id: {selector: {config_entry: {integration: brother_cnc}}}
-    bank: {default: MCRN, selector: {select: {options: [MCRN, MCRS]}}}
     variable: {required: true, selector: {number: {min: 500, max: 999, mode: box}}}
     value: {required: true, selector: {text: {}}}
     expected: {required: true, selector: {text: {}}}

@@ -489,9 +489,9 @@ class Controller:
         return self._plan_start(p, N_START, "start_program")
 
     def _plan_write_macro(self, p):
-        bank = str(p.get("bank", "MCRN")).upper()
-        if bank not in ("MCRN", "MCRS"):
-            raise Rejected("bank must be MCRN or MCRS")
+        # Only the type 1 bank (MCRN) has been run on a machine. MCRS (type 2, one more
+        # decimal, smallest-unit option only) stays read-only until it has been.
+        bank = "MCRN"
         var = integer(p.get("variable"), 500, 999, "variable")
         # Decimals follow the control's own text for this variable (3 metric, 4 inch or
         # with the smallest-unit option), like tool and offset writes.

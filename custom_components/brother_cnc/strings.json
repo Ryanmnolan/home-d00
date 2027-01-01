@@ -171,10 +171,6 @@
           "name": "Machine",
           "description": "Needed when more than one machine has writing on."
         },
-        "bank": {
-          "name": "Bank",
-          "description": "MCRN or MCRS."
-        },
         "variable": {
           "name": "Variable",
           "description": "500 to 999."

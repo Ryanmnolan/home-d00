@@ -102,7 +102,7 @@ All data writes need the machine in reset, and each one needs `expected`, the va
 | `write_tool` | `tool` (1–99, 201–299), `field`, `value`, `expected` | Lengths ±999.999, wear ±99.999, life 0–9999999, life unit 1–5 |
 | `write_tool_name` | `tool`, `name` (12 characters), `expected` | |
 | `write_work_offset` | `coordinate` (`G054`–`G059`, `X001`–`X300`, `H001`), `axis` (X Y Z A B C), `value`, `expected` | |
-| `write_macro` | `bank` (`MCRN`/`MCRS`), `variable` (500–999), `value`, `expected` | ±999999.999 |
+| `write_macro` | `variable` (500–999), `value`, `expected` | ±999999.999 |
 | `write_counter` | `counter` (1–4), `field` (`current`/`target`), `value`, `expected` | 0–999999 |
 | `write_plc` | `address` (`M00000`–`M10239`, `D0000`–`D8191`), `value`, `expected` | M true/false, D −32768 to 32767 |
 
@@ -140,7 +140,7 @@ SPEEDIO W1000, control software 6.001, inch, Home-D00 0.5.0, on 2026-12-23 and 2
 | `write_tool` | All 12 fields on a spare tool: lengths, radius, positions and wears +0.0010 in, life fields +1, life monitoring 1 → 2 | Each read back, screen matched, put back |
 | `write_tool_name` | Blank → `HD00TEST` → blank | Read back, screen matched |
 | `write_work_offset` | G059 X −18.3920 → −18.3910 and back; G059 C | Read back, screen matched |
-| `write_macro` | Bank `MCRN` (macro variables type 1): #998 48.0000 → 48.0010 and back; #999. Bank `MCRS` (type 2: the same #500–#999 with one more decimal, only on machines with the smallest unit system option) not run | Read back, screen matched |
+| `write_macro` | Bank `MCRN` (macro variables type 1): #998 48.0000 → 48.0010 and back; #999. Writes go to `MCRN` only. `MCRS` (type 2: the same #500–#999 with one more decimal, only on machines with the smallest unit system option) is read, not written | Read back, screen matched |
 | `write_counter` | Counter 1 current 2 → 3 → 2, target 3 → 4 → 3 | Read back, screen matched |
 | `write_plc` | M00001 off → on → off; D0013 50 → 51 → 50 | Read back, PLC monitor matched |
 

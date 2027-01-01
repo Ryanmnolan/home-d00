@@ -5,7 +5,7 @@
 | Control | Brother CNC-D00 |
 | Home Assistant | 2026.11 or newer |
 | OPC UA | Security policy None, username/password or anonymous |
-| Home-D00 | 0.5.2 |
+| Home-D00 | 0.5.3 |
 
 The OPC UA tree comes from the control, but what's inside the tags can change with the machine model and the control software version. A rotary table adds axes, a two-pallet machine adds pallet data, and so on. This list only has machines Home-D00 has actually run on.
 
